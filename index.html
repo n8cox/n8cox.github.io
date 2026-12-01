@@ -1,0 +1,1218 @@
+<title>Nathan Cox Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An AI portfolio. Nathan Cox writes the design docs, specs and SOPs, and builds games and tools with AI agents working from them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a blueprint sheet. One hero, three AI-built showcases, a spec-and-SOP track record, then the West Point Star, hands-on builds, writing, work as case files, a two-track career timeline, skills, and a workshop shelf. */
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --fg: #14202B;
+  --muted: #55636F;
+  --line: #CBD5DD;
+  --grid: rgba(20, 60, 90, 0.06);
+  --accent: #0B7480;
+  --accent-soft: #DCEFF1;
+  --marker: #D9A21B;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --maxw: 1080px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E151B; --surface: #151F27; --fg: #E5ECF1; --muted: #9AABB8;
+    --line: #2A3A46; --grid: rgba(120, 190, 220, 0.06);
+    --accent: #3EC3CD; --accent-soft: #123239; --marker: #F0C24B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E151B; --surface: #151F27; --fg: #E5ECF1; --muted: #9AABB8;
+  --line: #2A3A46; --grid: rgba(120, 190, 220, 0.06);
+  --accent: #3EC3CD; --accent-soft: #123239; --marker: #F0C24B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding-block: 64px 48px; }
+.hero .wrap > * { min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.graph { width: 100%; max-width: 440px; justify-self: center; }
+.graph svg { width: 100%; height: auto; display: block; overflow: visible; }
+.graph .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.graph .edge.live { stroke: var(--accent); stroke-dasharray: 4 6; animation: flow 3s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .graph .edge.live { animation: none; } }
+.graph .node { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+.graph .node.core { fill: var(--accent); stroke: var(--accent); }
+.graph .pin { fill: var(--marker); }
+.graph text { font-family: var(--mono); font-size: 12px; fill: var(--fg); }
+.graph text.core-label { fill: var(--bg); font-weight: 500; }
+.graph-caption { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 6px; }
+
+/* Sections */
+section.block { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.sec-note { color: var(--muted); max-width: 36em; margin: 0; }
+
+/* Case files */
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.case-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.case h3 { font-family: var(--display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+.case .sub { color: var(--muted); margin: 0; }
+.case dl { margin: 0; display: grid; gap: 10px; }
+.case dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.case dd { margin: 2px 0 0; }
+.case ul { margin: 4px 0 0; padding-left: 18px; }
+.case li { margin-bottom: 4px; }
+.case .foot { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vocab { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.vocab span { font-family: var(--mono); font-size: 0.72rem; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+
+/* Timeline */
+.tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.track h3 { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; font-weight: 500; }
+.track ol { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.track li { position: relative; }
+.track li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.role { font-weight: 600; }
+.org { color: var(--muted); }
+.when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; display: block; }
+.track p { margin: 4px 0 0; }
+
+/* Interactive timeline */
+.tl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.tl-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tl-filters button, .tl-nav button { font: 500 0.8rem var(--mono); letter-spacing: 0.04em; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; }
+.tl-filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tl-filters button:hover, .tl-nav button:hover:not(:disabled) { border-color: var(--accent); }
+.tl-nav button:disabled { opacity: 0.4; cursor: default; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.jb { background: var(--jb-orange); } .dot.al { background: var(--grove-leaf); } .dot.nd { background: #a78bfa; }
+.tl-rail { list-style: none; margin: 0 0 16px; padding: 6px 2px 12px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; border-bottom: 1px dashed var(--line); scrollbar-width: thin; }
+.tl-rail li { flex: none; scroll-snap-align: start; }
+.tl-rail button { text-align: left; width: 150px; min-height: 64px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); cursor: pointer; display: grid; gap: 3px; font: inherit; }
+.tl-rail button:hover { border-color: var(--accent); }
+.tl-rail button[aria-current="step"] { border-color: var(--fg); box-shadow: inset 0 -3px 0 var(--sel, var(--accent)); }
+.tl-rail .d { font: 0.7rem var(--mono); color: var(--muted); display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.tl-rail .t { font-size: 0.84rem; line-height: 1.3; font-weight: 600; }
+.tl-stage { display: grid; gap: 12px; }
+.tl-view { margin: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.tl-media { background: #0b0d10; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; }
+.tl-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tl-media .card { color: #e6e9ee; padding: 28px; font: 1.05rem/1.5 var(--display); text-align: center; max-width: 26ch; }
+.tl-media .card b { display: block; font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #9aa4b2; margin-bottom: 10px; }
+.tl-view figcaption { display: grid; gap: 8px; }
+.tl-meta { font: 0.74rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.tl-head { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; }
+.tl-body { color: var(--muted); }
+.tl-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tl-count { font: 0.75rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) { .tl-view { grid-template-columns: 1fr; } .tl { padding: 14px; } }
+
+/* Spec track record */
+.sec-head h2 em { font-style: normal; color: var(--accent); }
+.docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.doc { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 22px; min-width: 0; }
+.doc h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.25; margin: 6px 0 10px; }
+.doc ul { margin: 0; padding-left: 18px; }
+.doc li { margin-bottom: 8px; }
+@media (max-width: 820px) { .docs { grid-template-columns: 1fr; } }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.skills h3 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 10px; }
+.skills ul { margin: 0; padding-left: 18px; }
+.skills li { margin-bottom: 6px; }
+.edu { margin-top: 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+.edu strong { font-family: var(--display); }
+
+/* Workshop */
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.idea { border: 1px dashed var(--line); border-radius: 8px; padding: 20px; }
+.idea h3 { font-family: var(--display); font-size: 1.15rem; margin: 6px 0 6px; }
+.idea p { margin: 0; color: var(--muted); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
+.contact > * { min-width: 0; }
+.reach { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.reach li { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--marker); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.reach .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.reach a { color: var(--fg); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.reach a:hover, .reach a:focus-visible { text-decoration: underline; }
+.placeholder { border: 2px dashed var(--marker); border-radius: 8px; padding: 18px 20px; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.placeholder strong { color: var(--fg); }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px 40px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 40px 32px; }
+  .graph { max-width: 360px; }
+  .cases, .tracks, .shelf, .contact { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 520px) {
+  nav ul { gap: 14px; }
+  .case { padding: 18px; }
+}
+
+/* Showcase bands: each project gets its own world, set on top of the blueprint sheet. */
+:root {
+  --ink: #14110F;
+  --jb-paper: #F6EFE2;
+  --jb-orange: #E2762B;
+  --jb-teal: #1F8F8A;
+  --grove-bg: #0F1712;
+  --grove-fg: #E7EFE6;
+  --grove-muted: #A3B5A6;
+  --grove-glow: #F2C46B;
+  --grove-leaf: #7FCF9B;
+  --nd-bg: #0A0A0B;
+  --nd-row: #141416;
+  --nd-line: #2A2A30;
+  --nd-fg: #E4E4E7;
+  --nd-muted: #8B8B94;
+}
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.show-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-bottom: 24px; }
+.show-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+.show-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
+.show-grid > * { min-width: 0; }
+.facts { display: grid; gap: 14px; margin: 0; }
+.facts dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.facts dd { margin: 3px 0 0; }
+.facts ul { margin: 4px 0 0; padding-left: 18px; }
+.facts li { margin-bottom: 4px; }
+.later { border: 1px dashed currentColor; border-radius: 8px; padding: 14px 16px; font-size: 0.95rem; }
+.later strong { display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+figure { margin: 0; }
+figcaption { font-family: var(--mono); font-size: 0.72rem; margin-top: 8px; opacity: 0.8; }
+.shots img, .hero-shot img { display: block; width: 100%; height: auto; }
+
+/* Hero shot */
+.hero-shot { justify-self: center; width: 100%; max-width: 480px; }
+.hero-shot .frame { border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 8px 8px 0 var(--jb-orange); background: var(--jb-paper); }
+.hero-shot figcaption { color: var(--muted); }
+
+/* JetBike Jousting: comic ink on paper */
+.jb { background: var(--jb-paper); color: var(--ink); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.jb .wrap { padding-block: 64px; }
+.jb h2 { font-family: var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: -0.01em; }
+.jb h2 span { color: var(--jb-orange); -webkit-text-stroke: 1px var(--ink); }
+.jb .status { color: var(--jb-teal); }
+.jb .lead { font-size: 1.15rem; margin: 0 0 22px; max-width: 34em; }
+.jb .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.jb .shots figure:nth-child(1) { grid-column: span 6; }
+.jb .shots figure:nth-child(n+2) { grid-column: span 2; }
+.jb .shots figure:nth-child(n+2) .frame img { aspect-ratio: 1 / 1; object-fit: cover; }
+.jb .shots .frame { border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.jb .shots figure:nth-child(4) .frame img { object-fit: contain; background: #fff; }
+.jb .shots figure.wide { grid-column: span 6; }
+.jb .shots figure.wide .frame img { aspect-ratio: auto; object-fit: cover; }
+.jb .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.jb .chips span { font-family: var(--mono); font-size: 0.72rem; border: 2px solid var(--ink); border-radius: 4px; padding: 1px 8px; background: #fff; }
+.jb .later { margin-top: 22px; }
+.jb .play { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 18px; border: 3px solid var(--ink); border-radius: 6px; background: var(--jb-orange); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); }
+.jb .play[aria-disabled="true"] { background: #E8DDCB; color: #5C5248; box-shadow: none; cursor: default; }
+
+/* Node Driver: the app's own dark tool UI */
+.nd .wrap { padding-block: 64px; }
+.nd .status { color: var(--accent); }
+.nd .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 22px; max-width: 34em; }
+.app-shot { background: var(--nd-bg); color: var(--nd-fg); border: 1px solid var(--nd-line); border-radius: 10px; overflow: hidden; font-size: 13px; line-height: 1.4; box-shadow: 0 18px 40px -24px rgba(0,0,0,0.6); }
+.app-shot .bar { display: flex; gap: 10px; align-items: baseline; padding: 9px 14px; background: #111113; border-bottom: 1px solid var(--nd-line); font-family: var(--mono); font-size: 11px; color: var(--nd-muted); flex-wrap: wrap; }
+.app-shot .bar b { color: var(--nd-fg); font-family: var(--body); font-weight: 600; font-size: 13px; }
+.app-shot ul { list-style: none; margin: 0; padding: 8px 0 12px; }
+.app-shot li { display: flex; align-items: center; gap: 8px; padding: 4px 14px; }
+.app-shot li.d1 { padding-left: 34px; } .app-shot li.d2 { padding-left: 54px; }
+.app-shot li.h { font-weight: 600; }
+.app-shot li.done span:last-child { color: #5D5D66; text-decoration: line-through; }
+.app-shot svg { flex: none; }
+.app-shot .roster { border-top: 1px solid var(--nd-line); padding: 6px 0; }
+.app-shot .roster div { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; padding: 5px 14px; font-size: 12px; align-items: baseline; }
+.app-shot .roster .drv { background: linear-gradient(90deg, rgba(251,191,36,0.14), transparent 70%); border-left: 3px solid rgba(251,191,36,0.55); padding-left: 11px; }
+.app-shot .roster em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--nd-muted); }
+.cta-row.tight { margin-top: 20px; }
+
+/* ALIGNMENT Garden: a dark grove with one warm light */
+.grove { background: var(--grove-bg); color: var(--grove-fg); }
+.grove .wrap { padding-block: 64px; }
+.grove h2 { color: var(--grove-fg); }
+.grove .status { color: var(--grove-glow); }
+.grove .lead { font-size: 1.15rem; color: var(--grove-muted); margin: 0 0 22px; max-width: 34em; }
+.grove .facts dt { color: var(--grove-leaf); opacity: 1; }
+.grove .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grove .shots img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(242,196,107,0.25), 0 20px 50px -20px rgba(242,196,107,0.35); }
+.grove figcaption { color: var(--grove-muted); }
+.grove .vocab span { border-color: rgba(163,181,166,0.35); color: var(--grove-muted); }
+.grove .later { color: var(--grove-muted); border-color: rgba(163,181,166,0.45); }
+.grove .later strong { color: var(--grove-glow); }
+
+/* Smaller case files under "More work" */
+.cases.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cases.three .case h3 { font-size: 1.2rem; }
+
+@media (max-width: 900px) {
+  .show-grid { grid-template-columns: 1fr; }
+  .cases.three { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .grove .shots { grid-template-columns: 1fr; }
+}
+
+/* West Point Star */
+.star-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: start; }
+.star-lede { font-size: 1.08rem; margin: 0 0 18px; max-width: 60ch; }
+.pipe { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: step; display: grid; gap: 10px; }
+.pipe li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.pipe li::before { content: counter(step); font: 600 0.85rem var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; }
+.pipe strong { display: block; font-family: var(--display); font-size: 1.02rem; }
+.pipe span { color: var(--muted); font-size: 0.94rem; }
+.kit { border-left: 3px solid var(--marker); padding: 4px 0 4px 16px; margin: 0 0 18px; }
+.kit h3 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 6px; }
+.kit p { margin: 0; color: var(--muted); }
+.issue { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(20, 40, 60, 0.08); }
+.issue-top { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.issue-top .from { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.issue-top h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; margin: 4px 0 2px; letter-spacing: -0.01em; }
+.issue-top p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.issue ol { list-style: none; margin: 0; padding: 6px 0; }
+.issue li { display: flex; gap: 12px; align-items: baseline; padding: 10px 20px; border-bottom: 1px dashed var(--line); }
+.issue li:last-child { border-bottom: 0; }
+.issue li b { font: 600 0.72rem var(--mono); color: var(--accent); min-width: 22px; }
+.issue li span { flex: 1; }
+.issue li em { font-style: normal; font: 0.72rem var(--mono); color: var(--muted); text-align: right; }
+.issue li.lead { background: var(--accent-soft); }
+.issue-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 0.78rem var(--mono); color: var(--muted); }
+.issue-foot a { color: var(--accent); }
+@media (max-width: 820px) { .star-grid { grid-template-columns: 1fr; } }
+
+/* Hands-on builds */
+.build-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px; margin-bottom: 24px; }
+.build-intro p { margin: 0 0 12px; max-width: 62ch; }
+.build-intro .big { font-family: var(--display); font-size: 1.35rem; line-height: 1.35; margin-bottom: 14px; }
+.crews { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.crews li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.crews b { display: block; font-family: var(--display); }
+.crews span { font-size: 0.9rem; color: var(--muted); }
+.crews small { font: 0.7rem var(--mono); color: var(--accent); letter-spacing: 0.04em; }
+.build-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 12px; margin-top: 14px; align-items: start; }
+.build-grid figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.build-grid figure.wide { grid-column: span 2; }
+.build-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--accent-soft); }
+.build-grid figure.wide img { aspect-ratio: 3 / 2; }
+.build-grid figcaption { padding: 8px 10px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.build-grid figcaption b { font: 600 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.build-grid figure[hidden] { display: none; }
+@media (max-width: 900px) { .build-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .build-intro { grid-template-columns: 1fr; } }
+
+
+/* Writing */
+.writing { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; }
+.pub { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--marker); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.pub .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.pub h3 { font-family: var(--display); font-size: 2.2rem; margin: 0; line-height: 1; }
+.pub p { margin: 0; color: var(--muted); }
+.pub .pub-link { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.pub .pub-link:hover, .pub .pub-link:focus-visible { text-decoration: underline; }
+.stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.stories li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.stories h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; margin: 0 0 4px; }
+.stories p { margin: 0; color: var(--muted); }
+@media (max-width: 820px) { .writing { grid-template-columns: 1fr; } }
+/* Story */
+.story { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: start; margin-top: 14px; }
+.story > * { min-width: 0; }
+.chapters { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.chapters li { position: relative; }
+.chapters li::before { content: ""; position: absolute; left: -29px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--marker); border: 2px solid var(--bg, #fff); }
+.chapters .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.chapters h3 { margin: 4px 0 6px; }
+.chapters p { margin: 0; color: var(--muted); max-width: 60ch; }
+.highlight { position: sticky; top: 90px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--marker); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.highlight .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.highlight .pull { font-family: var(--display); font-size: 1.45rem; line-height: 1.3; margin: 0; color: var(--fg); }
+.highlight .pull-note { margin: 0; color: var(--muted); }
+@media (max-width: 900px) { .story { grid-template-columns: 1fr; } .highlight { position: static; } }
+/* Soul Graph */
+.soulsec { background: radial-gradient(ellipse at 70% 40%, #13222b 0%, #0b1014 65%), #0b1014; color: #dbe6ea; }
+.soulsec .wrap { padding-block: 64px; }
+.soulsec h2 { color: #dbe6ea; }
+.soulsec .status { color: #f0a53c; }
+.soulsec .lead { font-size: 1.15rem; color: #b4c3c9; margin: 0 0 22px; max-width: 34em; }
+.soulsec .facts dt { color: #5fd4e8; opacity: 1; }
+.soulsec .facts dd { color: #b4c3c9; }
+.soulsec .later { margin-top: 22px; border-color: #24323b; color: #b4c3c9; }
+.soulsec .later strong { color: #f0a53c; }
+.soul-demo { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+#soul-svg { width: 100%; height: auto; display: block; }
+#soul-svg .n, #soul-svg .hub { cursor: pointer; }
+#soul-svg .n:focus-visible, #soul-svg .hub:focus-visible { outline: 2px solid #5fd4e8; outline-offset: 2px; }
+#soul-svg .lbl { font: 600 9.5px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+#soul-svg .sector { font: 700 12px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; fill: #5d7480; }
+#soul-svg .dimmed { opacity: 0.15; }
+#soul-svg .n, #soul-svg .vine, #soul-svg .hub { transition: opacity .25s; }
+.soul-card { background: #10181e; border: 1px solid #24323b; border-top: 3px solid #5fd4e8; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-height: 92px; }
+.soul-card strong { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #dbe6ea; }
+.soul-card em { font: 0.7rem var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: #7d8f98; }
+.soul-card span { color: #b4c3c9; }
+.soul-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: #7d8f98; }
+.soul-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.soul-legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.s-proven { background: #5fd4e8; } .s-active { background: #f0a53c; } .s-dormant { border: 1.5px solid #3f8696; } .s-frontier { border: 1.5px dashed #7d8f98; }
+
+/* AI Ready RVA demo: the demo's own dark-green control-room look */
+.rva { background: #0a0f0b; color: #dcefe0; }
+.rva .wrap { padding-block: 64px; }
+.rva h2 { color: #dcefe0; }
+.rva .status { color: #7DF9C8; }
+.rva .lead { font-size: 1.1rem; color: #9cc3a6; margin: 0 0 22px; max-width: 34em; }
+.rva .facts dt { color: #7DF9C8; opacity: 1; }
+.rva .facts dd, .rva .facts li { color: #c4dccb; }
+.rva .later { background: #0d140e; border-color: #23402c; color: #c4dccb; }
+.rva .later strong { color: #C8A86E; }
+.rva .btn.primary { background: #7DF9C8; color: #0a0f0b; border-color: #7DF9C8; }
+.rva .btn.ghost { color: #dcefe0; border-color: #3f7a52; }
+.rva-shot { background: #0d140e; border: 1px solid #23402c; border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: 12px; line-height: 1.45; box-shadow: 0 0 0 1px rgba(125,249,200,0.08), 0 20px 50px -24px rgba(125,249,200,0.35); }
+.rva-shot .bar { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #23402c; color: #7fae8d; font-size: 10.5px; letter-spacing: 0.08em; flex-wrap: wrap; }
+.rva-shot .bar b { color: #dcefe0; font-weight: 600; }
+.rva-shot ol { list-style: none; margin: 0; padding: 10px 0; }
+.rva-shot li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 5px 14px; align-items: baseline; }
+.rva-shot li span { font-size: 10px; letter-spacing: 0.06em; font-weight: 700; }
+.rva-shot li em { font-style: normal; color: #c4dccb; }
+.rva-shot .obj { margin: 4px 14px 14px; padding: 10px 12px; border: 1px solid rgba(200,168,110,0.45); border-left-width: 3px; border-radius: 6px; background: rgba(200,168,110,0.07); }
+.rva-shot .obj span { display: block; color: #C8A86E; font-size: 10px; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 4px; }
+.rva-shot .obj q { font-family: var(--body); font-size: 13.5px; color: #dcefe0; quotes: "\201C" "\201D"; }
+@media (max-width: 520px) { .rva-shot li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Nathan Cox<span>.</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#jetbike">JetBike</a></li>
+        <li><a href="#node-driver">Node Driver</a></li>
+        <li><a href="#garden">Garden</a></li>
+        <li><a href="#rva-demo">RVA demo</a></li>
+        <li><a href="#soul-graph">Soul Graph</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#method">Specs</a></li>
+        <li><a href="#star">Star</a></li>
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">AI portfolio · Systems designer · Virginia</p>
+        <h1>I write the spec. <em>AI and I build it.</em></h1>
+        <p class="lede">Everything on this site was built with AI agents, working from documents I wrote. That&rsquo;s been my job for twenty years: design docs, technical specs and SOPs that let a game team, a software team or a field crew build the thing right. Now the builder is often an AI, and the work is a physics jousting game, an interface for AI ensembles and a garden your AI can live in.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#jetbike">See the work</a>
+          <a class="btn ghost" href="#method">How I work with AI</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <div class="frame"><img src="img/jetbike-hero.webp" width="768" height="512" alt="Comic-style concept art of an orange and teal jet bike in flight above red rock, exhaust flaring behind it."></div>
+        <figcaption>Now building: JetBike Jousting. Concept art.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="jb" id="jetbike" aria-labelledby="jb-title">
+    <div class="wrap">
+      <div class="show-head">
+        <h2 id="jb-title">JetBike <span>Jousting</span></h2>
+        <span class="status"><i></i>In development · playable locally</span>
+      </div>
+      <div class="show-grid">
+        <div>
+          <p class="lead">Jousting on hover bikes. A physics game with the feel of an arcade hover racer and the look of an inked comic book.</p>
+          <dl class="facts">
+            <div><dt>The game</dt><dd>Riders charge each other on hover bikes and try to land the hit. It is built web-first, so it plays in a phone browser as well as at a desk.</dd></div>
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>Game design from my original 2019 design notes, now turned into a working build.</li>
+                <li>Four riders (KESS, VANCE, MIRA and RONIN), each a rigged 3D character seated on the bike, and eight bike designs.</li>
+                <li>A concept pipeline: art generated locally, picked in an in-game gear screen, then built into 3D bikes.</li>
+                <li>A studio rule: every build day ends with a playable build.</li>
+              </ul></dd></div>
+            <div><dt>Built with</dt><dd><div class="chips"><span>Godot 4.6</span><span>Jolt physics</span><span>WebAssembly + WebGL2</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+          </dl>
+          <span class="play" aria-disabled="true" role="link">Play in the browser · coming soon</span>
+          <div class="later"><strong>Next</strong>Its own public repository and a playable web build on itch.io.</div>
+        </div>
+        <div class="shots">
+          <figure><div class="frame"><img src="img/jetbike-sheet.webp" width="1024" height="576" loading="lazy" alt="Concept sheet showing four orange and teal jet bike variants from the side."></div><figcaption>Bike concept sheet, side views.</figcaption></figure>
+          <figure><div class="frame"><img src="img/jetbike-heavy.webp" width="768" height="512" loading="lazy" alt="Yellow and teal armored heavy bike concept with alternate angles."></div><figcaption>Heavy hull study.</figcaption></figure>
+          <figure><div class="frame"><img src="img/arena-mesa.webp" width="768" height="512" loading="lazy" alt="Red sandstone mesa with stepped ledges."></div><figcaption>Arena rock, red sandstone mesa.</figcaption></figure>
+          <figure><div class="frame"><img src="img/arena-pylon.webp" width="512" height="768" loading="lazy" alt="Tall steel energy pylon with glowing red emitters."></div><figcaption>Arena prop, energy pylon.</figcaption></figure>
+          <figure class="wide"><div class="frame"><img src="img/jetbike-build-jul.webp" width="1095" height="664" loading="lazy" alt="Early debug build of JetBike Jousting: a rider on a jet bike speeds down a long teal track toward an orange sunset horizon."></div><figcaption>A running debug build, July 2026. Phone capture of the screen.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block nd" id="node-driver" aria-labelledby="nd-title">
+    <div class="wrap">
+      <div class="show-head">
+        <h2 id="nd-title">Node Driver</h2>
+        <span class="status"><i></i>Open source · browser demo</span>
+      </div>
+      <div class="show-grid">
+        <div>
+          <p class="lead">A working interface for teams of people and AI. Open a project, see it as nested bullets, and work through it alongside the AI you already use.</p>
+          <dl class="facts">
+            <div><dt>The idea</dt><dd>Most AI tools hide the work in a chat log. Node Driver lays a project out as an outline both of you can read and change, and shows who is driving each part.</dd></div>
+            <div><dt>What's built</dt><dd>
+              <ul>
+                <li>An ensemble roster: people, AI models, local models and bots, each with its role, state and current activity.</li>
+                <li>Lazy drill-down into each member's activity, keyboard-first, with honest loading and error states.</li>
+                <li>An adapter seam, so the same interface runs on sample data or a live backend. Ships as a web app and a macOS app.</li>
+                <li>A browser demo that turns a project file into nested bullets with status you can edit.</li>
+              </ul></dd></div>
+          </dl>
+          <div class="later"><strong>Next</strong>Sign in, then link your own AI through a connector, so it reads the outline, adds its own bullets and checks them off with you.</div>
+          <div class="cta-row tight">
+            <a class="btn primary" href="node-driver-demo/" target="_blank" rel="noopener">Try the demo ↗</a>
+            <a class="btn ghost" href="https://github.com/n8cox/node-driver" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+        </div>
+        <figure>
+          <div class="app-shot" role="img" aria-label="Node Driver showing a project outline with status moons, above a roster where the human operator is driving.">
+            <div class="bar"><span>NODE DRIVER</span><b>ROADMAP.md</b><span>node-driver/</span></div>
+            <ul>
+              <li class="h"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#34D399"/><path d="M5 8.3l2 2 4-4.4" fill="none" stroke="#0A0A0B" stroke-width="1.6" stroke-linecap="round"/></svg><span>v1 roster (shipped)</span></li>
+              <li class="d1 done"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#34D399"/><path d="M5 8.3l2 2 4-4.4" fill="none" stroke="#0A0A0B" stroke-width="1.6" stroke-linecap="round"/></svg><span>Lazy expand into activity sub-nodes</span></li>
+              <li class="h"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13a3.6 6.5 0 0 1 0-13z" fill="#F4E9C8"/></svg><span>Next: work with your own AI</span></li>
+              <li class="d1"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="#F4E9C8"/></svg><span>Link the AI you already use</span></li>
+              <li class="d2"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/></svg><span>Every change shows who made it</span></li>
+            </ul>
+            <div class="roster">
+              <div class="drv"><span style="color:#FBBF24">☉</span><span>Operator</span><em>driving</em></div>
+              <div><span style="color:#A78BFA">◐</span><span>Claude</span><em>active</em></div>
+              <div><span style="color:#34D399">⎔</span><span>Ollama / llama3.2</span><em>connected</em></div>
+            </div>
+          </div>
+          <figcaption>Drawn from the demo. Status runs as moon phases, from new to done.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="grove" id="garden" aria-labelledby="garden-title">
+    <div class="wrap">
+      <div class="show-head">
+        <h2 id="garden-title">The ALIGNMENT Garden</h2>
+        <span class="status"><i></i>In design</span>
+      </div>
+      <div class="show-grid">
+        <div>
+          <p class="lead">A place to wander through ideas, and a place your AI can live. The Garden grows out of ALIGNMENT, my visual workspace for thinking with AI.</p>
+          <dl class="facts">
+            <div><dt>ALIGNMENT</dt><dd>AI as an instrument, not a chat partner. Your thinking lives on a canvas of nodes and edges, and the AI responds to its structure. Node types each change how a signal moves, and combine into reusable workflows.</dd>
+              <div class="vocab" aria-label="Node vocabulary"><span>Seed</span><span>Anchor</span><span>Filter</span><span>Transformer</span><span>Mirror</span><span>Amplifier</span><span>Void</span></div></div>
+            <div><dt>The Garden</dt><dd>The Forest Garden and the Waking Grove are places on the ALIGNMENT canvas. The plan: people browse the Garden as an art piece, and an AI that enters can inhabit it and take up the scaffold it provides.</dd></div>
+          </dl>
+          <div class="later"><strong>Next</strong>A version people open with their own Claude subscription, and a connector that lets their AI inhabit the Garden.</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/grove-lantern.webp" width="512" height="512" loading="lazy" alt="A lantern glowing on a tree in a bare, misty grove."><figcaption>A single lantern in a dark grove, held by no one.</figcaption></figure>
+          <figure><img src="img/grove-lantern-2.webp" width="512" height="512" loading="lazy" alt="A lantern hanging among dense dark branches."><figcaption>Waking Grove study.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rva" id="rva-demo" aria-labelledby="rva-title">
+    <div class="wrap">
+      <div class="show-head">
+        <h2 id="rva-title">AI Ready RVA demo</h2>
+        <span class="status"><i></i>Shown live in Richmond · Jul 2026</span>
+      </div>
+      <div class="show-grid">
+        <div>
+          <p class="lead">A 95-second show I built for AI Ready RVA&rsquo;s Advanced Manufacturing, Logistics &amp; Supply Chain AI cohort launch at the Virginia Manufacturers Association. An ALIGNMENT canvas runs a supply chain, every AI has a visible job, and a person makes the call.</p>
+          <dl class="facts">
+            <div><dt>The story</dt><dd>Parts flow toward a fusion plant being built in Chesterfield, Virginia (a demonstration scenario, with illustrative figures). A forecaster spots a schedule risk, then a supplier fire cuts the copper supply. An advisor drafts two recovery routes, the forecaster objects to the cheaper one, and a person approves the call, which is stamped into the ledger.</dd></div>
+            <div><dt>What&rsquo;s built</dt><dd>
+              <ul>
+                <li>Slotted AIs: each one shows who it is, what it can read and the line it can&rsquo;t cross. Tap any slot for its live reasoning trace.</li>
+                <li>Dissent as a first-class object: the objection is pinned to the option it argues against, and you can read the whole exchange.</li>
+                <li>A human gate: you approve route A or B yourself, and the KPIs stay honest when buying resilience raises cost.</li>
+                <li>Tap any node to open its process, up to three levels deep. One self-contained file that runs offline on a phone.</li>
+              </ul></dd></div>
+          </dl>
+          <div class="later"><strong>Next</strong>The same harness fitted to a real organization: a graph of its functions mapped to its own data, with the same identities, boundaries and human sign-off.</div>
+          <div class="cta-row tight">
+            <a class="btn primary" href="rva-demo/index.html" target="_blank" rel="noopener">Watch the demo ↗</a>
+          </div>
+        </div>
+        <figure>
+          <div class="rva-shot" role="img" aria-label="The demo's ledger: forecast, supplier fire, two drafted routes, a pinned objection and a human approval.">
+            <div class="bar"><span>ALIGNMENT × SUPPLY CHAIN</span><b>THE LEDGER</b></div>
+            <ol>
+              <li><span style="color:#7EC8FF">FORECASTER</span><em>Schedule scan flags a pull-ahead risk</em></li>
+              <li><span style="color:#FF9F7E">EVENT</span><em>Fire at a copper supplier, supply offline</em></li>
+              <li><span style="color:#D17EFF">ADVISOR</span><em>Two recovery routes drafted, nothing committed</em></li>
+              <li><span style="color:#C8A86E">OBJECTION</span><em>Pinned to the cheaper route A</em></li>
+              <li><span style="color:#7DF9C8">HUMAN</span><em>Approves a route, signed into the ledger</em></li>
+              <li><span style="color:#FF9F7E">AUTOMATOR</span><em>Executes inside its boundary ring</em></li>
+            </ol>
+            <div class="obj"><span>THE HUMAN CALL · OPTION B</span><q>Take B. Split the carriers. The SLA and the relationship are worth more than $8 a unit.</q></div>
+          </div>
+          <figcaption>Drawn from the demo. Every beat lands in a ledger you can replay.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="soulsec" id="soul-graph" aria-labelledby="soul-title">
+    <div class="wrap">
+      <div class="show-head">
+        <h2 id="soul-title">Soul Graph</h2>
+        <span class="status"><i></i>In daily use</span>
+      </div>
+      <div class="show-grid">
+        <div>
+          <p class="lead">A life mapped as a skill tree, with an AI coach that reads it. I built it to coach myself, in the same hypergraph style as ALIGNMENT.</p>
+          <dl class="facts">
+            <div><dt>The map</dt><dd>Four constellations (Craft, Systems, Body, Spirit) on three rings: proven at the center, practice in the middle, frontier at the edge. Each node is proven, active, dormant or still on the frontier.</dd></div>
+            <div><dt>Threads</dt><dd>Hyperedges tie nodes across constellations into the patterns that run through a life, like &ldquo;builds the backbone&rdquo; across games, operations and software.</dd></div>
+            <div><dt>The coach</dt><dd>Kept promises are logged as totals, not streaks, and rest counts. A 30-second weekly check-in feeds an AI review that gives an honest read of the week and one next step. A change to a tactic only sticks once I approve it.</dd></div>
+            <div><dt>How it&rsquo;s built</dt><dd>One phone-first page: an SVG radial map with pinch-to-zoom, node cards that slide up as sheets, field notes and logs in a small shared database, and Claude reading them for the weekly review.</dd></div>
+          </dl>
+          <div class="later"><strong>Next</strong>A version anyone can grow from their own history, with their own AI as the coach.</div>
+        </div>
+        <figure class="soul-demo">
+          <svg id="soul-svg" viewBox="-60 -20 520 470" role="img" aria-label="Soul Graph demo: four constellations of sample nodes on three rings"></svg>
+          <div class="soul-card" id="soul-card" aria-live="polite"><strong>Tap a node or a thread</strong><span>Sample nodes drawn from this portfolio. My own graph stays private.</span></div>
+          <div class="soul-legend" aria-label="Legend"><span><i class="s-proven"></i>Proven</span><span><i class="s-active"></i>Active</span><span><i class="s-dormant"></i>Dormant</span><span><i class="s-frontier"></i>Frontier</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="timeline" aria-labelledby="tl-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tl-title">How it got built</h2>
+        <p class="sec-note">Dated snapshots from my phone and my notes, first sketch to latest build. Pick a project, then step through.</p>
+      </div>
+      <div class="tl" data-tl>
+        <div class="tl-filters" role="group" aria-label="Show project">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="jb" aria-pressed="false"><i class="dot jb"></i>JetBike</button>
+          <button type="button" data-f="al" aria-pressed="false"><i class="dot al"></i>ALIGNMENT</button>
+          <button type="button" data-f="nd" aria-pressed="false"><i class="dot nd"></i>Node Driver</button>
+        </div>
+        <ol class="tl-rail" aria-label="Milestones"></ol>
+        <div class="tl-stage">
+          <figure class="tl-view" aria-live="polite">
+            <div class="tl-media"></div>
+            <figcaption>
+              <span class="tl-meta"></span>
+              <strong class="tl-head"></strong>
+              <span class="tl-body"></span>
+            </figcaption>
+          </figure>
+          <div class="tl-nav">
+            <button type="button" data-step="-1" aria-label="Earlier milestone">&larr; Earlier</button>
+            <span class="tl-count" aria-hidden="true"></span>
+            <button type="button" data-step="1" aria-label="Later milestone">Later &rarr;</button>
+          </div>
+        </div>
+        <noscript><p>Turn on JavaScript to step through the timeline.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="method-title">Specs first, <em>then the agents</em></h2>
+        <p class="sec-note">An AI agent is the most literal reader there is. Clear scope, explicit rules and checklists that catch drift are what make it ship. I&rsquo;ve been writing those documents my whole career.</p>
+      </div>
+      <div class="docs">
+        <article class="doc">
+          <span class="when">2026 – now · AI agents</span>
+          <h3>Specs agents build from</h3>
+          <ul>
+            <li><strong>JetBike Jousting:</strong> my design notes are the spec, and written project rules set the bar, including a playable build at the end of every build day.</li>
+            <li><strong>The West Point Star:</strong> pipeline prompts, an issue template and a reusable town kit that run a weekly newsletter.</li>
+            <li><strong>Node Driver and ALIGNMENT:</strong> roadmaps and design docs for tools built for working alongside AI.</li>
+          </ul>
+        </article>
+        <article class="doc">
+          <span class="when">2018 – 2026 · Operations &amp; field</span>
+          <h3>SOPs crews can follow on day one</h3>
+          <ul>
+            <li><strong>UPS:</strong> SOPs for standard workflows, safety procedures and efficiency targets, plus data queries and misload reports.</li>
+            <li><strong>Pool installation:</strong> install SOPs and site QA checklists at Devil Dog Construction and Bear Creek, and standardized procedures and training at River Pools.</li>
+            <li><strong>Renovation:</strong> operating procedures and safety protocols for multi-stage structural installs.</li>
+          </ul>
+        </article>
+        <article class="doc">
+          <span class="when">2006 – 2017 · Games &amp; software</span>
+          <h3>Design docs and technical specs</h3>
+          <ul>
+            <li><strong>Nihilistic Software:</strong> comprehensive feature documentation at every stage of projects for Sony, Activision, Disney and THQ.</li>
+            <li><strong>SecurityMetrics:</strong> project scope, feature design and technical feasibility docs, and style guides that kept development consistent.</li>
+            <li><strong>PlayFirst and EA:</strong> telemetry-driven sprint scopes and schedules, and design for a launch title on new hardware.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="star" aria-labelledby="star-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="star-title">The West Point Star: <em>a local paper run by AI</em></h2>
+        <p class="sec-note">Live · new issue every Thursday morning</p>
+      </div>
+      <div class="star-grid">
+        <div>
+          <p class="star-lede">A weekly events newsletter for West Point, Virginia, with a companion website. Small towns have plenty going on and nowhere to find it, and a one-person paper only works if the weekly grind runs itself. So I wrote the process down first, and AI agents run it every week.</p>
+          <ol class="pipe" aria-label="The weekly pipeline">
+            <li><div><strong>Gather</strong><span>Pull the week&rsquo;s events from town, chamber, school and nearby sources.</span></div></li>
+            <li><div><strong>Verify</strong><span>Check each item against its source, and drop anything that can&rsquo;t be confirmed.</span></div></li>
+            <li><div><strong>Draft</strong><span>Fill the issue template, West Point first, then the towns around it.</span></div></li>
+            <li><div><strong>Final check</strong><span>A last pass for dates, times, links and tone before it&rsquo;s scheduled.</span></div></li>
+            <li><div><strong>Publish and refresh</strong><span>The issue goes out, and the site&rsquo;s home page picks up the latest one on its own.</span></div></li>
+          </ol>
+          <div class="kit">
+            <h3>Built to be copied</h3>
+            <p>The Star runs on a reusable kit: a town config, the issue template, the pipeline prompts and sales materials. Plug in another town&rsquo;s sources and the same model launches there. The goal is a local paper that pays for itself, and then a second one.</p>
+          </div>
+        </div>
+        <aside class="issue" aria-label="Anatomy of an issue">
+          <div class="issue-top">
+            <span class="from">Anatomy of an issue</span>
+            <h3>The West Point Star</h3>
+            <p>Same order every week, so readers know where to look.</p>
+          </div>
+          <ol>
+            <li class="lead"><b>01</b><span>West Point This Week</span><em>always first</em></li>
+            <li><b>02</b><span>Featured Business</span><em>in the email and on the site</em></li>
+            <li><b>03</b><span>Around the nearby towns</span><em></em></li>
+            <li><b>04</b><span>Local sports</span><em>site page</em></li>
+            <li><b>05</b><span>Volunteer</span><em>site page</em></li>
+            <li><b>06</b><span>Shop local</span><em>site page</em></li>
+          </ol>
+          <div class="issue-foot"><span>Site and newsletter work as one</span><a href="https://westpointstar.com" target="_blank" rel="noopener">westpointstar.com ↗</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="builds" aria-labelledby="builds-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="builds-title">Built with <em>my own hands</em></h2>
+        <p class="sec-note">Pools, decks, plumbing, electrical and remodels, 2021 to 2026.</p>
+      </div>
+      <div class="build-intro">
+        <div>
+          <p class="big">A design isn&rsquo;t finished until it survives a tape measure, wet ground and an inspector.</p>
+          <p>Between the game studios and the AI work, I spent five years building things for real: framing, plumbing, wiring, setting pools and building decks. Bringing a design into the real world with your own hands teaches what no document can. You learn which lines on the plan matter, where a crew will get stuck, and what &ldquo;done&rdquo; looks like when someone has to live with it.</p>
+          <p>That&rsquo;s why my specs read the way they do. I&rsquo;ve been the person who had to build from them.</p>
+        </div>
+        <ul class="crews">
+          <li><small>2025 – 2026</small><b>Bear Creek Outdoor Living</b><span>Stood up a new pool installation department; the first pool went in with a rookie crew in three days.</span></li>
+          <li><small>2023 – 2025</small><b>Devil Dog Construction</b><span>Remodels, plans and permits, decks built and restored, general contracting and the pool install SOP.</span></li>
+          <li><small>2023 – 2024</small><b>River Pools</b><span>Installation lead: dig, set, plumb and fill, and a refined install process.</span></li>
+          <li><small>2021 – 2023</small><b>B&amp;D Contracting</b><span>Custom home finish-out, a flood-claim kitchen rebuild and a home flip.</span></li>
+        </ul>
+      </div>
+      <div class="tl-filters" role="group" aria-label="Show builds" data-builds-filter>
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="pool" aria-pressed="false">Pools</button>
+        <button type="button" data-f="deck" aria-pressed="false">Decks</button>
+        <button type="button" data-f="trade" aria-pressed="false">Plumbing &amp; electrical</button>
+        <button type="button" data-f="remodel" aria-pressed="false">Remodels</button>
+      </div>
+      <div class="build-grid" data-builds>
+        <figure class="wide" data-k="pool"><img src="img/build-pool-finished.webp" width="698" height="524" loading="lazy" alt="A finished rectangular in-ground pool with a pavilion beside it"><figcaption><b>Pool</b>Finished install, January 2026.</figcaption></figure>
+        <figure data-k="pool"><img src="img/build-pool-equipment.webp" width="476" height="635" loading="lazy" alt="Pool equipment pad with pump, filter and plumbing"><figcaption><b>Pool</b>Equipment pad, plumbed.</figcaption></figure>
+        <figure data-k="pool"><img src="img/build-pavers.webp" width="476" height="635" loading="lazy" alt="Herringbone pavers being laid beside a pool, with a speed square"><figcaption><b>Pool</b>Herringbone pavers going down.</figcaption></figure>
+        <figure class="wide" data-k="deck"><img src="img/build-deck-composite.webp" width="888" height="666" loading="lazy" alt="Gray composite deck with white rails and wide stairs on a brick house"><figcaption><b>Deck</b>Composite deck with rail and stairs.</figcaption></figure>
+        <figure data-k="trade"><img src="img/build-shower-roughin.webp" width="571" height="761" loading="lazy" alt="Shower valve and supply lines roughed in inside new framing"><figcaption><b>Plumbing</b>Shower valve roughed in.</figcaption></figure>
+        <figure data-k="trade"><img src="img/build-panels.webp" width="571" height="761" loading="lazy" alt="Two electrical panels with circuits landed, mounted on new framing"><figcaption><b>Electrical</b>Two panels, circuits landed.</figcaption></figure>
+        <figure class="wide" data-k="deck"><img src="img/build-deck-steps.webp" width="887" height="666" loading="lazy" alt="Pressure-treated deck with wide wraparound steps"><figcaption><b>Deck</b>Wraparound steps, pressure-treated.</figcaption></figure>
+        <figure data-k="trade"><img src="img/build-copper-runs.webp" width="571" height="761" loading="lazy" alt="Copper supply lines run through floor joists"><figcaption><b>Plumbing</b>Copper runs under the floor.</figcaption></figure>
+        <figure data-k="pool"><img src="img/build-pool-fence.webp" width="476" height="635" loading="lazy" alt="A fenced pool with a stone feature"><figcaption><b>Pool</b>Fenced, with a stone feature.</figcaption></figure>
+        <figure class="wide" data-k="deck"><img src="img/build-deck-framing.webp" width="888" height="666" loading="lazy" alt="A new deck framed around a tree, with tools on the boards"><figcaption><b>Deck</b>Decked around a tree, mid-build.</figcaption></figure>
+        <figure data-k="remodel"><img src="img/build-kitchen.webp" width="571" height="761" loading="lazy" alt="A remodeled kitchen with white cabinets, an island and new flooring"><figcaption><b>Remodel</b>Kitchen, finished.</figcaption></figure>
+        <figure class="wide" data-k="deck"><img src="img/build-deck-two-story.webp" width="888" height="666" loading="lazy" alt="A two-story deck with white rails over a covered patio"><figcaption><b>Deck</b>Two-story deck over a covered patio.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="writing-title">Writing</h2>
+        <p class="sec-note">Short fiction and a newsletter of my own.</p>
+      </div>
+      <div class="writing">
+        <article class="pub">
+          <span class="when">On Substack</span>
+          <h3>n8</h3>
+          <p>My own newsletter on Substack.</p>
+          <a class="pub-link" href="https://open.substack.com/pub/n8cox" target="_blank" rel="noopener">Read it on Substack ↗</a>
+        </article>
+        <ul class="stories" aria-label="Short stories">
+          <li><h3>Padge&rsquo;s Day</h3><p>A 120-year-old homebody takes his first trip off Earth, by sky-hook, to keep a promise on the far side of the Moon.</p></li>
+          <li><h3>How to Steer the Sun</h3><p>Two students find a way to steer the whole solar system, and humanity has to choose which way it goes.</p></li>
+          <li><h3>The Black Ships</h3><p>Black ships rise off a farming coast, and a boy carries a baby up the mountain to the temple as machines remake his village.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>More work</h2>
+        <p class="sec-note">Two operations built on the ground. Each is a system someone else can run.</p>
+      </div>
+      <div class="cases">
+
+
+        <article class="case">
+          <div class="case-top">
+            <h3>A pool installation department, from zero</h3>
+            <span class="tag">Operations</span>
+          </div>
+          <p class="sub">Bear Creek Outdoor Living asked me to stand up a new fiberglass pool installation division.</p>
+          <dl>
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>Production planning, material estimation and site logistics for the new department.</li>
+                <li>Training for a brand-new crew across excavation, outfitting, plumbing and groundwork.</li>
+                <li>Site SOPs and quality checklists, refined from installs at River Pools and Devil Dog Construction.</li>
+              </ul>
+            </dd></div>
+            <div><dt>Result</dt><dd>The company's first pool went in with a rookie crew in three days.</dd></div>
+          </dl>
+          <div class="foot"><span>Bear Creek Outdoor Living</span><span>Department lead</span></div>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <h3>Opening a package operation</h3>
+            <span class="tag">Data &amp; ops</span>
+          </div>
+          <p class="sub">At UPS in Richmond I helped open a package operation staffed entirely by seasonal employees.</p>
+          <dl>
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>SOPs documenting best practices and efficiency targets, written so a new hire could follow them on day one.</li>
+                <li>Queries and logistics reports that traced misloads to their causes and drove changes on the floor.</li>
+              </ul>
+            </dd></div>
+            <div><dt>Result</dt><dd>My team hit every quality target, with the lowest misload frequency and the fewest excess hours.</dd></div>
+          </dl>
+          <div class="foot"><span>UPS · Richmond, VA</span><span>Data specialist / supervisor</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="story-title">From the farm <em>to the frontier</em></h2>
+        <p class="sec-note">How a kid sorting screws ended up building with AI.</p>
+      </div>
+      <div class="story">
+        <ol class="chapters">
+          <li><span class="when">Growing up</span><h3>Small-town Idaho</h3>
+            <p>I grew up in a small Idaho town. At thirteen, a few friends and I got our first job, working on my dad&rsquo;s cousin&rsquo;s farm.</p></li>
+          <li><span class="when">First job</span><h3>WebWheel Technologies</h3>
+            <p>My first job in tech was sorting computer screws by thread type, by the thousands. It was also my first real exposure to computers and games, and one game above all: Privateer.</p></li>
+          <li><span class="when">2003 &ndash; 2006</span><h3>Learning to make games</h3>
+            <p>I earned a BA in Design at the University of Advancing Technology in Phoenix, graduating magna cum laude with the university&rsquo;s Innovation Award, and did a 3D design internship at Rainbow Studios.</p></li>
+          <li><span class="when">2006 &ndash; 2013</span><h3>Making games</h3>
+            <p>I designed at Electronic Arts Los Angeles, then spent nearly six years at Nihilistic Software leading teams on projects for Sony, Activision, Disney and THQ, some on prototype hardware. After that I was Design Lead at PlayFirst.</p></li>
+          <li><span class="when">2014 &ndash; 2020</span><h3>Software and operations</h3>
+            <p>I moved into UX at SecurityMetrics, then into operations at UPS, where I wrote the SOPs and ran the data behind a new package operation.</p></li>
+          <li><span class="when">2021 &ndash; 2026</span><h3>With my own hands</h3>
+            <p>Residential construction: custom homes, remodels, decks and pools, ending with building a new pool installation department from scratch.</p></li>
+          <li><span class="when">Now</span><h3>Building with AI</h3>
+            <p>Everything on this page: the West Point Star, JetBike Jousting, Node Driver and the Garden, each built with AI as a working partner.</p></li>
+        </ol>
+        <aside class="highlight" aria-label="Career highlight">
+          <span class="when">Career highlight</span>
+          <p class="pull">As a lead designer at Nihilistic Software, I got to interview Joel Manners, the lead designer of Privateer, for a role on our team.</p>
+          <p class="pull-note">Privateer is the game that pulled me into games as a kid at WebWheel and shaped my taste. Years later I was sitting across the table from the person who made it, talking design.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <p class="sec-note">Two tracks that turned out to be one skill: taking a plan and making it run.</p>
+      </div>
+      <div class="tracks">
+        <div class="track">
+          <h3>Games &amp; software · 2006–2017</h3>
+          <ol>
+            <li><span class="when">2014 – 2017</span><span class="role">UX Designer</span> · <span class="org">SecurityMetrics</span>
+              <p>Scoped features with stakeholders and set style guides. Products I worked on helped land high-value clients, including a $20 million deal.</p></li>
+            <li><span class="when">2013</span><span class="role">Design Lead</span> · <span class="org">PlayFirst</span>
+              <p>Planned live updates from telemetry across millions of players, re-scoping each sprint as the data moved.</p></li>
+            <li><span class="when">2007 – 2012</span><span class="role">Project Lead / Senior Designer</span> · <span class="org">Nihilistic Software</span>
+              <p>Led the team that delivered full-featured products on unproven prototype hardware for Sony. Major roles on projects for Activision, Sony, Disney and THQ.</p></li>
+            <li><span class="when">2006 – 2007</span><span class="role">Designer</span> · <span class="org">Electronic Arts Los Angeles</span>
+              <p>Designed key components of a launch title for a new hardware generation.</p></li>
+          </ol>
+        </div>
+        <div class="track">
+          <h3>Operations &amp; field · 2018–now</h3>
+          <ol>
+            <li><span class="when">2026 – now</span><span class="role">Media &amp; Automation</span> · <span class="org">Self-employed</span>
+              <p>Run the West Point Star and build AI workflows for content, scheduling and distribution.</p></li>
+            <li><span class="when">2023 – 2026</span><span class="role">Installation Lead → Department Manager</span> · <span class="org">River Pools, Devil Dog Construction, Bear Creek</span>
+              <p>Ran pool installs and renovations from plans and permits to finish, and wrote the SOPs for the crews.</p></li>
+            <li><span class="when">2021 – 2023</span><span class="role">Project Lead</span> · <span class="org">B&amp;D Contracting</span>
+              <p>Custom home finish-out, flood remediation and remodels: framing, plumbing, electrical and finish work.</p></li>
+            <li><span class="when">2018 – 2020</span><span class="role">Data Specialist / Operations Supervisor</span> · <span class="org">UPS</span>
+              <p>SOPs, logistics reporting and a seasonal team that hit every quality target.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>What I bring</h2></div>
+      <div class="skills">
+        <div>
+          <h3>Design</h3>
+          <ul>
+            <li>Systems and game design</li>
+            <li>UX, user stories and style guides</li>
+            <li>Interaction design for AI tools</li>
+            <li>Design docs and technical specs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operations</h3>
+          <ul>
+            <li>Standing up new departments and crews</li>
+            <li>SOPs and QA checklists</li>
+            <li>Production planning and estimating</li>
+            <li>Data queries and logistics reporting</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Build</h3>
+          <ul>
+            <li>Spec-driven building with AI agents</li>
+            <li>AI workflow automation with Claude</li>
+            <li>Newsletter and web publishing</li>
+            <li>Residential electrical, low-voltage and plumbing</li>
+            <li>Excavation and equipment operation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="edu">
+        <div><strong>BA in Design</strong>, University of Advancing Technology, Phoenix</div>
+        <div>Magna cum laude · University Innovation Award · 3D design internship at Rainbow Studios</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="workshop">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>On the workbench</h2>
+        <p class="sec-note">Ideas in progress.</p>
+      </div>
+      <div class="shelf">
+        <div class="idea">
+          <span class="tag">Hardware concept</span>
+          <h3>Wrist display bracer</h3>
+          <p>A flexible touchscreen worn on the forearm, with its own battery, that mirrors whatever device you cast to it. Built for hands-busy work as much as a second screen at a desk.</p>
+        </div>
+        <div class="idea">
+          <span class="tag">Newsletter model</span>
+          <h3>The local newsletter kit, town two</h3>
+          <p>Taking the West Point Star's pipeline and sales kit to a second town, to test whether an AI-run local paper can pay for itself as a repeatable business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Let's build something that runs.</h2>
+        <p class="sec-note" style="margin-top:12px">I'm open to game and systems design roles, and to freelance work: gamified production, production audits and site organization, AI workflows, prototypes, and design-to-build planning from spec to real-world execution.</p>
+      </div>
+      <ul class="reach" aria-label="Contact">
+        <li><span class="when">Email</span><a href="mailto:nathantoddcox@gmail.com">nathantoddcox@gmail.com</a></li>
+        <li><span class="when">LinkedIn</span><a href="https://www.linkedin.com/in/nathantoddcox" target="_blank" rel="noopener">linkedin.com/in/nathantoddcox ↗</a></li>
+        <li><span class="when">Resume</span><a href="resume.pdf" target="_blank" rel="noopener">Download my resume (PDF) ↗</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Nathan Cox</span>
+    <span>West Point, Virginia</span>
+  </div>
+</footer>
+
+<script>
+  try { document.getElementById("year").textContent = new Date().getFullYear(); } catch (e) {}
+
+  // Timeline: add a milestone by adding one line here; the rail, filters and counter update on their own.
+  const MILESTONES = [
+    { p: "jb", date: "2019", title: "The design notes", body: "I wrote JetBike Jousting's design notes in 2019. Seven years later they're the spec the AI agents build from." },
+    { p: "al", date: "2026-04-06", title: "First playable thought network", body: "A phone prototype: idea nodes like Seed, Amplifier, Filter and Transformer, with AI players taking turns beside you.", img: "img/al-tl-prototype.webp", w: 447, h: 500, alt: "ALIGNMENT phone prototype showing a small network of glowing idea nodes and a turn bar." },
+    { p: "al", date: "2026-04-20", title: "Working it out on the whiteboard", body: "The core idea in marker: a personal AI that becomes an extension of yourself, and a balancing game to steer it.", img: "img/al-tl-whiteboard.webp", w: 460, h: 690, alt: "Handwritten whiteboard titled ALIGNMENT with notes on personal AI and a balancing game." },
+    { p: "al", date: "2026-05-26", title: "A canvas of hundreds of nodes", body: "Version 0.9 of the ALIGNMENT canvas, with Claude plugged in from the terminal as one of the players.", img: "img/al-tl-canvas.webp", w: 877, h: 433, alt: "Dense ALIGNMENT graph of hundreds of linked nodes in teal and violet, with a Claude terminal slot on the left." },
+    { p: "al", date: "2026-05-31", title: "A tree that grows as it's seen", body: "An experiment in growth: a glowing tree that grows each time it's perceived, built in one session with Claude Code.", img: "img/al-tl-tree.webp", w: 376, h: 494, alt: "A glowing green tree of linked nodes rising from a branching yellow trunk on a dark background." },
+    { p: "al", date: "2026-06-09", title: "The substrate view", body: "Work laid out as stacked story nodes by day, so a project's history becomes something you can walk through.", img: "img/al-tl-substrate.webp", w: 571, h: 640, alt: "Columns of glowing story nodes stacked by date above a long horizontal row of nodes." },
+    { p: "nd", date: "2026-06", title: "Node Driver starts", body: "A project kept as nested bullets in one outline file that the AI and I both work in." },
+    { p: "al", date: "2026-07-08", title: "A live demo in Richmond", body: "An ALIGNMENT canvas run as a supply chain for AI Ready RVA's manufacturing and supply chain AI cohort launch.", link: "rva-demo/index.html" },
+    { p: "jb", date: "2026-07-10", title: "First run down the track", body: "Grey-box build: a rider with a lance, a bike, and a rail down the middle of the lane.", img: "img/jb-tl-greybox.webp", w: 571, h: 700, alt: "Early JetBike build: a blocky rider on a jet bike beside a red rail under a sunset sky." },
+    { p: "jb", date: "2026-07-12", title: "Ink and a canyon", body: "Ink shading lands, the track drops into a canyon, and a debug readout tracks speed and boost.", img: "img/jb-tl-canyon.webp", w: 366, h: 805, alt: "JetBike build window showing a rider racing down an ink-shaded orange canyon." },
+    { p: "al", date: "2026-07-25", title: "Architecture on the whiteboard", body: "The next ALIGNMENT stack sketched by hand: substrate, the Atlas framework, a hypergraph cortex, and local and cloud models.", img: "img/al-tl-architecture.webp", w: 571, h: 761, alt: "Hand-drawn architecture diagram with Substrate, Atlas Framework and connections to local and cloud AI models." },
+    { p: "jb", date: "2026-10-01", title: "Riders and a title screen", body: "Concepts for the four riders next to the new title screen: all advanced tech, armor and lance.", img: "img/jb-tl-riders.webp", w: 900, h: 512, alt: "Four armored rider concepts beside the JetBike Jousting title screen with Gear and Joust buttons." },
+    { p: "jb", date: "2026-11-16", title: "Pick your bike", body: "The comic-style garage: VANGUARD, ridden by KESS, the balanced bike every other machine is read against.", img: "img/jb-tl-vanguard.webp", w: 726, h: 1396, alt: "Bike select screen showing the VANGUARD jet bike ridden by KESS, with engine, thruster and plating parts." },
+    { p: "jb", date: "2026-11-16", title: "Boost or dodge", body: "Mid-pass, a timing bar decides it: boost early, or dodge the lance.", img: "img/jb-tl-boost.webp", w: 558, h: 1040, alt: "First-person joust down an arena lane with a timing bar marked Boost and Dodge and two big buttons." },
+    { p: "jb", date: "2026-11-16", title: "Outpointed", body: "The result screen. Losing is funny, so go again.", img: "img/jb-tl-outpointed.webp", w: 560, h: 1110, alt: "Result screen reading OUTPOINTED, scoring 0 to 5 against VANCE, with Gear, Menu and Joust buttons." },
+    { p: "nd", date: "2026-11-26", title: "Node Driver in the browser", body: "A demo anyone can open: drop in a project file and it becomes an outline you can work in.", link: "node-driver-demo/" }
+  ];
+  const NAMES = { jb: "JetBike Jousting", al: "ALIGNMENT", nd: "Node Driver" };
+  const COLORS = { jb: "var(--jb-orange)", al: "var(--grove-leaf)", nd: "#a78bfa" };
+  function fmtDate(d) {
+    const parts = d.split("-");
+    if (parts.length === 1) return parts[0];
+    const m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+parts[1] - 1];
+    return parts.length === 2 ? m + " " + parts[0] : m + " " + (+parts[2]) + ", " + parts[0];
+  }
+  (function initTimeline() {
+    const root = document.querySelector("[data-tl]");
+    if (!root) return;
+    const rail = root.querySelector(".tl-rail"), media = root.querySelector(".tl-media");
+    const meta = root.querySelector(".tl-meta"), head = root.querySelector(".tl-head"), body = root.querySelector(".tl-body");
+    const count = root.querySelector(".tl-count"), prev = root.querySelector('[data-step="-1"]'), next = root.querySelector('[data-step="1"]');
+    const all = MILESTONES.slice().sort((a, b) => a.date.localeCompare(b.date));
+    let filter = "all", list = all, idx = 0;
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function buildRail() {
+      rail.replaceChildren();
+      list.forEach((m, i) => {
+        const li = el("li"), b = el("button");
+        b.type = "button";
+        const d = el("span", "d"); d.append(el("i", "dot " + m.p), fmtDate(m.date));
+        b.append(d, el("span", "t", m.title));
+        b.addEventListener("click", () => show(i, true));
+        b.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(Math.max(0, Math.min(list.length - 1, idx + (e.key === "ArrowRight" ? 1 : -1))), true, true); }
+        });
+        li.append(b); rail.append(li);
+      });
+    }
+    function show(i, scroll, focus) {
+      idx = i; const m = list[i];
+      rail.querySelectorAll("button").forEach((b, j) => {
+        if (j === i) { b.setAttribute("aria-current", "step"); b.style.setProperty("--sel", COLORS[m.p]); } else b.removeAttribute("aria-current");
+      });
+      const cur = rail.children[i] && rail.children[i].firstChild;
+      if (cur && scroll) {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        rail.scrollTo({ left: cur.parentNode.offsetLeft - rail.offsetLeft - 8, behavior: reduce ? "auto" : "smooth" });
+      }
+      if (cur && focus) cur.focus();
+      media.replaceChildren();
+      if (m.img) {
+        const im = el("img"); im.src = m.img; im.alt = m.alt || ""; im.width = m.w; im.height = m.h; im.decoding = "async";
+        media.append(im);
+      } else {
+        const c = el("div", "card"); c.append(el("b", null, NAMES[m.p]), m.title);
+        if (m.link) { const a = el("a", null, " Try it \u2197"); a.href = m.link; a.target = "_blank"; a.rel = "noopener"; a.style.display = "block"; a.style.marginTop = "12px"; a.style.color = "#c4b5fd"; c.append(a); }
+        media.append(c);
+      }
+      meta.replaceChildren(el("i", "dot " + m.p), NAMES[m.p] + " \u00b7 " + fmtDate(m.date));
+      head.textContent = m.title; body.textContent = m.body;
+      count.textContent = (i + 1) + " / " + list.length;
+      prev.disabled = i === 0; next.disabled = i === list.length - 1;
+    }
+    root.querySelectorAll(".tl-filters button").forEach((b) => b.addEventListener("click", () => {
+      filter = b.dataset.f;
+      root.querySelectorAll(".tl-filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      list = filter === "all" ? all : all.filter((m) => m.p === filter);
+      buildRail(); show(list.length - 1, true);
+    }));
+    prev.addEventListener("click", () => { if (idx > 0) show(idx - 1, true); });
+    next.addEventListener("click", () => { if (idx < list.length - 1) show(idx + 1, true); });
+    buildRail(); show(list.length - 1, true);
+  })();
+  (function initBuilds() {
+    const bar = document.querySelector("[data-builds-filter]");
+    const grid = document.querySelector("[data-builds]");
+    if (!bar || !grid) return;
+    bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const f = b.dataset.f;
+      bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      grid.querySelectorAll("figure").forEach((fig) => { fig.hidden = f !== "all" && fig.dataset.k !== f; });
+    }));
+  })();
+
+  (function initSoul() {
+    try {
+      const svg = document.getElementById("soul-svg"), card = document.getElementById("soul-card");
+      if (!svg || !card) return;
+      const C = { x: 200, y: 215 }, R = { proven: 78, practice: 138, frontier: 196 };
+      const NODES = [
+        { id:"core", ring:"core", status:"proven", label:"Strategy", text:"The center every tactic points back to." },
+        { id:"sop", sector:"Systems", a:-45, ring:"proven", status:"proven", label:"SOPs", text:"Procedures that let a crew run without me, written at UPS and in construction." },
+        { id:"dept", sector:"Systems", a:-70, ring:"practice", status:"proven", label:"Dept builder", text:"Stood up a new pool installation department from nothing." },
+        { id:"trades", sector:"Systems", a:-20, ring:"practice", status:"proven", label:"Field trades", text:"Framing, plumbing, electrical, excavation and pools." },
+        { id:"auto", sector:"Systems", a:-40, ring:"frontier", status:"frontier", label:"Automation", parent:"trades", text:"Where field work and controls meet. Next on the frontier." },
+        { id:"game", sector:"Craft", a:-135, ring:"proven", status:"proven", label:"Game design", text:"EA, Nihilistic and PlayFirst." },
+        { id:"ux", sector:"Craft", a:-110, ring:"practice", status:"proven", label:"UX", text:"Product and data design at SecurityMetrics." },
+        { id:"write", sector:"Craft", a:-150, ring:"practice", status:"dormant", label:"Writing", text:"Short stories and a Substack. Has history, waiting to be picked back up." },
+        { id:"align", sector:"Craft", a:-100, ring:"frontier", status:"active", label:"ALIGNMENT", text:"A visual workspace for thinking with AI." },
+        { id:"star", sector:"Craft", a:-125, ring:"frontier", status:"active", label:"The Star", text:"The West Point Star, out every Thursday." },
+        { id:"jb", sector:"Craft", a:-152, ring:"frontier", status:"active", label:"JetBike", text:"JetBike Jousting, the game in progress." },
+        { id:"fit", sector:"Body", a:120, ring:"proven", status:"active", label:"Fitness", text:"The trunk the Body practices grow from." },
+        { id:"lift", sector:"Body", a:102, ring:"practice", status:"active", label:"Lifting", parent:"fit", text:"Three sessions a week. The minimum counts." },
+        { id:"run", sector:"Body", a:128, ring:"practice", status:"active", label:"Trail running", parent:"fit", text:"Out on the trail, streak or not." },
+        { id:"team", sector:"Body", a:154, ring:"practice", status:"active", label:"Team sports", parent:"fit", text:"Play that doesn't feel like maintenance." },
+        { id:"guitar", sector:"Body", a:170, ring:"frontier", status:"dormant", label:"Guitar", text:"Stalled at a hard skill. The restart is the lesson." },
+        { id:"reset", sector:"Spirit", a:45, ring:"proven", status:"proven", label:"Reset", text:"A low-cost on-ramp that gives back more than it takes." },
+        { id:"comm", sector:"Spirit", a:20, ring:"practice", status:"active", label:"Community", text:"Showing up in rooms of new people on purpose." },
+        { id:"values", sector:"Spirit", a:68, ring:"practice", status:"proven", label:"Values", text:"A weekly few minutes on why something matters." },
+        { id:"promise", sector:"Spirit", a:30, ring:"frontier", status:"active", label:"The Promise", text:"Keeping promises to yourself, logged as totals, not streaks." }
+      ];
+      const THREADS = [
+        { id:"backbone", label:"Builds the backbone", color:"#5fd4e8", members:["sop","dept","game","align","star"], text:"Across games, operations and software: building the structure other people run on." },
+        { id:"bridge", label:"Digital meets physical", color:"#b89cf2", members:["ux","trades","auto","jb"], text:"Design sense plus hands that have wired, plumbed and dug." },
+        { id:"promise", label:"Consistency", color:"#f0a53c", members:["promise","fit","lift","run"], text:"Totals over streaks. Rest counts." }
+      ];
+      const STYLE = { proven:{fill:"#0e2a33",stroke:"#5fd4e8",dot:"#5fd4e8",dash:"",text:"#dbe6ea"}, active:{fill:"#2a1c08",stroke:"#f0a53c",dot:"#f0a53c",dash:"",text:"#f3d8ae"}, dormant:{fill:"#0b1014",stroke:"#3f8696",dot:null,dash:"",text:"#9db0b8"}, frontier:{fill:"#0b1014",stroke:"#7d8f98",dot:null,dash:"3 2.5",text:"#7d8f98"} };
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+      NODES.forEach(n => { if (n.ring === "core") { n.x = C.x; n.y = C.y; } else { const t = n.a * Math.PI / 180; n.x = C.x + R[n.ring] * Math.cos(t); n.y = C.y + R[n.ring] * Math.sin(t); } });
+      const by = Object.fromEntries(NODES.map(n => [n.id, n]));
+      Object.values(R).forEach(r => mk("circle", { cx:C.x, cy:C.y, r, fill:"none", stroke:"#1b2a33" }, svg));
+      [-90,0,90,180].forEach(a => { const t = a*Math.PI/180; mk("line", { x1:C.x, y1:C.y, x2:C.x+215*Math.cos(t), y2:C.y+215*Math.sin(t), stroke:"#17242c" }, svg); });
+      [["Craft",-40,0,"start"],["Systems",440,0,"end"],["Body",-40,440,"start"],["Spirit",440,440,"end"]].forEach(([t,x,y,an]) => { mk("text", { x, y, class:"sector", "text-anchor":an }, svg).textContent = t; });
+      const vines = mk("g", {}, svg);
+      NODES.forEach(n => { if (n.ring === "core") return;
+        const par = n.parent ? by[n.parent] : n.ring === "proven" ? by.core : NODES.filter(m => m.sector === n.sector && m.ring === (n.ring === "frontier" ? "practice" : "proven")).sort((a,b) => Math.abs(a.a-n.a)-Math.abs(b.a-n.a))[0] || by.core;
+        const mx=(par.x+n.x)/2, my=(par.y+n.y)/2;
+        mk("path", { d:`M${par.x},${par.y} Q${mx+(C.x-mx)*0.12},${my+(C.y-my)*0.12} ${n.x},${n.y}`, fill:"none", stroke:"#2a3b45", "stroke-width":1.1, class:"vine", "data-a":par.id, "data-b":n.id }, vines); });
+      const hubs = mk("g", {}, svg);
+      THREADS.forEach(th => { const ms = th.members.map(id => by[id]);
+        let hx = ms.reduce((s,m)=>s+m.x,0)/ms.length, hy = ms.reduce((s,m)=>s+m.y,0)/ms.length; hx += (C.x-hx)*0.18; hy += (C.y-hy)*0.18;
+        const g = mk("g", { "data-t":th.id }, hubs);
+        ms.forEach(m => { const cx=(hx+m.x)/2+(m.y-hy)*0.12, cy=(hy+m.y)/2-(m.x-hx)*0.12; mk("path", { d:`M${hx},${hy} Q${cx},${cy} ${m.x},${m.y}`, fill:"none", stroke:th.color, "stroke-width":1.3, opacity:.35, class:"vine tv", "data-t":th.id }, g); });
+        const hub = mk("g", { class:"hub", role:"button", tabindex:0, "aria-label":"Thread: "+th.label, "data-t":th.id }, g);
+        mk("rect", { x:hx-5, y:hy-5, width:10, height:10, transform:`rotate(45 ${hx} ${hy})`, fill:"#0b1014", stroke:th.color, "stroke-width":1.6 }, hub);
+        const go = () => pickThread(th); hub.addEventListener("click", go); hub.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); go(); } }); });
+      const nodesG = mk("g", {}, svg);
+      NODES.forEach(n => { const st = STYLE[n.status], r = n.ring === "core" ? 15 : 8.5;
+        const g = mk("g", { class:"n", "data-id":n.id, role:"button", tabindex:0, "aria-label":`${n.label}, ${n.status}` }, nodesG);
+        mk("circle", { cx:n.x, cy:n.y, r:r+10, fill:"transparent" }, g);
+        mk("circle", { cx:n.x, cy:n.y, r, fill: n.ring==="core" ? "#5fd4e8" : st.fill, stroke:st.stroke, "stroke-width":1.8, "stroke-dasharray":st.dash }, g);
+        if (st.dot && n.ring !== "core") mk("circle", { cx:n.x, cy:n.y, r:3, fill:st.dot }, g);
+        const dx=n.x-C.x, dy=n.y-C.y; let an="middle", lx=n.x, ly=n.y+r+11;
+        if (n.ring==="core") ly = n.y+r+13; else if (Math.abs(dx) > Math.abs(dy)*1.6) { an = dx>0?"start":"end"; lx = n.x+(dx>0?r+5:-r-5); ly = n.y+3.5; } else if (dy<0) ly = n.y-r-5;
+        mk("text", { x:lx, y:ly, "text-anchor":an, fill: n.ring==="core" ? "#dbe6ea" : st.text, class:"lbl" }, g).textContent = n.label;
+        const go = () => pickNode(n); g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); go(); } }); });
+      function show(title, meta, text) { const st = document.createElement("strong"); st.textContent = title; const em = document.createElement("em"); em.textContent = meta; const sp = document.createElement("span"); sp.textContent = text; card.replaceChildren(st, em, sp); }
+      function focus(ids, tid) {
+        svg.querySelectorAll(".n").forEach(g => g.classList.toggle("dimmed", !ids.has(g.dataset.id)));
+        svg.querySelectorAll(".vine").forEach(v => { const on = v.dataset.t ? v.dataset.t === tid : (ids.has(v.dataset.a) && ids.has(v.dataset.b)); v.classList.toggle("dimmed", !on); });
+        svg.querySelectorAll(".hub").forEach(h => h.classList.toggle("dimmed", !!tid && h.dataset.t !== tid));
+      }
+      function pickNode(n) {
+        const ids = new Set([n.id]); svg.querySelectorAll(".vine:not(.tv)").forEach(v => { if (v.dataset.a===n.id) ids.add(v.dataset.b); if (v.dataset.b===n.id) ids.add(v.dataset.a); });
+        focus(ids, THREADS.find(t => t.members.includes(n.id))?.id || null);
+        show(n.label, (n.sector ? n.sector + " · " : "") + n.status, n.text);
+      }
+      function pickThread(th) { focus(new Set(th.members), th.id); show(th.label, "Thread · " + th.members.length + " nodes", th.text); }
+    } catch (e) {}
+  })();
+</script>

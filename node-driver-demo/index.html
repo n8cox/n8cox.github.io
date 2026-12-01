@@ -1,0 +1,580 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node Driver Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one-screen tool. Identity strip on top, tab bar, then the working surface
+   (outline or roster) with a slim side panel that folds under on phones.
+   Single dark look on purpose, matching the Node Driver app itself. */
+:root {
+  --bg: #0a0a0b;
+  --panel: #111113;
+  --row: #141416;
+  --row-hover: #1a1a1e;
+  --line: #2a2a30;
+  --fg: #e4e4e7;
+  --muted: #8b8b94;
+  --dim: #5d5d66;
+  --accent: #3b82f6;
+  --human: #fbbf24;
+  --hemisphere: #a78bfa;
+  --connection: #34d399;
+  --motor: #f87171;
+  --moon: #f4e9c8;
+  --drive-glow: rgba(251, 191, 36, 0.14);
+  --drive-line: rgba(251, 191, 36, 0.55);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 13px/1.4 var(--sans); -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+.strip {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-block: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.product { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ident { min-width: 0; flex: 1 1 200px; display: flex; gap: 8px; align-items: baseline; overflow: hidden; }
+.ident b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ident span { color: var(--dim); font: 11px var(--mono); white-space: nowrap; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--line); background: var(--row); border-radius: 5px;
+  padding: 5px 10px; font-size: 12px; cursor: pointer;
+}
+.btn:hover { background: var(--row-hover); }
+.btn.primary { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); background: color-mix(in srgb, var(--accent) 22%, var(--row)); }
+.btn[aria-disabled="true"] { color: var(--dim); cursor: not-allowed; }
+
+.tabs {
+  display: flex; gap: 2px; border-bottom: 1px solid var(--line); background: var(--panel);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.tab {
+  border: 0; background: none; padding: 8px 12px; cursor: pointer; color: var(--muted);
+  font: 500 12px var(--sans); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+.surface { min-width: 0; overflow: auto; }
+.side {
+  border-left: 1px solid var(--line); background: var(--panel); overflow: auto;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 16px;
+}
+.side h2 { margin: 0 0 6px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.side p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--row); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.stat b { display: block; font: 600 16px var(--mono); font-variant-numeric: tabular-nums; }
+.stat small { color: var(--dim); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); }
+kbd { font: 11px var(--mono); background: var(--row); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: var(--fg); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.soon { border: 1px dashed var(--line); border-radius: 6px; padding: 10px; }
+.soon ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+/* Outline */
+.bar {
+  position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 16px;
+  font: 11px var(--mono); color: var(--dim);
+}
+.bar .path { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 160px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.seg button { border: 0; background: var(--row); padding: 3px 9px; cursor: pointer; font: 11px var(--mono); color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--row-hover); color: var(--fg); }
+ul.ol { list-style: none; margin: 0; padding: 6px 0 40px; }
+ul.ol ul { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: flex-start; gap: 6px; padding: 3px 16px 3px 0; min-height: 28px; }
+.item:hover { background: var(--row); }
+.item.focus { background: var(--row-hover); }
+.caret {
+  width: 18px; height: 22px; border: 0; background: none; color: var(--dim); cursor: pointer;
+  display: grid; place-items: center; flex: none; font-size: 10px; padding: 0;
+}
+.caret.leaf { visibility: hidden; }
+.caret[aria-expanded="false"] { transform: rotate(-90deg); }
+.moon { width: 22px; height: 22px; border: 0; background: none; padding: 3px; cursor: pointer; flex: none; border-radius: 50%; }
+.moon:hover { background: var(--row-hover); }
+.moon svg { display: block; }
+.txt { flex: 1; min-width: 0; padding: 2px 0; outline: none; overflow-wrap: anywhere; white-space: pre-wrap; }
+.txt.h { font-weight: 600; }
+.txt.code { font: 12px var(--mono); color: var(--muted); }
+.txt.done { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--line); }
+.num { font: 11px var(--mono); color: var(--dim); min-width: 46px; padding-top: 3px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.who { font: 10px var(--mono); color: var(--dim); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-top: 3px; flex: none; }
+.drop {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); border: 2px dashed var(--accent);
+  font: 600 14px var(--mono); color: var(--fg);
+}
+.toast {
+  position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; font-size: 12px;
+}
+
+/* Roster */
+.rost-head { padding: 8px 16px; font: 11px var(--mono); color: var(--dim); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.rrow {
+  display: grid; grid-template-columns: 18px 18px minmax(0, 1fr); gap: 0 8px; align-items: start;
+  padding: 7px 16px 7px 12px; border-bottom: 1px solid var(--line); background: var(--row); cursor: default;
+  border-left: 3px solid transparent;
+}
+.rrow.exp { cursor: pointer; }
+.rrow:hover { background: var(--row-hover); }
+.rrow.driving { background: linear-gradient(90deg, var(--drive-glow), var(--row) 60%); border-left-color: var(--drive-line); }
+.rrow.act { background: var(--bg); }
+.glyph { font-size: 13px; line-height: 20px; text-align: center; }
+.r-human .glyph { color: var(--human); } .r-hemisphere .glyph { color: var(--hemisphere); }
+.r-connection .glyph { color: var(--connection); } .r-motor .glyph { color: var(--motor); }
+.rtop { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+.rtop b { font-weight: 600; }
+.rtop .purpose { color: var(--muted); min-width: 0; }
+.rbody { grid-column: 3; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font: 11px var(--mono); color: var(--dim); margin-top: 2px; }
+.pill { border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; color: var(--muted); }
+.pill.drive { color: var(--human); border-color: var(--drive-line); }
+.rolelab { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.r-human .rolelab { color: var(--human); } .r-hemisphere .rolelab { color: var(--hemisphere); }
+.r-connection .rolelab { color: var(--connection); } .r-motor .rolelab { color: var(--motor); }
+.skel { height: 10px; border-radius: 3px; background: var(--row-hover); width: 40%; margin: 4px 0; animation: pulse 1s infinite alternate; }
+@keyframes pulse { to { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+@media (max-width: 760px) {
+  .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .side { border-left: 0; border-top: 1px solid var(--line); max-height: 38vh; }
+  .num { min-width: 34px; }
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<div class="app">
+  <header class="strip">
+    <span class="product">Node Driver</span>
+    <div class="ident"><b id="projName">Sample project</b><span id="projMeta">demo · runs in your browser</span></div>
+    <div class="actions">
+      <button class="btn primary" id="openBtn" type="button">Open a project file</button>
+      <button class="btn" id="sampleBtn" type="button">Load sample</button>
+      <button class="btn" id="copyBtn" type="button">Copy as Markdown</button>
+      <button class="btn" id="aiBtn" type="button" aria-disabled="true" title="Coming in the next version">Link your AI</button>
+      <input type="file" id="fileIn" hidden accept=".md,.markdown,.txt,.json,.opml,.org,.yaml,.yml,.csv,.js,.ts,.py,.html,.css">
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-outline" aria-selected="true" type="button">Project outline</button>
+    <button class="tab" role="tab" id="tab-roster" aria-selected="false" type="button">Ensemble roster</button>
+  </nav>
+  <div class="work">
+    <main class="surface" id="surface"></main>
+    <aside class="side" id="side"></aside>
+  </div>
+</div>
+<div class="drop" id="drop" hidden>Drop a file to linearize it</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const STORE = 'nd-demo-outline-v1';
+const PHASES = ['new', 'crescent', 'quarter', 'gibbous', 'full', 'done'];
+const PHASE_LABEL = { new: 'Not started', crescent: 'Started', quarter: 'Under way', gibbous: 'Nearly there', full: 'Ready for review', done: 'Done' };
+
+/* Moon-phase status icons, drawn from the same six states the Node Driver canvas uses. */
+function moonSVG(phase) {
+  const c = 'var(--moon)', d = 'var(--line)';
+  const base = `<circle cx="8" cy="8" r="6.5" fill="none" stroke="${d}" stroke-width="1"/>`;
+  let fill = '';
+  if (phase === 'crescent') fill = `<path d="M8 1.5a6.5 6.5 0 0 1 0 13a4.2 6.5 0 0 0 0-13z" fill="${c}"/>`;
+  if (phase === 'quarter') fill = `<path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="${c}"/>`;
+  if (phase === 'gibbous') fill = `<path d="M8 1.5a6.5 6.5 0 0 1 0 13a3.6 6.5 0 0 1 0-13z" fill="${c}"/>`;
+  if (phase === 'full') fill = `<circle cx="8" cy="8" r="6.5" fill="${c}"/>`;
+  if (phase === 'done') fill = `<circle cx="8" cy="8" r="6.5" fill="var(--connection)"/><path d="M5 8.3l2 2 4-4.4" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${base}${fill}</svg>`;
+}
+
+/* ---------- Linearizer: turn a project file into a tree of bullets ---------- */
+let uid = 0;
+const node = (text, kind = '') => ({ id: 'n' + (++uid), text, kind, status: 'new', author: 'file', collapsed: false, children: [] });
+
+function fromMarkdown(src) {
+  const root = node('root'); const stack = [{ level: 0, n: root }];
+  let listBase = null; const lines = src.replace(/\r/g, '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*```/.test(line)) {               // code fence -> one code bullet
+      const buf = []; i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+      const parent = currentParent(); parent.children.push(node(buf.join('\n').trim() || '(empty code block)', 'code'));
+      continue;
+    }
+    const h = line.match(/^(#{1,6})\s+(.*)$/);
+    if (h) {
+      const level = h[1].length;
+      while (stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop();
+      const n = node(clean(h[2]), 'h'); stack[stack.length - 1].n.children.push(n);
+      stack.push({ level, n }); listBase = null; continue;
+    }
+    const li = line.match(/^(\s*)(?:[-*+]|\d+[.)])\s+(?:\[( |x|X)\]\s+)?(.*)$/);
+    if (li) {
+      const indent = li[1].replace(/\t/g, '  ').length;
+      const headingTop = stack.filter(s => s.level <= 6 && !s.list).length;
+      while (stack.length > headingTop && stack[stack.length - 1].indent >= indent) stack.pop();
+      const n = node(clean(li[3])); if (li[2] && li[2].toLowerCase() === 'x') n.status = 'done';
+      stack[stack.length - 1].n.children.push(n);
+      stack.push({ level: 99, list: true, indent, n }); continue;
+    }
+    const t = line.trim();
+    if (!t || /^[-=_*]{3,}$/.test(t) || /^\|?[-:| ]+\|?$/.test(t)) continue;
+    while (stack.length > 1 && stack[stack.length - 1].list) stack.pop();
+    currentParent().children.push(node(clean(t)));
+  }
+  return root;
+  function currentParent() { let s = stack.length - 1; while (s > 0 && stack[s].list) s--; return stack[s].n; }
+}
+function clean(s) { return s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^\|\s*|\s*\|$/g, '').replace(/\s*\|\s*/g, ' · ').trim(); }
+
+function fromIndented(src) {
+  const root = node('root'); const stack = [{ indent: -1, n: root }];
+  for (const raw of src.replace(/\r/g, '').split('\n')) {
+    if (!raw.trim()) continue;
+    const indent = raw.replace(/\t/g, '  ').match(/^ */)[0].length;
+    while (stack[stack.length - 1].indent >= indent) stack.pop();
+    const n = node(raw.trim().replace(/^[-*+]\s+/, ''));
+    stack[stack.length - 1].n.children.push(n); stack.push({ indent, n });
+  }
+  return root;
+}
+function fromJSON(src) {
+  const data = JSON.parse(src);
+  const walk = (key, v) => {
+    if (v && typeof v === 'object') {
+      const n = node(key, 'h');
+      for (const [k, val] of Object.entries(v)) n.children.push(walk(Array.isArray(v) ? `${+k + 1}` : k, val));
+      if (Array.isArray(v) && v.every(x => typeof x !== 'object')) { n.children = v.map(x => node(String(x))); }
+      return n;
+    }
+    return node(`${key}: ${v}`);
+  };
+  const root = node('root'); const top = walk('root', data); root.children = top.children; return root;
+}
+function fromOPML(src) {
+  const doc = new DOMParser().parseFromString(src, 'text/xml');
+  const conv = el => { const n = node(el.getAttribute('text') || el.getAttribute('title') || ''); for (const c of el.children) if (c.tagName === 'outline') n.children.push(conv(c)); return n; };
+  const root = node('root'); const body = doc.querySelector('body'); if (body) for (const c of body.children) root.children.push(conv(c)); return root;
+}
+function linearize(name, text) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  try {
+    if (ext === 'json') return fromJSON(text);
+    if (ext === 'opml') return fromOPML(text);
+    if (['md', 'markdown'].includes(ext)) return fromMarkdown(text);
+  } catch (e) { /* fall through to indentation */ }
+  if (/^#{1,6}\s/m.test(text) || /^\s*[-*+]\s/m.test(text)) return fromMarkdown(text);
+  return fromIndented(text);
+}
+
+/* ---------- Sample project file (Node Driver's own plan, as Markdown) ---------- */
+const SAMPLE_NAME = 'node-driver/ROADMAP.md';
+const SAMPLE = `# Node Driver
+Standalone working interface for machine-intelligence ensembles.
+## v1 roster (shipped)
+- [x] Identity strip and driver roster
+- [x] Roles: human, hemisphere, connection, motor
+  - [x] Human-first roster order
+  - [x] Role glyphs and colours
+- [x] Lazy expand into activity sub-nodes
+- [x] Driving badge, keyboard focus, refresh on R
+- [x] Adapter seam: SampleAdapter, HttpAdapter stub
+- [x] macOS desktop app (Electron)
+## Browser demo (this page)
+- [x] Run with no install, no keys
+- [x] Linearize a project file into nested bullets
+  - [x] Markdown headings and lists
+  - [x] JSON objects and arrays
+  - [x] OPML and indented text
+- [x] Status per bullet, drawn as moon phases
+- [x] Copy the outline back out as Markdown
+## Next: work with your own AI
+- Sign in and keep projects between visits
+- Link the AI you already use
+  - Through a connector, so your AI reads and edits the outline
+  - Every change it makes shows who made it
+- Shared H canvas beside the roster
+  - Selection sync both ways
+`;
+
+/* ---------- State ---------- */
+let state = load() || { name: SAMPLE_NAME, root: linearize(SAMPLE_NAME, SAMPLE), view: 'tree' };
+let focusId = null;
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.root) { uid = maxId(s.root); return s; } } catch (e) {}
+  return null;
+}
+function maxId(n) { let m = +String(n.id).slice(1) || 0; for (const c of n.children) m = Math.max(m, maxId(c)); return m; }
+
+function find(id, n = state.root, parent = null) {
+  for (let i = 0; i < n.children.length; i++) {
+    const c = n.children[i]; if (c.id === id) return { node: c, parent: n, index: i };
+    const r = find(id, c, n); if (r) return r;
+  }
+  return null;
+}
+function visible(n = state.root, out = []) {
+  for (const c of n.children) { out.push(c); if (!c.collapsed) visible(c, out); }
+  return out;
+}
+function count(n = state.root) {
+  let total = 0, done = 0, depth = 0;
+  (function w(x, d) { for (const c of x.children) { total++; if (c.status === 'done') done++; depth = Math.max(depth, d); w(c, d + 1); } })(n, 1);
+  return { total, done, depth };
+}
+
+/* ---------- Render: outline ---------- */
+const surface = $('#surface'), side = $('#side');
+let tab = 'outline';
+
+function renderOutline() {
+  $('#projName').textContent = state.name.split('/').pop();
+  $('#projMeta').textContent = state.name.includes('/') ? state.name : 'opened file';
+  const bar = `<div class="bar"><span class="path">${esc(state.name)}</span>
+    <span class="seg" role="group" aria-label="View">
+      <button type="button" data-view="tree" aria-pressed="${state.view === 'tree'}">Nested</button>
+      <button type="button" data-view="linear" aria-pressed="${state.view === 'linear'}">Linear</button>
+    </span></div>`;
+  surface.innerHTML = bar + `<ul class="ol" role="tree" aria-label="Project outline">${branch(state.root, [], 0)}</ul>`;
+  renderSide();
+}
+function branch(n, path, depth) {
+  return n.children.map((c, i) => {
+    const p = path.concat(i + 1); const has = c.children.length > 0;
+    const linear = state.view === 'linear';
+    const kids = has && !c.collapsed ? `<ul role="group">${branch(c, p, depth + 1)}</ul>` : '';
+    return `<li role="treeitem" aria-expanded="${has ? !c.collapsed : ''}" data-id="${c.id}">
+      <div class="item${focusId === c.id ? ' focus' : ''}" style="padding-left:${(linear ? 0 : depth * 20) + 10}px">
+        ${linear ? `<span class="num">${p.join('.')}</span>` : ''}
+        <button class="caret${has ? '' : ' leaf'}" type="button" data-act="fold" aria-expanded="${!c.collapsed}" aria-label="${c.collapsed ? 'Expand' : 'Collapse'}" tabindex="-1">▼</button>
+        <button class="moon" type="button" data-act="phase" title="${PHASE_LABEL[c.status]}: click to advance" aria-label="Status: ${PHASE_LABEL[c.status]}" tabindex="-1">${moonSVG(c.status)}</button>
+        <div class="txt ${c.kind}${c.status === 'done' ? ' done' : ''}" contenteditable="plaintext-only" spellcheck="false" data-act="text">${esc(c.text)}</div>
+        ${c.author === 'you' ? '<span class="who">you</span>' : ''}
+      </div>${kids}</li>`;
+  }).join('');
+}
+function renderSide() {
+  const s = count(); const pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+  if (tab === 'outline') {
+    side.innerHTML = `
+      <section><h2>This project</h2><div class="stats">
+        <div class="stat"><b>${s.total}</b><small>bullets</small></div>
+        <div class="stat"><b>${s.depth}</b><small>levels</small></div>
+        <div class="stat"><b>${pct}%</b><small>done</small></div></div></section>
+      <section><h2>Status</h2><div class="legend">${PHASES.map(p => `<span>${moonSVG(p)}${PHASE_LABEL[p]}</span>`).join('')}</div></section>
+      <section><h2>Keys</h2><div class="keys">
+        <kbd>Enter</kbd><span>New bullet below</span>
+        <kbd>Tab</kbd><span>Indent under the bullet above</span>
+        <kbd>Shift Tab</kbd><span>Outdent</span>
+        <kbd>↑ ↓</kbd><span>Move between bullets</span>
+        <kbd>Ctrl .</kbd><span>Advance status</span>
+        <kbd>Ctrl ↑ ↓</kbd><span>Collapse or expand</span>
+        <kbd>Backspace</kbd><span>On an empty bullet, remove it</span></div></section>
+      <section class="soon"><h2>Next: your AI in the outline</h2>
+        <p>The next version adds a sign-in and a connector, so the AI you already use can work in the same outline with you.</p>
+        <ol><li>Sign in and open a project file.</li><li>Link your AI through the connector.</li><li>It reads the bullets, adds and checks off its own, and each change shows who made it.</li></ol></section>
+      <p>Your edits stay in this browser only. Nothing is uploaded.</p>`;
+  } else {
+    side.innerHTML = `
+      <section><h2>Ensemble roster</h2><p>This is the roster from the open-source Node Driver app, running on its built-in sample data. Each row is one member of a working group of people, AI models, local models and bots.</p></section>
+      <section><h2>Roles</h2><div class="legend">
+        <span class="r-human"><span class="glyph">☉</span> human</span><span class="r-hemisphere"><span class="glyph">◐</span> hemisphere</span>
+        <span class="r-connection"><span class="glyph">⎔</span> connection</span><span class="r-motor"><span class="glyph">⚙</span> motor</span></div></section>
+      <section><h2>Keys</h2><div class="keys"><kbd>↑ ↓</kbd><span>Move between rows</span><kbd>Enter</kbd><span>Load or hide activity</span><kbd>R</kbd><span>Refresh</span></div></section>`;
+  }
+}
+
+/* ---------- Outline interactions ---------- */
+surface.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]');
+  if (v) { state.view = v.dataset.view; save(); renderOutline(); return; }
+  const li = e.target.closest('li[data-id]'); if (!li) return;
+  const f = find(li.dataset.id); if (!f) return;
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'fold' && f.node.children.length) { f.node.collapsed = !f.node.collapsed; commit(f.node.id); }
+  else if (act === 'phase') { advance(f.node); commit(f.node.id); }
+});
+surface.addEventListener('focusin', e => {
+  const li = e.target.closest('li[data-id]'); if (!li) return;
+  focusId = li.dataset.id;
+  surface.querySelectorAll('.item.focus').forEach(x => x.classList.remove('focus'));
+  li.firstElementChild.classList.add('focus');
+});
+surface.addEventListener('input', e => {
+  if (e.target.dataset.act !== 'text') return;
+  const f = find(e.target.closest('li').dataset.id); if (!f) return;
+  f.node.text = e.target.textContent; f.node.author = 'you'; save(); renderSide();
+});
+surface.addEventListener('keydown', e => {
+  const el = e.target; if (el.dataset.act !== 'text') return;
+  const id = el.closest('li').dataset.id; const f = find(id); if (!f) return;
+  const ctrl = e.ctrlKey || e.metaKey;
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    const n = node(''); n.author = 'you';
+    if (f.node.children.length && !f.node.collapsed) f.node.children.unshift(n); else f.parent.children.splice(f.index + 1, 0, n);
+    commit(n.id);
+  } else if (e.key === 'Tab' && !e.shiftKey) {
+    e.preventDefault(); if (f.index === 0) return;
+    const prev = f.parent.children[f.index - 1]; f.parent.children.splice(f.index, 1); prev.children.push(f.node); prev.collapsed = false; commit(id);
+  } else if (e.key === 'Tab' && e.shiftKey) {
+    e.preventDefault(); if (f.parent === state.root) return;
+    const g = find(f.parent.id); const gp = g ? g.parent : state.root; const gi = g ? g.index : 0;
+    const after = f.parent.children.splice(f.index + 1); f.parent.children.splice(f.index, 1);
+    f.node.children.push(...after); gp.children.splice(gi + 1, 0, f.node); commit(id);
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    if (ctrl) { e.preventDefault(); if (f.node.children.length) { f.node.collapsed = e.key === 'ArrowUp'; commit(id); } return; }
+    const vis = visible(); const i = vis.findIndex(x => x.id === id); const t = vis[i + (e.key === 'ArrowUp' ? -1 : 1)];
+    if (t) { e.preventDefault(); focusNode(t.id); }
+  } else if (ctrl && e.key === '.') {
+    e.preventDefault(); advance(f.node); commit(id);
+  } else if (e.key === 'Backspace' && el.textContent === '' && !f.node.children.length) {
+    e.preventDefault(); const vis = visible(); const i = vis.findIndex(x => x.id === id);
+    f.parent.children.splice(f.index, 1); commit(vis[i - 1]?.id || vis[i + 1]?.id);
+  }
+});
+function advance(n) { n.status = PHASES[(PHASES.indexOf(n.status) + 1) % PHASES.length]; n.author = 'you'; }
+function commit(focus) { save(); renderOutline(); if (focus) focusNode(focus); }
+function focusNode(id) {
+  const t = surface.querySelector(`li[data-id="${id}"] > .item .txt`); if (!t) return;
+  t.focus(); const r = document.createRange(); r.selectNodeContents(t); r.collapse(false);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+/* ---------- Files ---------- */
+function openText(name, text) {
+  try { uid = 0; state = { name, root: linearize(name, text), view: state.view || 'tree' }; }
+  catch (e) { toast(`Couldn't read ${name}. Try a Markdown, JSON, OPML or plain text file.`); return; }
+  if (!state.root.children.length) { toast(`${name} has no lines to turn into bullets.`); }
+  save(); focusId = null; selectTab('outline'); toast(`Linearized ${name}: ${count().total} bullets`);
+}
+function readFile(file) {
+  if (file.size > 2e6) { toast('That file is over 2 MB. Try a smaller one.'); return; }
+  const r = new FileReader(); r.onload = () => openText(file.name, String(r.result)); r.readAsText(file);
+}
+$('#openBtn').onclick = () => $('#fileIn').click();
+$('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; };
+$('#sampleBtn').onclick = () => openText(SAMPLE_NAME, SAMPLE);
+let dragDepth = 0;
+addEventListener('dragenter', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { dragDepth++; $('#drop').hidden = false; } });
+addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('#drop').hidden = true; } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; $('#drop').hidden = true; const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+addEventListener('paste', e => {
+  if (e.target.closest && e.target.closest('[contenteditable]')) return;
+  const t = e.clipboardData.getData('text'); if (t && t.includes('\n')) openText('pasted text.md', t);
+});
+
+function toMarkdown(n = state.root, d = 0) {
+  return n.children.map(c => `${'  '.repeat(d)}- ${c.status === 'done' ? '[x] ' : ''}${c.text.replace(/\n/g, ' ')}\n${toMarkdown(c, d + 1)}`).join('');
+}
+$('#copyBtn').onclick = async () => {
+  const md = toMarkdown();
+  try { await navigator.clipboard.writeText(md); toast('Copied the outline as Markdown'); }
+  catch (e) {
+    surface.insertAdjacentHTML('afterbegin', `<textarea id="mdOut" style="width:100%;height:160px;background:var(--row);color:var(--fg);border:0;border-bottom:1px solid var(--line);font:12px var(--mono);padding:10px 16px">${esc(md)}</textarea>`);
+    $('#mdOut').select(); toast('Copy was blocked here, so the Markdown is selected above');
+  }
+};
+$('#aiBtn').onclick = () => toast('Linking your own AI comes in the next version');
+
+let tId; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tId); tId = setTimeout(() => t.hidden = true, 2600); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* ---------- Ensemble roster (sample data from the open-source app) ---------- */
+const GLYPH = { human: '☉', hemisphere: '◐', connection: '⎔', motor: '⚙' };
+const IDENTITY = { name: 'Research Lab Ensemble' };
+const DRIVERS = [
+  ['human-01', 'Operator', 'Directs ensemble priorities and accepts final outputs', 'human', 'present', 'focused', true, 'Reviewing hemisphere synthesis draft', false],
+  ['hemisphere-claude', 'Claude', 'Structured reasoning and long-context synthesis', 'hemisphere', 'active', 'deep', false, 'Drafting architecture comparison matrix', true],
+  ['hemisphere-grok', 'Grok', 'Fast lateral reasoning and constraint probing', 'hemisphere', 'active', 'moderate', false, 'Stress-testing edge cases in routing logic', true],
+  ['connection-ollama', 'Ollama / llama3.2', 'Local inference connection, offline-capable models', 'connection', 'connected', '', false, 'Idle, model loaded, no pending requests', true],
+  ['motor-n8n', 'n8n Workflow Bot', 'Executes webhook chains and file transforms', 'motor', 'running', '', false, 'Polling ingest queue (0 pending)', true],
+  ['motor-watchdog', 'Watchdog Monitor', 'Health checks with no visible sub-activities', 'motor', 'watching', '', false, 'All checks passing, no drill-down activity', true],
+  ['motor-cron', 'Cron Sync Bot', 'Scheduled repo and index synchronization', 'motor', 'waiting', '', false, 'Next run in 14m', false],
+].map(([id, name, purpose, role, st, eng, driving, line, has]) => ({ id, name, purpose, role, st, eng, driving, line, has }));
+const CHILDREN = {
+  'hemisphere-claude': [['Context ingest', 'Load and chunk source documents', 'complete', '12 documents indexed'], ['Matrix draft', 'Produce structured comparison output', 'in progress', 'Row 4 of 7, latency tradeoffs']],
+  'hemisphere-grok': [['Constraint scan', 'Enumerate failure modes in adapter contract', 'in progress', 'Found 3 ambiguous timeout paths']],
+  'connection-ollama': [['Model warm', 'Keep llama3.2 resident in VRAM', 'steady', '4.2 GB allocated'], ['Embed batch', 'Vectorize pending document chunks', 'queued', 'Waiting for upstream chunks']],
+  'motor-n8n': [['Webhook listener', 'Accept external trigger payloads', 'listening', 'Port 5678, 0 req/min'], ['Transform chain', 'Normalize and route payload fields', 'idle', 'No active execution']],
+  'motor-watchdog': [],
+};
+const expanded = new Set(), loading = new Set();
+let rosterReady = false;
+function renderRoster() {
+  const drv = DRIVERS.filter(d => d.driving).length;
+  let h = `<div class="rost-head"><span>${IDENTITY.name}</span><span>${DRIVERS.length} drivers · ${drv} driving · sample adapter</span></div><div role="list">`;
+  if (!rosterReady) { h += DRIVERS.map(() => `<div class="rrow"><span></span><span></span><div><div class="skel"></div><div class="skel" style="width:60%"></div></div></div>`).join('') + '</div>'; surface.innerHTML = h; return; }
+  for (const d of DRIVERS) {
+    const open = expanded.has(d.id), busy = loading.has(d.id);
+    h += `<div class="rrow r-${d.role}${d.driving ? ' driving' : ''}${d.has ? ' exp' : ''}" role="listitem" tabindex="0" data-rid="${d.id}" ${d.has ? `aria-expanded="${open}"` : ''}>
+      <span class="caret${d.has ? '' : ' leaf'}" aria-hidden="true" style="${open ? '' : 'transform:rotate(-90deg)'}">${busy ? '…' : '▼'}</span>
+      <span class="glyph" aria-hidden="true">${GLYPH[d.role]}</span>
+      <div class="rtop"><b>${d.name}</b><span class="purpose">${d.purpose}</span></div>
+      <div class="rbody"><span class="rolelab">${d.role}</span><span class="pill">${d.st}</span>${d.eng ? `<span class="pill">${d.eng}</span>` : ''}${d.driving ? '<span class="pill drive">driving</span>' : ''}<span>${d.line}</span></div></div>`;
+    if (open) {
+      const kids = CHILDREN[d.id] || [];
+      if (!kids.length) h += `<div class="rrow act"><span></span><span></span><div class="rbody" style="grid-column:3">No activity to show</div></div>`;
+      for (const [name, purpose, st, line] of kids) h += `<div class="rrow act r-${d.role}" style="padding-left:32px" role="listitem" tabindex="0">
+        <span></span><span class="glyph" aria-hidden="true">·</span><div class="rtop"><b>${name}</b><span class="purpose">${purpose}</span></div>
+        <div class="rbody"><span class="pill">${st}</span><span>${line}</span></div></div>`;
+    }
+  }
+  surface.innerHTML = h + '</div>';
+}
+function toggleDriver(id) {
+  const d = DRIVERS.find(x => x.id === id); if (!d || !d.has || loading.has(id)) return;
+  if (expanded.has(id)) { expanded.delete(id); renderRoster(); refocus(id); return; }
+  loading.add(id); renderRoster(); refocus(id);
+  setTimeout(() => { loading.delete(id); expanded.add(id); if (tab === 'roster') { renderRoster(); refocus(id); } }, 280);
+}
+function refocus(id) { surface.querySelector(`[data-rid="${id}"]`)?.focus(); }
+function refreshRoster() { rosterReady = false; expanded.clear(); renderRoster(); setTimeout(() => { rosterReady = true; if (tab === 'roster') renderRoster(); }, 350); }
+surface.addEventListener('click', e => { if (tab !== 'roster') return; const r = e.target.closest('[data-rid]'); if (r) toggleDriver(r.dataset.rid); });
+surface.addEventListener('keydown', e => {
+  if (tab !== 'roster') return;
+  const rows = [...surface.querySelectorAll('.rrow[tabindex]')]; const i = rows.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus(); }
+  else if (e.key === 'Enter' && document.activeElement.dataset.rid) toggleDriver(document.activeElement.dataset.rid);
+});
+addEventListener('keydown', e => { if (tab === 'roster' && (e.key === 'r' || e.key === 'R' || e.key === 'F5') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); refreshRoster(); } });
+
+/* ---------- Tabs ---------- */
+function selectTab(t) {
+  tab = t;
+  $('#tab-outline').setAttribute('aria-selected', t === 'outline');
+  $('#tab-roster').setAttribute('aria-selected', t === 'roster');
+  try { history.replaceState(null, '', t === 'roster' ? '#roster' : '#outline'); } catch (e) {}
+  if (t === 'outline') renderOutline(); else { renderRoster(); renderSide(); if (!rosterReady) refreshRoster(); }
+}
+$('#tab-outline').onclick = () => selectTab('outline');
+$('#tab-roster').onclick = () => selectTab('roster');
+addEventListener('hashchange', () => selectTab(location.hash === '#roster' ? 'roster' : 'outline'));
+selectTab(location.hash === '#roster' ? 'roster' : 'outline');
+})();
+</script>

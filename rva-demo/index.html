@@ -1,0 +1,1214 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ALIGNMENT × ARC Fusion — Build Chain Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ALIGNMENT">
+<style>
+  :root{
+    --bg:#0a0f0b; --surface:#0d140e; --card:#0a110b; --subtle:#121d14;
+    --border:#23402c; --border-sub:#142318; --border-act:#3f7a52;
+    --ink:#dcefe0; --ink2:#7fae8d; --ink3:#3f6a4e;
+    --teal:#7DF9C8; --blue:#7EC8FF; --purple:#D17EFF; --coral:#FF9F7E; --gold:#C8A86E;
+    --good:#7DF9C8; --bad:#FF9F7E; --amber:#E8C97A;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    color-scheme: dark;
+  }
+  #stage{position:fixed; inset:0; background:var(--bg); color:var(--ink);
+    touch-action:manipulation; overscroll-behavior:none;
+    -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+    font-family:var(--mono); overflow:hidden; -webkit-user-select:none; user-select:none;
+    -webkit-tap-highlight-color:transparent;}
+  #world{position:absolute; inset:0; display:block;}
+
+  /* ── header ─────────────────────────────────────────── */
+  #hdr{position:absolute; top:0; left:0; right:0; padding:max(10px, env(safe-area-inset-top)) 14px 6px;
+    background:linear-gradient(180deg, rgba(10,15,11,0.94), rgba(10,15,11,0.72) 70%, rgba(10,15,11,0));
+    pointer-events:none; z-index:4;}
+  #hdr .t{font-size:13px; font-weight:700; letter-spacing:1.6px; color:var(--teal);}
+  #hdr .t small{color:var(--ink2); font-weight:400; letter-spacing:0.6px;}
+  #hdr .s{font-size:10px; color:var(--ink2); letter-spacing:0.5px; margin-top:2px;}
+
+  /* ── KPI strip ──────────────────────────────────────── */
+  #kpis{position:absolute; top:calc(44px + env(safe-area-inset-top, 0px)); left:8px; right:8px; display:flex; gap:6px; z-index:4;}
+  .kpi{flex:1 1 0; min-width:0; background:rgba(10,15,11,0.80); border:1px solid var(--border-sub);
+    border-radius:8px; padding:5px 7px 4px;}
+  .kpi .l{font-size:8.5px; letter-spacing:1.2px; color:var(--ink3);}
+  .kpi .row{display:flex; align-items:baseline; gap:4px;}
+  .kpi .v{font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .kpi .d{font-size:9px; font-variant-numeric:tabular-nums;}
+  .kpi canvas{display:block; width:100%; height:14px; margin-top:2px;}
+  .kpi.flash-bad{animation:fb 0.9s ease;} .kpi.flash-good{animation:fg 0.9s ease;}
+  @keyframes fb{0%{border-color:var(--bad);} 100%{border-color:var(--border-sub);}}
+  @keyframes fg{0%{border-color:var(--good);} 100%{border-color:var(--border-sub);}}
+
+  /* ── slot badges ────────────────────────────────────── */
+  #slots{position:absolute; top:calc(104px + env(safe-area-inset-top, 0px)); left:8px; right:8px; display:flex; gap:6px; z-index:4;}
+  .slot{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:6px; cursor:pointer;
+    background:rgba(10,15,11,0.80); border:1px solid var(--border-sub); border-radius:8px;
+    padding:6px 8px; min-height:44px; transition:border-color .4s, box-shadow .4s;}
+  .slot .hex{width:16px; height:16px; flex:0 0 16px;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:var(--subtle); border:none; position:relative;}
+  .slot .hex i{position:absolute; inset:2px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); display:block;}
+  .slot .nm{font-size:9.5px; font-weight:700; letter-spacing:0.8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .slot .rl{font-size:8px; color:var(--ink3); letter-spacing:0.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .slot.on{border-color:var(--c,var(--border-act)); box-shadow:0 0 14px -4px var(--c,transparent);}
+
+  /* ── caption + ledger ───────────────────────────────── */
+  #caption{position:absolute; left:8px; right:8px; bottom:calc(50px + max(8px, env(safe-area-inset-bottom))); z-index:4; cursor:pointer;
+    background:rgba(10,15,11,0.82); border:1px solid var(--border-sub); border-radius:8px;
+    padding:8px 10px; font-size:12px; line-height:1.45; color:var(--ink);
+    letter-spacing:0.3px; min-height:38px; transition:border-color .5s;}
+  #caption .who{font-size:9px; letter-spacing:1.3px; font-weight:700; margin-bottom:2px;}
+  #caption .skip{float:right; font-size:8.5px; color:var(--ink3); letter-spacing:1px; margin-left:8px;}
+  #ledger{position:absolute; left:8px; right:8px; bottom:max(8px, env(safe-area-inset-bottom)); display:flex; gap:5px; z-index:4;
+    overflow-x:auto; scrollbar-width:none;}
+  #ledger::-webkit-scrollbar{display:none;}
+  .crumb{flex:0 0 auto; font-size:8.5px; letter-spacing:1px; color:var(--ink2); cursor:pointer;
+    background:rgba(10,15,11,0.80); border:1px solid var(--border-sub); border-radius:6px;
+    padding:6px 8px; opacity:0; transform:translateY(6px); transition:opacity .5s, transform .5s;}
+  .crumb.in{opacity:1; transform:none;}
+  .crumb b{color:var(--ink);}
+
+  /* ── approve buttons ────────────────────────────────── */
+  #btnrow{position:absolute; left:10px; right:10px; bottom:calc(150px + max(8px, env(safe-area-inset-bottom))); z-index:6; display:none;
+    flex-direction:column; gap:8px;}
+  #btnrow.show{display:flex;}
+  .abtn{width:100%; min-height:52px; border-radius:10px; cursor:pointer; text-align:left;
+    font-family:var(--mono); font-size:12px; letter-spacing:0.4px; color:var(--ink);
+    background:rgba(13,20,14,0.94); border:1px solid var(--border); padding:8px 14px;}
+  .abtn b{letter-spacing:1px;} .abtn small{display:block; color:var(--ink2); font-size:10px; margin-top:2px;}
+  .abtn:active{border-color:var(--border-act); background:var(--subtle);}
+  #btnA{border-color:#5a4a2e;} #btnB{border-color:var(--border-act);}
+  #autonote{font-size:8.5px; color:var(--ink2); letter-spacing:0.8px; text-align:center;
+    background:rgba(10,15,11,0.85); border-radius:6px; padding:5px 8px; align-self:center;}
+
+  #grantrow{position:absolute; left:10px; right:10px; bottom:calc(150px + max(8px, env(safe-area-inset-bottom)));
+    z-index:6; display:none; flex-direction:column; gap:8px;}
+  #grantrow.show{display:flex;}
+  #grantrow .abtn b{color:#E8C97A;}
+  #grantnote{font-size:8.5px; color:var(--ink2); letter-spacing:0.8px; text-align:center;
+    background:rgba(10,15,11,0.85); border-radius:6px; padding:5px 8px; align-self:center;}
+  @media (min-width:700px){ #grantrow{left:50%; transform:translateX(-50%); width:min(520px,92%);} }
+
+  /* ── cards ──────────────────────────────────────────── */
+  .cardwrap{position:absolute; inset:0; z-index:8; display:flex; align-items:center;
+    justify-content:center; padding:20px; background:rgba(4,6,5,0.45); transition:opacity .8s;}
+  .cardwrap.gone{opacity:0; pointer-events:none;}
+  .card{max-width:420px; width:100%; background:rgba(10,17,11,0.96); border:1px solid var(--border);
+    border-radius:14px; padding:22px 22px 18px; box-shadow:0 0 60px -18px rgba(125,249,200,0.25);}
+  .card .eyebrow{font-size:9px; letter-spacing:2.2px; color:var(--ink3); margin-bottom:8px;}
+  .card h1{margin:0 0 10px; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:22px; line-height:1.35; letter-spacing:0.5px; color:var(--teal);
+    font-weight:700; text-wrap:balance;}
+  .card p{margin:0 0 12px; font-size:12px; line-height:1.65; color:var(--ink2); letter-spacing:0.2px;}
+  .card .go{display:block; width:100%; min-height:48px; border-radius:10px; cursor:pointer;
+    font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:1.6px;
+    background:var(--subtle); color:var(--teal); border:1px solid var(--border-act);}
+  .card .go:active{background:var(--border-sub);}
+  #cardClose .contact{display:flex; align-items:center; gap:14px; margin:14px 0 12px;
+    padding:12px; border:1px solid var(--border-sub); border-radius:10px; background:var(--card);}
+  #cardClose .contact .who .n{font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:0.4px;}
+  #cardClose .contact .who .e{font-size:10.5px; color:var(--blue); margin-top:2px; word-break:break-all;}
+  #cardClose .contact .who .h{font-size:8.5px; color:var(--ink3); letter-spacing:1px; margin-top:5px;}
+  #qr{width:86px; height:86px; flex:0 0 86px; image-rendering:pixelated; border-radius:6px;
+    background:var(--subtle); display:none;}
+  #cardClose .event{font-size:8.5px; color:var(--ink3); letter-spacing:0.8px; margin-top:10px;
+    line-height:1.6; text-align:center;}
+
+  /* ── inspector sheet ────────────────────────────────── */
+  #scrim{position:absolute; inset:0; z-index:9; background:rgba(4,6,5,0.5); opacity:0;
+    pointer-events:none; transition:opacity .3s;}
+  #scrim.show{opacity:1; pointer-events:auto;}
+  #sheet{position:absolute; left:0; right:0; bottom:0; z-index:10; max-height:62%;
+    max-width:640px; margin:0 auto;
+    background:rgba(10,17,11,0.98); border-top:1px solid var(--border);
+    border-radius:14px 14px 0 0; padding:14px 16px 20px; overflow-y:auto;
+    transform:translateY(105%); transition:transform .32s ease;}
+  #sheet.show{transform:none;}
+  #sheet .grab{width:36px; height:3px; border-radius:2px; background:var(--ink3); margin:0 auto 12px;}
+  #sheet .id{display:flex; align-items:center; gap:10px; margin-bottom:4px;}
+  #sheet .id .hex{width:22px; height:22px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+  #sheet .id .nm{font-size:14px; font-weight:700; letter-spacing:1.2px;}
+  #sheet .id .rl{font-size:10px; color:var(--ink2);}
+  #sheet .idl{font-size:10.5px; color:var(--ink2); line-height:1.6; margin:6px 0 10px;}
+  #sheet h4{margin:12px 0 6px; font-size:9px; letter-spacing:1.8px; color:var(--ink3); font-weight:700;}
+  #sheet .sc{font-size:10.5px; line-height:1.7; color:var(--ink2);}
+  #sheet .sc .w{color:var(--amber);}
+  #sheet .bd{font-size:10.5px; line-height:1.6; color:var(--ink); background:var(--card);
+    border:1px solid var(--border-sub); border-left:2px solid var(--c,var(--border-act));
+    border-radius:6px; padding:8px 10px;}
+  #sheet .tr{font-size:10px; line-height:1.75; color:var(--ink2); font-variant-numeric:tabular-nums;}
+  #sheet .tr .t{color:var(--ink3);}
+  #sheet .tr .obj{color:var(--gold);}
+
+  #replaychip{position:absolute; right:8px; bottom:calc(50px + max(8px, env(safe-area-inset-bottom))); z-index:5; display:none;
+    font-family:var(--mono); font-size:9px; letter-spacing:1.4px; color:var(--teal); cursor:pointer;
+    background:rgba(10,15,11,0.85); border:1px solid var(--border-act); border-radius:6px; padding:7px 10px;}
+  #replaychip.show{display:block;}
+
+  #chat{position:absolute; left:0; right:0; bottom:0; z-index:10; max-height:66%; max-width:640px;
+    margin:0 auto; background:rgba(10,17,11,0.98); border-top:1px solid var(--border);
+    border-radius:14px 14px 0 0; padding:14px 16px 20px; overflow-y:auto;
+    transform:translateY(105%); transition:transform .32s ease;}
+  #chat.show{transform:none;}
+  #chat .grab{width:36px; height:3px; border-radius:2px; background:var(--ink3); margin:0 auto 10px;}
+  #chat .ch-head{font-size:11px; font-weight:700; letter-spacing:1.4px; color:var(--gold); margin-bottom:2px;}
+  #chat .ch-sub{font-size:9px; color:var(--ink3); letter-spacing:0.8px; margin-bottom:12px;}
+  #chatlog{display:flex; flex-direction:column;}
+  .msg{max-width:82%; padding:8px 12px; border-radius:10px; margin:5px 0; font-size:11.5px;
+    line-height:1.55; color:var(--ink); letter-spacing:0.2px;}
+  .msg .who{font-size:8.5px; letter-spacing:1.2px; color:var(--ink3); margin-bottom:3px; font-weight:700;}
+  .msg.oracle{background:var(--card); border:1px solid rgba(126,200,255,0.25); align-self:flex-start;}
+  .msg.scriv{background:var(--card); border:1px solid rgba(209,126,255,0.25); align-self:flex-start;}
+  .msg.hu{background:#122019; border:1px solid var(--border-act); align-self:flex-end;
+    font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:12.5px;}
+  .msg.hu .who{font-family:var(--mono); font-style:normal;}
+  .msg.sys{align-self:center; background:none; border:none; color:var(--ink2); font-size:9.5px;
+    letter-spacing:0.8px; text-align:center; padding:4px 0;}
+  #exchip{position:absolute; right:8px; bottom:calc(92px + max(8px, env(safe-area-inset-bottom))); z-index:9; display:none;
+    font-family:var(--mono); font-size:9px; letter-spacing:1.4px; color:var(--gold); cursor:pointer;
+    background:rgba(10,15,11,0.88); border:1px solid #5a4a2e; border-radius:6px; padding:7px 10px;}
+  #exchip.show{display:block;}
+  #tokhud{position:absolute; right:8px; top:calc(158px + env(safe-area-inset-top, 0px)); z-index:5;
+    font-family:var(--mono); font-size:8.5px; letter-spacing:1px; color:#9BE22D;
+    background:rgba(10,15,11,0.85); border:1px solid rgba(118,185,0,0.35); border-radius:6px; padding:6px 9px;}
+  #drillbar{position:absolute; top:158px; left:8px; z-index:5; display:none; align-items:center;
+    gap:8px; cursor:pointer; font-family:var(--mono); font-size:9.5px; letter-spacing:1.2px;
+    background:rgba(10,15,11,0.88); border:1px solid var(--border-act); border-radius:8px;
+    padding:8px 12px; color:var(--teal);}
+  #drillbar .db-path{color:var(--ink2); letter-spacing:0.8px;}
+  @media (max-width:480px){
+    #kpis{top:calc(46px + env(safe-area-inset-top, 0px));}
+    #slots{top:calc(108px + env(safe-area-inset-top, 0px)); flex-wrap:wrap;}
+    .slot{flex:1 1 30%; min-height:40px;}
+    #hdr .s{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:9px;}
+    #kpis{top:46px;}
+    #slots{top:108px;}
+    .kpi .v{font-size:13.5px;}
+  }
+  @media (min-width:700px){
+    #kpis{left:14px; right:auto; width:420px;}
+    #slots{left:14px; right:auto; width:420px;}
+    #caption{left:50%; transform:translateX(-50%); width:min(560px,92%);}
+    #btnrow{left:50%; transform:translateX(-50%); width:min(520px,92%);}
+    #ledger{left:50%; transform:translateX(-50%); width:min(560px,92%); justify-content:center;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kpi.flash-bad,.kpi.flash-good{animation:none;}
+  }
+</style>
+
+<div id="stage">
+  <canvas id="world"></canvas>
+
+  <div id="hdr">
+    <div class="t">ALIGNMENT <small>— AI you can see working.</small></div>
+    <div class="s">ARC · Commonwealth Fusion Systems · Chesterfield VA — the build chain, live (illustrative)</div>
+  </div>
+
+  <div id="kpis"></div>
+  <div id="slots"></div>
+
+  <div id="btnrow">
+    <button class="abtn" id="btnA"><b>APPROVE A</b> · cheapest, carrier-concentrated<small>+$14/unit · 2-day recovery · 78% of outbound on one carrier</small></button>
+    <button class="abtn" id="btnB"><b>APPROVE B</b> · split carriers, SLA protected<small>+$22/unit · 4-day recovery · Dominion milestone SLA held</small></button>
+    <div id="autonote">an open objection blocks execution — this is yours to decide</div>
+  </div>
+
+  <div id="grantrow">
+    <button class="abtn" id="grantBtn" style="border-color:#5a4a2e"><b>⌕ GRANT EXPANSION</b> · cells 2–5: cryoplant → turbine island → intertie → staging<small>each cell geofenced · human flag-out · logged under your signature</small></button>
+    <div id="grantnote">the fleet holds at one cell — expansion waits for your grant</div>
+  </div>
+  <div id="caption"><span class="skip">TAP TO SKIP ▸</span><div class="who" id="capwho"></div><div id="captext"></div></div>
+  <div id="ledger"></div>
+  <div id="tokhud">⚡ —</div>
+  <div id="drillbar"></div>
+  <div id="replaychip">▸ REPLAY</div>
+
+  <div class="cardwrap" id="cardIntro">
+    <div class="card">
+      <div class="eyebrow">ALIGNMENT · LIVE DEMO</div>
+      <h1>Three AI models are about to work on this supply chain. You will see every move.</h1>
+      <p>The live build chain for ARC — Commonwealth Fusion Systems' 400 MW fusion plant at the James River Industrial Center, Chesterfield VA (demonstration scenario; figures illustrative). Each AI is <b style="color:var(--ink)">slotted</b> — a visible identity, scope, and trust boundary. Nothing they do is hidden. Nothing consequential ships without you.</p>
+      <button class="go" id="goBtn">▸ WATCH — 2 MINUTES</button>
+    </div>
+  </div>
+
+  <div class="cardwrap gone" id="cardClose">
+    <div class="card">
+      <div class="eyebrow">EVERY MOVE ABOVE IS ON THE RECORD</div>
+      <h1>AI that is slotted, inspectable, and answerable.</h1>
+      <p>Every action left a trace you can tap. The objection is preserved, not overwritten. The human owned the call — and the ledger shows it. That is what ALIGNMENT does for an operation: it makes AI <b style="color:var(--ink)">visible enough to trust</b>.</p>
+      <div class="contact">
+        <canvas id="qr" width="86" height="86"></canvas>
+        <div class="who">
+          <div class="n">Nathan Cox</div>
+          <div class="e">nathantoddcox@gmail.com</div>
+          <div class="h">VIRGINIA CONSTRUCT TECHNOLOGY</div>
+          <div class="h" style="margin-top:3px; color:var(--ink2)">scan → email me · model-agnostic tools for AI at work</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="go" id="replayBtn" style="flex:1">▸ REPLAY</button>
+        <button class="go" id="exploreBtn" style="flex:1.4; color:var(--ink2); border-color:var(--border-sub)">✕ KEEP EXPLORING</button>
+      </div>
+      <div class="event">Built for AI Ready RVA · Advanced Manufacturing, Logistics &amp;<br>Supply Chain Management AI Cohort Launch · July 8, 2026</div>
+    </div>
+  </div>
+
+  <div id="exchip">⬡ EXCHANGE</div>
+  <div id="scrim"></div>
+  <div id="chat">
+    <div class="grab"></div>
+    <div class="ch-head">⬡ THE EXCHANGE — OBJECTION #1</div>
+    <div class="ch-sub">ORACLE-7 → SCRIVENER-3 · resolved by the HUMAN · preserved in the ledger</div>
+    <div id="chatlog"></div>
+  </div>
+  <div id="sheet">
+    <div class="grab"></div>
+    <div class="id"><div class="hex" id="shHex"></div><div><div class="nm" id="shNm"></div><div class="rl" id="shRl"></div></div></div>
+    <div class="idl" id="shIdl"></div>
+    <h4 id="shH1">SCOPE</h4><div class="sc" id="shSc"></div>
+    <h4 id="shH2">TRUST BOUNDARY</h4><div class="bd" id="shBd"></div>
+    <h4 id="shH3">REASONING TRACE — LIVE</h4><div class="tr" id="shTr"></div>
+    <button id="shDrill" class="go" style="display:none; margin-top:12px; font-size:11px; min-height:42px; letter-spacing:1px"></button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ══ ALIGNMENT × Supply Chain demo — James River Motor Works ══
+   Self-contained. No external requests. canvas2d + DOM overlay.
+   window.__demo = { jumpTo(i), state(), choose('A'|'B') }        */
+
+/* ── seeded PRNG (determinism) ─────────────────────────── */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const rnd = mulberry32(20260708);
+
+/* ── palette ───────────────────────────────────────────── */
+const COL = { supplier:'#7DF9C8', gateway:'#7DF9C8', plant:'#7EC8FF', line:'#7EC8FF',
+  warehouse:'#C8A86E', carrier:'#D17EFF', customer:'#FF9F7E', compute:'#76B900' };
+const GLOW = { supplier:'#00FFB2', gateway:'#00FFB2', plant:'#00AAFF', line:'#00AAFF',
+  warehouse:'#FFD97E', carrier:'#AA00FF', customer:'#FF6200', compute:'#9BE22D' };
+const FLOW = { inbound:'#5BC8F0', outbound:'#F4B942', signal:'#C77DFF' };
+const FOG = '#0b1520', BODY = '#0c130d';
+
+function hx(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return `rgb(${Math.round(A[0]+(B[0]-A[0])*t)},${Math.round(A[1]+(B[1]-A[1])*t)},${Math.round(A[2]+(B[2]-A[2])*t)})`;}
+function rgba(c,a){const A=hx(c);return `rgba(${A[0]},${A[1]},${A[2]},${a})`;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ── world data ────────────────────────────────────────── */
+/* u = flow axis (suppliers→customers), v = cross axis. Portrait maps u→y. */
+const NODES = [
+  {id:'PORT', name:'Port of Virginia', short:'Port of VA', loc:'Norfolk',  kind:'gateway',  u:.06, v:.92},
+  {id:'S1', name:'Shenandoah Steel',   short:'Shen. Steel',loc:'Roanoke',  kind:'supplier', u:.06, v:.12},
+  {id:'S2', name:'Blue Ridge Cryogenics',short:'BR Cryo',loc:'Lynchburg',kind:'supplier', u:.06, v:.30},
+  {id:'S3', name:'Keystone Fastener',  short:'Keystone',   loc:'York PA',  kind:'supplier', u:.06, v:.47},
+  {id:'S5', name:'Carolina Copper',    short:'Car. Copper',loc:'Durham NC',kind:'supplier', u:.06, v:.64},
+  {id:'S6', name:'Monongahela Metals', short:'Monongahela',loc:'Wheeling WV',kind:'supplier',u:.04, v:.77, latent:true},
+  {id:'S4', name:'Tidewater Electronics',short:'Tidewater',loc:'Chesapeake',kind:'supplier',u:.17, v:.86},
+  {id:'K3', name:'Commonwealth Rail',  short:'Cmwlth Rail',loc:'rail',     kind:'carrier',  u:.17, v:.14},
+  {id:'L1', name:'Tape QA & slitting', short:'Tape QA',    loc:'',         kind:'line',     u:.30, v:.22},
+  {id:'L2', name:'TF coil winding',    short:'Coil winding',loc:'',        kind:'line',     u:.30, v:.58},
+  {id:'PLANT', name:'CFS Devens · Magnet Works', short:'Devens Works', loc:'Devens MA', kind:'plant', u:.33, v:.40},
+  {id:'L3', name:'Coil assembly & test',short:'Coil assembly',loc:'',      kind:'line',     u:.44, v:.40},
+  {id:'DC', name:'Chesterfield staging', short:'Staging yard', loc:'James River Ind. Ctr', kind:'warehouse',u:.58, v:.40, boundary:true},
+  {id:'K1', name:'Piedmont Freight',   short:'Piedmont',   loc:'FTL/LTL',  kind:'carrier',  u:.72, v:.22},
+  {id:'K2', name:'RVA Express',        short:'RVA Expr.',  loc:'expedite', kind:'carrier',  u:.72, v:.58},
+  {id:'C1', name:'Tokamak hall · Unit 1', short:'Tokamak hall', loc:'ARC site',kind:'customer', u:.92, v:.10},
+  {id:'C2', name:'Cryoplant',short:'Cryoplant',loc:'ARC site',kind:'customer',u:.92, v:.34},
+  {id:'C3', name:'Turbine island',short:'Turbine island',loc:'ARC site',kind:'customer',u:.92, v:.58},
+  {id:'C4', name:'Grid intertie · Dominion',short:'Grid intertie',loc:'PPA · 99% milestone SLA',kind:'customer',u:.92, v:.84, sla:true},
+  {id:'GPU', name:'GPU compute · NoVA', short:'GPU · NoVA', loc:'data-center alley', kind:'compute', u:.965, v:.055},
+];
+const N = {}; NODES.forEach(n=>{ N[n.id]=n;
+  n.px=0; n.py=0; n.jx=(rnd()-0.5)*8; n.jy=(rnd()-0.5)*8; n.ph=rnd()*Math.PI*2;
+  n.dim = n.latent?0.92:0; n.dimT = n.dim;      // fog-lerp presence (solids law: never alpha on bodies)
+  n.glow=0; n.glowT=0; n.dead=false; n.halo=0; n.haloT=0; n.bar=0; n.barT=0;
+});
+
+const EDGES = [
+  {a:'PORT',b:'S4',kind:'inbound'}, {a:'S1',b:'K3',kind:'inbound'}, {a:'K3',b:'L1',kind:'inbound'},
+  {a:'S2',b:'L3',kind:'inbound'}, {a:'S3',b:'L3',kind:'inbound'}, {a:'S4',b:'L3',kind:'inbound'},
+  {a:'S5',b:'L2',kind:'inbound',id:'cuEdge'},
+  {a:'L1',b:'L3',kind:'internal'}, {a:'L2',b:'L3',kind:'internal'}, {a:'L3',b:'DC',kind:'internal'},
+  {a:'DC',b:'K1',kind:'outbound'}, {a:'K1',b:'C1',kind:'outbound'}, {a:'K1',b:'C3',kind:'outbound'}, {a:'K1',b:'C4',kind:'outbound'},
+  {a:'DC',b:'K2',kind:'outbound'}, {a:'K2',b:'C2',kind:'outbound'},
+  /* proposals (hidden until Beat 3) */
+  {a:'S6',b:'L2',kind:'proposal',id:'pA',bow:-0.10,tag:'A · truck (Piedmont) · +$14/u · 2d',tagT:0.38,tagDy:-14,hidden:true},
+  {a:'S6',b:'L2',kind:'proposal',id:'pB',bow: 0.16,tag:'B · rail (Cmwlth) · +$22/u · 4d',tagT:0.66,tagDy:18,hidden:true},
+  {a:'K2',b:'C4',kind:'proposal',id:'pBx',bow:0.12,tag:'B · expedite',tagT:0.5,tagDy:-12,hidden:true},
+];
+EDGES.forEach(e=>{ e.flow = (e.kind==='inbound'||e.kind==='outbound'); e.dim=e.hidden?1:0; e.dimT=e.dim;
+  e.dead=false; e.solid = e.kind!=='proposal'; e.pk = 3+Math.floor(rnd()*2); });
+const E = {}; EDGES.forEach(e=>{ if(e.id) E[e.id]=e; });
+
+/* ── slots ─────────────────────────────────────────────── */
+const SLOTS = [
+ {id:'ORACLE-7', role:'Forecaster', lens:'traditional ML', color:'#7EC8FF',
+  identity:'Gradient-boosted ensemble · Primavera P6 schedule feeds · 36 months of history · retrained weekly.',
+  scope:['READ — orders, shipments, seasonality','<span class="w">WRITE</span> — forecast annotations, risk flags, objections'],
+  boundary:'Cannot place, modify, or expedite an order. It can only make the network smarter — and object.',
+  attend:[], active:false, trace:[]},
+ {id:'SCRIVENER-3', role:'Advisor', lens:'generative AI', color:'#D17EFF',
+  identity:'Language model · corpus: vendor contracts, Teamcenter PLM records, quality certs, tariff schedules.',
+  scope:['READ — approved-vendor list, contracts, certifications','<span class="w">DRAFT</span> — sourcing proposals, purchase orders, change orders'],
+  boundary:'Drafts only. Nothing it writes commits without a human signature.',
+  attend:[], active:false, trace:[]},
+ {id:'GANTRY-1', role:'Automator', lens:'robotics · WMS', color:'#FF9F7E',
+  identity:'Task planner · 14 autonomous mobile robots + dock scheduler · Ashland DC.',
+  scope:['READ — warehouse system, wave queue, dock status','<span class="w">ACT</span> — re-sequence pick waves, rebalance docks'],
+  boundary:'Autonomous only inside the DC boundary ring. Any outbound commitment requires human approval.',
+  attend:[], active:false, trace:[]},
+ {id:'CUOPT-1', role:'Optimizer', lens:'NVIDIA open stack', color:'#76B900',
+  identity:'cuOpt (Apache-2.0) · GPU decision optimization — LP / MIP / vehicle routing · feeds the Siemens–Omniverse SPARC twin.',
+  scope:['READ — network state, rates, constraints','<span class="w">SOLVE</span> — candidate plans on leased GPU · every solve metered'],
+  boundary:'A solver, not a signer. It emits candidate plans and writes nothing — its answers only move the world through the other slots and the human.',
+  attend:[], active:false, trace:[]},
+ {id:'MASON-4', role:'Site robotics', lens:'construction autonomy', color:'#E8C97A',
+  identity:'Fleet governor · 26 construction robots — weld, rebar, survey, haul · geofenced work cells · human flag-out anywhere.',
+  scope:['READ — site model, task queue, exclusion zones','<span class="w">ACT</span> — dispatch robots inside GEOFENCED cells only'],
+  boundary:'Every robot works inside a geofenced cell with a human flag-out. Expanding the fleet\'s reach requires a NEW human grant — growth is granted, never taken.',
+  attend:[], active:false, trace:[]},
+];
+/* ── token metering — intelligence is a metered resource (2026-07-08, Nathan) ── */
+const tok={'ORACLE-7':3.1,'SCRIVENER-3':11.8,'GANTRY-1':4.6,'CUOPT-1':2.2,'MASON-4':1.4};   // k tokens already spent
+const tokRate={'ORACLE-7':0.09,'SCRIVENER-3':0.31,'GANTRY-1':0.12,'CUOPT-1':0.55,'MASON-4':0.18}; // k tok/s while active
+const fmtTok=v=>v>=100? Math.round(v)+'k' : v.toFixed(1)+'k';
+function tokTotal(){ return Object.values(tok).reduce((a,b)=>a+b,0); }
+
+/* ── KPIs ──────────────────────────────────────────────── */
+const KPIS = [
+  {k:'OTD', label:'ON-TIME %',  v:96,  show:96,  goodUp:true,  fmt:v=>v.toFixed(0)+'%', spark:[]},
+  {k:'CPU', label:'$K / COIL',  v:412, show:412, goodUp:false, fmt:v=>'$'+v.toFixed(0)+'k', spark:[]},
+  {k:'RISK',label:'RISK IDX',   v:18,  show:18,  goodUp:false, fmt:v=>v.toFixed(0), spark:[]},
+  {k:'THRU',label:'TAPE km/WK', v:240, show:240, goodUp:true,  fmt:v=>v.toFixed(0), spark:[]},
+];
+const KP = {}; KPIS.forEach(k=>KP[k.k]=k);
+
+/* ── DOM refs ──────────────────────────────────────────── */
+const $ = id=>document.getElementById(id);
+const cv=$('world'), ctx=cv.getContext('2d');
+const kpisEl=$('kpis'), slotsEl=$('slots'), capEl=$('captext'), capWho=$('capwho'),
+      ledEl=$('ledger'), btnrow=$('btnrow'), sheet=$('sheet'), scrim=$('scrim');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* KPI tiles */
+KPIS.forEach(k=>{ const d=document.createElement('div'); d.className='kpi'; d.id='kpi'+k.k;
+  d.innerHTML=`<div class="l">${k.label}</div><div class="row"><span class="v"></span><span class="d"></span></div><canvas width="120" height="28"></canvas>`;
+  kpisEl.appendChild(d); k.el=d; k.vEl=d.querySelector('.v'); k.dEl=d.querySelector('.d');
+  k.cv=d.querySelector('canvas'); k.base=k.v; });
+
+/* slot badges */
+SLOTS.forEach(s=>{ const d=document.createElement('div'); d.className='slot'; d.style.setProperty('--c',s.color);
+  d.innerHTML=`<div class="hex"><i style="background:${s.color}"></i></div><div style="min-width:0"><div class="nm" style="color:${s.color}">${s.id}</div><div class="rl">${s.role} · ${s.lens}</div></div>`;
+  slotsEl.appendChild(d); s.el=d; d.addEventListener('click',()=>openSheet(s)); });
+
+/* ledger crumbs */
+const CRUMBS=[ ['forecast',1], ['event',2], ['proposal',3], ['objection',4], ['approval',5], ['execution',6], ['rescope',7] ];
+CRUMBS.forEach(([nm,beat])=>{ const d=document.createElement('div'); d.className='crumb'; d.dataset.beat=beat;
+  d.innerHTML=`<b>${nm}</b>`; d.addEventListener('click',()=>jumpTo(beat)); ledEl.appendChild(d); });
+
+/* ── helpers ───────────────────────────────────────────── */
+let W=0,H=0,DPR=1, portrait=false, T0=performance.now(), now=0;
+function resize(){ DPR=Math.min(2,devicePixelRatio||1);
+  W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0); portrait = H>W*1.05; layout(); }
+let chromeBottom=0;
+function layout(){
+  chromeBottom=slotsEl.getBoundingClientRect?.().bottom || 0;  // real bottom of the readout stack
+  const padT=Math.max(portrait?176:150, chromeBottom+28), padB=118, padL=portrait?26:60, padR=portrait?26:60;
+  NODES.forEach(n=>{ const u=n.u, v=n.v;
+    if(portrait){ n.px = lerp(padL, W-padR, v); n.py = lerp(padT+10, H-padB, u); }
+    else        { n.px = lerp(padL, W-padR, u); n.py = lerp(padT+6,  H-padB, v); } }); }
+addEventListener('resize',resize);
+
+function nodeR(n){ return (n.kind==='plant'||n.kind==='warehouse')?13 : n.kind==='line'?7.5 : 10; }
+
+/* trace + caption */
+function trace(slotId, text, obj){ const s=SLOTS.find(s=>s.id===slotId);
+  s.trace.push({t:Math.round(storyT), text, obj}); if(sheetSlot===s) renderTrace(s); }
+function caption(who,color,text){ capWho.textContent=who; capWho.style.color=color||'var(--ink3)';
+  capEl.innerHTML=text; $('caption').style.borderColor = color? rgba(color,0.33):'var(--border-sub)'; }
+
+/* KPI ops */
+function kpi(k, target, flash){ const K=KP[k]; K.v=target;
+  if(flash){ K.el.classList.remove('flash-bad','flash-good');
+    void K.el.offsetWidth; K.el.classList.add(flash==='bad'?'flash-bad':'flash-good'); } }
+function drawSpark(K){ const c=K.cv.getContext('2d'), w=K.cv.width, h=K.cv.height;
+  c.clearRect(0,0,w,h); const s=K.spark; if(s.length<2) return;
+  const mn=Math.min(...s), mx=Math.max(...s), rg=(mx-mn)||1;
+  c.beginPath(); s.forEach((v,i)=>{ const x=i/(s.length-1)*(w-6)+3, y=h-4-((v-mn)/rg)*(h-8);
+    i?c.lineTo(x,y):c.moveTo(x,y); });
+  c.strokeStyle='#5BC8F0'; c.lineWidth=2; c.globalAlpha=0.85; c.stroke();
+  const lx=(w-6)+3, ly=h-4-((s[s.length-1]-mn)/rg)*(h-8);
+  c.globalAlpha=1; c.fillStyle='#5BC8F0'; c.beginPath(); c.arc(lx,ly,2.6,0,7); c.fill(); }
+
+/* inspector */
+let sheetSlot=null;
+function openSheet(s){ sheetSlot=s;
+  $('shH1').textContent='SCOPE'; $('shH2').textContent='TRUST BOUNDARY'; $('shH3').textContent='REASONING TRACE — LIVE';
+  $('shH3').style.display=''; $('shTr').style.display='';
+  $('shDrill').style.display='none';
+  $('shHex').style.background=s.color; sheet.style.setProperty('--c',s.color);
+  $('shNm').textContent=s.id; $('shNm').style.color=s.color;
+  $('shRl').textContent=s.role+' · '+s.lens+' · ⚡ '+fmtTok(tok[s.id])+' tok';
+  $('shIdl').textContent=s.identity;
+  $('shSc').innerHTML=s.scope.map(x=>'· '+x).join('<br>');
+  $('shBd').textContent=s.boundary; renderTrace(s);
+  sheet.classList.add('show'); scrim.classList.add('show'); }
+function renderTrace(s){ $('shTr').innerHTML = s.trace.length
+  ? s.trace.slice(-14).map(r=>`<div class="${r.obj?'obj':''}"><span class="t">T+${String(r.t).padStart(2,'0')}s</span> ${r.text}</div>`).join('')
+  : '<span style="color:var(--ink3)">— no moves yet · the trace fills as it works —</span>'; }
+function closeSheet(){ sheet.classList.remove('show'); scrim.classList.remove('show'); sheetSlot=null; }
+scrim.addEventListener('click',()=>{ closeSheet(); closeChat(); });
+
+/* ── story engine ──────────────────────────────────────── */
+let storyT=0, paused=true, beatIdx=-1, choiceOpen=false, choiceTimer=0, chosen=null, ended=false;
+
+const BEATS = [
+ {t:0, enter(){ caption('','', 'The build chain for ARC — the first commercial fusion power plant, rising in Chesterfield. Parts flow toward the site; the three AI slots above are idle.'); }},
+ {t:8, enter(){ setActive('ORACLE-7',true,['C1','C2','C3','C4','DC']);
+   ['C1','C2','C3','C4'].forEach(id=>{N[id].haloT=1;}); N.C3.barT=1; N.DC.glowT=0.6;
+   trace('ORACLE-7','scanned 4 work-front schedules (36 mo)');
+   trace('ORACLE-7','Turbine island +9% pull-ahead / 2 wk · confidence .84');
+   trace('ORACLE-7','staging buffers adequate for base plan');
+   caption('ORACLE-7 · FORECASTER','#7EC8FF','Schedule scan: Turbine island pulling ahead <b>+9% over 2 weeks</b>. Buffers hold. Note its scope — it can flag, never act.');
+   crumb(1); }},
+ {t:18, enter(){ setActive('ORACLE-7',false); N.C3.barT=0.7;
+   const e=E.cuEdge; e.dead=true; N.S5.dead=true; N.S5.dimT=0.7; N.S5.glowT=1;
+   kpi('RISK',61,'bad'); kpi('OTD',88,'bad');
+   caption('EVENT','#FF9F7E','<b>Fire at Carolina Copper.</b> Cu-stabilizer supply offline. TF coil winding has a 4-day buffer — then coil production stops.');
+   crumb(2); }},
+ {t:26, enter(){ setActive('SCRIVENER-3',true,['S6','L2','S1','S3']);
+   N.S6.dimT=0.25;      // the latent alternate materializes from the approved-vendor list
+   E.pA.dimT=0.15; E.pB.dimT=0.15; E.pBx.dimT=0.3;
+   trace('SCRIVENER-3','vendor query: magnet wire · UL cert current · ≤5 day transit');
+   trace('SCRIVENER-3','match — Monongahela Metals, Wheeling WV (approved 2024)');
+   trace('SCRIVENER-3','drafted PO #4471-D · option A truck · option B rail + expedite');
+   setActive('CUOPT-1',true,['DC','K1','K3']);
+   trace('CUOPT-1','VRP re-solve on 2× GPU · 1.4s · both candidate routings costed for SCRIVENER-3');
+   caption('SCRIVENER-3 · ADVISOR','#D17EFF','Two recovery routes <b>drafted</b> from the approved-vendor list. A: cheapest, fastest. B: +$8/u more, split across carriers. Both are drafts — it cannot sign.');
+   crumb(3); }},
+ {t:40, enter(){ setActive('SCRIVENER-3',false); setActive('ORACLE-7',true,['K1','C4']);
+   objection=1; dimWorldExcept(['S6','S5','L2','K1','C4','DC','K2']);
+   N.K1.glowT=1; N.C4.glowT=1;
+   kpi('RISK',64,'bad');
+   trace('ORACLE-7','OBJECTION → proposal A: 78% of outbound concentrates on Piedmont Freight',true);
+   trace('ORACLE-7','Dominion intertie 99% milestone SLA · breach probability .31 under option A',true);
+   caption('⬡ OBJECTION · ORACLE-7 → SCRIVENER-3','#C8A86E','Option A puts <b>78% of outbound flow on one carrier</b> — the Dominion intertie milestone SLA is exposed. Execution is blocked while the objection stands.');
+   setActive('CUOPT-1',false);
+   pushChat('ORACLE-7 · FORECASTER','oracle',41,'Flagging option A before anything executes: it routes <b>78% of outbound through Piedmont Freight</b>. the Dominion grid-intertie package carries a 99% milestone SLA — my model reads breach probability at <b>.31</b> under any single-carrier disruption on that lane.');
+   pushChat('SCRIVENER-3 · ADVISOR','scriv',43,'Noted, and both drafts stay unsigned. For the record: A is +$14/unit with a 2-day recovery. B is +$22/unit, 4-day recovery — stabilizer moves inbound by rail and the intertie expedite shifts to RVA Express, splitting the carriers.');
+   pushChat('ORACLE-7 · FORECASTER','oracle',44,'The cost delta is $8/unit ≈ $9.6k/month at current volume. Expected SLA penalty exposure under A is ~$38k plus the rebid clause. I do not have authority to choose — this requires a human signature.');
+   $('exchip').classList.add('show');
+   crumb(4); }},
+ {t:58, enter(){ choiceOpen=true; choiceTimer=0; btnrow.classList.add('show'); pauseClock(); }},
+ {t:72, enter(){ setActive('GANTRY-1',true,['DC','K2']); dcRingT=1; amrT=1;
+   kpi('THRU',290,'good');
+   setActive('CUOPT-1',true,['DC','K2']);
+   trace('CUOPT-1','outbound routing solved (240× CPU baseline) · plan handed to GANTRY-1, not executed by me');
+   trace('GANTRY-1','wave 14 re-sequenced · coil crates +2 priority');
+   trace('GANTRY-1','dock 3 reassigned → RVA Express pickup 16:40');
+   trace('GANTRY-1','throughput +21% vs plan · all moves inside DC ring');
+   caption('GANTRY-1 · AUTOMATOR','#FF9F7E','Execution — <b>inside its boundary ring only.</b> Pick waves re-sequenced, docks rebalanced. The outbound commitment itself carries the human approval, #'+(chosen||'B')+'.');
+   crumb(6); }},
+ {t:85, enter(){ setActive('GANTRY-1',false); setActive('CUOPT-1',false); setActive('SCRIVENER-3',true,['PORT','S4']);
+   scopeOn=true;
+   addNode({id:'OS1',name:'Converter fab · Busan',short:'Busan fab',loc:'import · tier 3',kind:'supplier',u:.012,v:.875});
+   addNode({id:'OS2',name:'Freight · Singapore',short:'Singapore fwd',loc:'import · tier 2',kind:'carrier',u:.012,v:.955});
+   addEdge('OS1','OS2','inbound'); addEdge('OS2','PORT','inbound');
+   trace('SCRIVENER-3','SCOPE GRANTED by human: import chain · READ — perception managed, not assumed');
+   trace('SCRIVENER-3','two hidden tiers surfaced: Busan fab → Singapore forwarder → Port of Virginia');
+   caption('SCOPE GRANTED · MANAGED PERCEPTION','#D17EFF','The human grants SCRIVENER-3 <b>read scope over the import chain</b> — and its perception deepens: two hidden tiers surface. An AI here sees exactly what it is cleared to see, no more.');
+   crumb(7); }},
+ {t:99, enter(){ scopeOn=false;
+   addNode({id:'RF',name:'Power electronics · Richmond',short:'Richmond fab',loc:'direct · domestic',kind:'supplier',u:.10,v:.72});
+   addEdge('RF','L3','inbound');
+   cullImports();
+   kpi('RISK',22,'good'); kpi('THRU',345,'good');
+   trace('SCRIVENER-3','found a DIRECT domestic source: Richmond power-electronics fab · qualified line');
+   trace('SCRIVENER-3','policy P-7 match (human-signed, sub-threshold sourcing) · swap executed · logged');
+   trace('ORACLE-7','endorsed — lead time −31 days · risk −9 · no objection');
+   trace('CUOPT-1','network re-solved without import tiers — tape-flow +19% at equal cost');
+   caption('RESCOPE · THE CULL','#7DF9C8','SCRIVENER-3 found a direct link and — under <b>P-7, a policy the human signed in advance</b> — swapped it in. Four import tiers cull to one edge. The graph got <b>simpler</b>, and that is where the scale comes from.');
+   setActive('SCRIVENER-3',false); }},
+ {t:111, enter(){ setActive('SCRIVENER-3',false);
+   setActive('MASON-4',true,['C1','C2','C3','C4','DC']);
+   robotsOn=true; robotsT0=storyT;
+   kpi('OTD',97,'good');
+   trace('MASON-4','first cell GRANTED: tokamak hall · 5 robots wake (weld ×2, rebar, survey, haul)');
+   trace('MASON-4','requesting cells 2–5 — holding at one cell until a human grants');
+   trace('MASON-4','geofences live · human flag-out armed on every cell');
+   grantOpen=true; grantTimer=0; $('grantrow').classList.add('show');
+   caption('SCOPE-IN · ROBOTIC WORKFORCE','#E8C97A','MASON-4\'s first cell wakes at the <b>tokamak hall</b> — and the fleet <b>holds there</b>, requesting the next cells. Growth is granted, never taken: the grant is yours.');
+   }},
+ {t:125, enter(){ if(grantOpen) doGrant(true); setActive('MASON-4',false); if(chosen==='B'){ kpi('CPU',418,'good'); }
+   caption('THE LEDGER','#7DF9C8','Forecast → event → proposal → <b>objection → human approval</b> → execution → <b>rescope → robots</b>. Every step is on the record below — tap any of them, or tap an AI slot to read its reasoning.');
+   }},
+ {t:137, enter(){ ended=true; pauseClock(); $('replaychip').classList.add('show');
+   const exploring = drillStack.length || sheet.classList.contains('show') || $('chat').classList.contains('show');
+   if(!exploring) $('cardClose').classList.remove('gone'); }},
+];
+
+let objection=0, dcRingT=0, amrT=0, worldDim=false;
+function setActive(id,on,att){ const s=SLOTS.find(s=>s.id===id); s.active=on; s.attend=att||[];
+  s.el.classList.toggle('on',on); }
+function dimWorldExcept(keep){ worldDim=true; const K=new Set(keep);
+  NODES.forEach(n=>{ if(!K.has(n.id) && !n.latent) n.dimT=0.55; });
+  EDGES.forEach(e=>{ if(e.kind!=='proposal' && !(K.has(e.a)&&K.has(e.b))) e.dimT=0.6; }); }
+function undimWorld(){ worldDim=false;
+  NODES.forEach(n=>{ n.dimT = n.dead?0.7 : (n.latent&&n.dim>0.8?0.92:(n.id==='S6'?0.25:0)); });
+  EDGES.forEach(e=>{ if(e.kind!=='proposal') e.dimT = e.dead?0.85:0; }); }
+function crumb(beat){ const c=ledEl.querySelector(`[data-beat="${beat}"]`); if(c) c.classList.add('in'); }
+function pauseClock(){ paused=true; } function runClock(){ paused=false; }
+
+/* choice resolution */
+function choose(opt, auto){ if(!choiceOpen) return; choiceOpen=false; chosen=opt;
+  btnrow.classList.remove('show'); objection=2; undimWorld();
+  const pA=E.pA, pB=E.pB, pBx=E.pBx;
+  if(opt==='B'){
+    pB.solid=true; pB.kind='inbound'; pB.flow=true; pB.dimT=0;
+    pBx.solid=true; pBx.kind='outbound'; pBx.flow=true; pBx.dimT=0;
+    pA.dimT=1; N.S6.latent=false; N.S6.dimT=0; N.S6.glowT=0.8; N.S5.dimT=0.7;
+    kpi('RISK',31,'good'); kpi('OTD',95,'good'); kpi('CPU',434,'bad');
+    trace('SCRIVENER-3','PO #4471-D option B APPROVED by human · issued to Monongahela');
+    trace('ORACLE-7','objection resolved by human · outcome recorded, objection preserved');
+    pushChat('OPERATIONS · HUMAN','hu',62,'Take B. Split the carriers — the SLA and the relationship are worth more than $8 a unit. Keep A on file, and log this exchange under my signature.');
+    pushChat('','sys',62,'✓ Option B approved by HUMAN · PO #4471-D issued · the objection is preserved — it protected the SLA, and it stays on the record.');
+    caption('RESOLVED · HUMAN','#7DF9C8','<b>Option B approved'+(auto?' (auto-resolved for the demo)':'')+'.</b> Carriers split, SLA held. Cost honestly rises $412→$434/u — resilience was bought, and the ledger says who bought it.');
+  } else {
+    pA.solid=true; pA.kind='inbound'; pA.flow=true; pA.dimT=0;
+    pB.dimT=1; pBx.dimT=1; N.S6.latent=false; N.S6.dimT=0; N.S6.glowT=0.8; N.S5.dimT=0.7;
+    N.C4.glowT=1;
+    kpi('RISK',52,'bad'); kpi('OTD',93,'good'); kpi('CPU',426,'bad');
+    trace('SCRIVENER-3','PO #4471-D option A APPROVED by human · issued to Monongahela');
+    trace('ORACLE-7','objection OVERRIDDEN by human · concentration risk stands · SLA on watch',true);
+    pushChat('OPERATIONS · HUMAN','hu',62,'Take A. I accept the concentration risk for the cheaper, faster recovery. Put Hampton Roads on SLA watch and alert me on any Piedmont slip.');
+    pushChat('','sys',62,'✓ Option A approved by HUMAN · ORACLE-7&#39;s objection OVERRIDDEN and preserved · Hampton Roads on SLA watch.');
+    caption('RESOLVED · HUMAN','#E8C97A','<b>Option A approved.</b> Cheapest route taken; ORACLE-7’s objection is overridden but <b>preserved in the ledger</b> — the intertie package stays on milestone watch.');
+  }
+  crumb(5); storyT=Math.max(storyT,60); runClock(); }
+$('grantBtn').addEventListener('click',()=>doGrant(false));
+$('btnA').addEventListener('click',()=>choose('A'));
+$('btnB').addEventListener('click',()=>choose('B'));
+
+/* skip / replay / start */
+$('caption').addEventListener('click',()=>{ if(choiceOpen||ended) return;
+  const next=BEATS.findIndex(b=>b.t>storyT+0.01); if(next>0) jumpTo(next); });
+$('goBtn').addEventListener('click',()=>{ $('cardIntro').classList.add('gone'); runClock(); });
+$('replayBtn').addEventListener('click',()=>{ jumpTo(0); });
+$('replaychip').addEventListener('click',()=>{ jumpTo(0); });
+$('exploreBtn').addEventListener('click',()=>{ $('cardClose').classList.add('gone'); });
+
+function resetWorld(){
+  NODES.forEach(n=>{ n.dead=false; n.latent=(n.id==='S6'); n.dim=n.latent?0.92:0; n.dimT=n.dim;
+    n.glow=0; n.glowT=0; n.halo=0; n.haloT=0; n.bar=0; n.barT=0; });
+  EDGES.forEach(e=>{ e.dead=false;
+    if(['pA','pB','pBx'].includes(e.id)){ e.kind='proposal'; e.solid=false; e.flow=false; e.dim=1; e.dimT=1; }
+    else { e.solid=true; e.flow=(e.kind==='inbound'||e.kind==='outbound'); e.dim=0; e.dimT=0; } });
+  SLOTS.forEach(s=>{ s.active=false; s.attend=[]; s.trace=[]; s.el.classList.remove('on'); });
+  if(sheetSlot) renderTrace(sheetSlot);
+  KPIS.forEach(k=>{ k.v=k.base; k.show=k.base; k.spark=[]; drawSpark(k); });
+  objection=0; dcRingT=0; amrT=0; worldDim=false; chosen=null; ended=false; choiceOpen=false;
+  chatMsgs.length=0; closeChat(); $('exchip').classList.remove('show');
+  coworkOn=false; drillStack.length=0; renderDrillBar();
+  scopeOn=false; robotsOn=false; robotGranted=false; grantOpen=false; grantTimer=0;
+  $('grantrow').classList.remove('show');
+  for(const id of addedIds){ delete N[id]; }
+  for(let i=NODES.length-1;i>=0;i--) if(addedIds.includes(NODES[i].id)) NODES.splice(i,1);
+  for(let i=EDGES.length-1;i>=0;i--) if(addedIds.includes(EDGES[i].a)||addedIds.includes(EDGES[i].b)) EDGES.splice(i,1);
+  addedIds.length=0; layout();
+  btnrow.classList.remove('show'); $('cardClose').classList.add('gone'); $('replaychip').classList.remove('show');
+  ledEl.querySelectorAll('.crumb').forEach(c=>c.classList.remove('in'));
+}
+
+function jumpTo(i){ resetWorld(); $('cardIntro').classList.add('gone');
+  for(let k=0;k<=i;k++){ if(k<i && BEATS[k].t===58){ /* skipping past the choice → default B, silent */
+      beatIdx=k; storyT=58; choiceOpen=true; choose('B',true); continue; }
+    beatIdx=k; storyT=BEATS[k].t; if(k<i) BEATS[k].enter(); }
+  /* fast-forward visual lerps so a jump lands settled */
+  NODES.forEach(n=>{ n.dim=n.dimT; n.glow=n.glowT; n.halo=n.haloT; n.bar=n.barT; });
+  EDGES.forEach(e=>{ e.dim=e.dimT; });
+  KPIS.forEach(k=>{ k.show=k.v; });
+  beatIdx=i-1; storyT=BEATS[i].t-0.01; runClock(); }
+
+/* ── drawing ───────────────────────────────────────────── */
+function edgeXY(e){ const a=N[e.a], b=N[e.b];
+  const ax=a.px+a.jx, ay=a.py+a.jy, bx=b.px+b.jx, by=b.py+b.jy;
+  if(!e.bow) return {ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2, q:false};
+  const mx=(ax+bx)/2, my=(ay+by)/2, dx=bx-ax, dy=by-ay, L=Math.hypot(dx,dy)||1;
+  const ox=-dy/L, oy=dx/L, k=e.bow*L;
+  return {ax,ay,bx,by, qx:mx+ox*k, qy:my+oy*k, cx:mx+ox*k*0.5, cy:my+oy*k*0.5, q:true}; }
+function ptOn(e,g,t){ if(!g.q) return [lerp(g.ax,g.bx,t), lerp(g.ay,g.by,t)];
+  const u=1-t; return [u*u*g.ax+2*u*t*g.qx+t*t*g.bx, u*u*g.ay+2*u*t*g.qy+t*t*g.by]; }
+
+function draw(){
+  /* sky — vertical gradient, loam→teal haze; the field stays dim so glow means something */
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#04060a'); g.addColorStop(0.55,'#08131a'); g.addColorStop(1,'#0f231f');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(125,249,200,0.028)';
+  ctx.fillRect(0,H*0.72,W,H*0.28);
+
+  const tt=now/1000; let objXY=null;
+  if(drillStack.length){ drawDrill(tt); return; }
+
+  /* DC boundary ring — GANTRY-1's autonomy zone */
+  const dc=N.DC, ringR=nodeR(dc)+26+(portrait?0:8);
+  ctx.save(); ctx.setLineDash([5,6]); ctx.lineCap='butt';
+  ctx.strokeStyle=rgba('#C8A86E', 0.16+dcRingT*0.5+Math.sin(tt*2)*0.05*dcRingT);
+  ctx.lineWidth=1.5+dcRingT; ctx.beginPath();
+  ctx.arc(dc.px+dc.jx, dc.py+dc.jy, ringR, 0, 7); ctx.stroke(); ctx.restore();
+  if(dcRingT>0.3){ ctx.font='7.5px '+MONO; ctx.fillStyle=rgba('#C8A86E',0.55);
+    ctx.textAlign='center'; ctx.fillText('AUTONOMY ZONE', dc.px+dc.jx, dc.py+dc.jy+ringR+10); }
+
+  /* AMR micro-swarm inside the ring */
+  if(amrT>0.05 && !REDUCED){ for(let i=0;i<9;i++){
+    const a=tt*(0.7+i*0.13)+i*2.2, r=(ringR-10)*(0.35+0.6*((i*0.618)%1));
+    ctx.fillStyle=rgba('#FF9F7E',0.7*amrT);
+    ctx.beginPath(); ctx.arc(dc.px+Math.cos(a)*r, dc.py+Math.sin(a)*r*0.8, 1.6, 0, 7); ctx.fill(); } }
+
+  /* edges */
+  EDGES.forEach(e=>{ if(e.dim>0.97) return;
+    const gm=edgeXY(e);
+    const isProp = e.kind==='proposal';
+    let colr = mix(isProp?'#D17EFF':(e.kind==='outbound'?'#C8A86E':e.kind==='internal'?'#3f6a8a':'#3f7a52'), FOG, e.dim);
+    if(e.dead) colr = mix('#FF9F7E', FOG, 0.55+e.dim*0.3);
+    ctx.save(); ctx.lineCap='butt';
+    /* glow underlay */
+    ctx.strokeStyle=rgba(isProp?'#D17EFF':'#7DF9C8', 0.05*(1-e.dim));
+    ctx.lineWidth=9; strokeEdge(gm);
+    /* main line */
+    ctx.strokeStyle=colr; ctx.lineWidth = isProp&&!e.solid?1.2:1.6;
+    if((isProp&&!e.solid)||e.dead) ctx.setLineDash(e.dead?[2,4]:[5,4]);
+    strokeEdge(gm); ctx.setLineDash([]);
+    /* flow particles */
+    if(e.flow && !e.dead && e.dim<0.5 && !REDUCED){
+      const pc = FLOW[e.kind==='outbound'?'outbound':'inbound'];
+      for(let i=0;i<e.pk;i++){ const t=((tt*0.14*(e.kind==='outbound'?1.25:1))+i/e.pk)%1;
+        const [x,y]=ptOn(e,gm,t);
+        ctx.fillStyle=rgba(pc, 0.85*(1-e.dim)); ctx.beginPath(); ctx.arc(x,y,2.1,0,7); ctx.fill(); } }
+    /* dead mark */
+    if(e.dead){ ctx.strokeStyle=rgba('#FF9F7E',0.8); ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(gm.cx-4,gm.cy-4); ctx.lineTo(gm.cx+4,gm.cy+4);
+      ctx.moveTo(gm.cx+4,gm.cy-4); ctx.lineTo(gm.cx-4,gm.cy+4); ctx.stroke(); }
+    ctx.restore();
+    /* proposal tag chips */
+    if(isProp && !e.solid && e.dim<0.6 && e.tag){ const [tx,ty]=ptOn(e,gm,e.tagT||0.5);
+      chip(tx, ty+(e.tagDy||-12), e.tag, '#D17EFF'); }
+    if(e.id==='pA' && objection===1){ const [ox,oy]=ptOn(e,gm,0.5); objXY=[ox,oy]; }
+  });
+
+  /* slot tethers */
+  /* compute feeds — metered GPU tokens flowing INTO every active intelligence */
+  const gpu=N.GPU;
+  if(gpu && gpu.dim<0.9){ SLOTS.forEach(s=>{ if(!s.active) return;
+    const r=s.el.getBoundingClientRect(); const sx=r.left+r.width/2, sy=r.bottom;
+    ctx.save(); ctx.setLineDash([1,4]); ctx.lineCap='butt'; ctx.lineWidth=1;
+    ctx.strokeStyle=rgba('#76B900',0.35);
+    ctx.beginPath(); ctx.moveTo(gpu.px+gpu.jx, gpu.py+gpu.jy); ctx.lineTo(sx,sy); ctx.stroke(); ctx.setLineDash([]);
+    if(!REDUCED){ for(let i=0;i<2;i++){ const t=((tt*0.22)+i/2)%1;
+      ctx.fillStyle=rgba('#76B900',0.8); ctx.beginPath();
+      ctx.arc(lerp(gpu.px,sx,t), lerp(gpu.py,sy,t), 1.7, 0, 7); ctx.fill(); } }
+    ctx.restore(); }); }
+
+  SLOTS.forEach(s=>{ if(!s.active||!s.attend.length) return;
+    const r=s.el.getBoundingClientRect(); const sx=r.left+r.width/2, sy=r.bottom;
+    ctx.save(); ctx.lineCap='butt';
+    /* tethers wear the slot's own color — this is THAT intelligence's attention */
+    ctx.setLineDash([2,5]); ctx.lineWidth=1;
+    s.attend.forEach(id=>{ const n=N[id]; if(!n) return;
+      ctx.strokeStyle=rgba(s.color, 0.4+Math.sin(tt*3+n.ph)*0.12);
+      ctx.beginPath(); ctx.moveTo(sx,sy+3); ctx.lineTo(n.px+n.jx, n.py+n.jy); ctx.stroke(); });
+    ctx.setLineDash([]);
+    /* the PORT — a lit connection point on the totem slot's boundary */
+    const pp = REDUCED ? 0 : Math.sin(tt*2.6)*0.5+0.5;
+    const pg=ctx.createRadialGradient(sx,sy,1,sx,sy,9);
+    pg.addColorStop(0,rgba(s.color,0.5+pp*0.2)); pg.addColorStop(1,rgba(s.color,0));
+    ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(sx,sy,9,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx,sy,3,0,7); ctx.fillStyle=rgba(s.color,0.95); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx,sy,5.5,0,7); ctx.strokeStyle=rgba(s.color,0.5); ctx.lineWidth=1; ctx.stroke();
+    ctx.restore(); });
+
+  /* nodes */
+  NODES.forEach(n=>{ if(n.dim>0.97 && n.latent) { /* fully latent — a whisper */ }
+    const x=n.px+n.jx, y=n.py+n.jy, r=nodeR(n);
+    const breathe = REDUCED?0 : Math.sin(tt*0.7+n.ph)*0.5 + n.glow*Math.sin(tt*4+n.ph)*1.4;
+    const rr = r+breathe;
+    const c = COL[n.kind], gl = GLOW[n.kind];
+    /* halo — rationed light */
+    const ha = (0.10 + n.glow*0.35 + n.halo*0.22) * (1-n.dim);
+    if(ha>0.02){ const rg=ctx.createRadialGradient(x,y,rr*0.4,x,y,rr*2.6);
+      rg.addColorStop(0,rgba(gl,ha)); rg.addColorStop(1,rgba(gl,0));
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,rr*2.6,0,7); ctx.fill(); }
+    /* forecast halo ring */
+    if(n.halo>0.05){ ctx.strokeStyle=rgba('#7EC8FF',0.5*n.halo*(0.7+0.3*Math.sin(tt*2.4+n.ph)));
+      ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,rr+7+Math.sin(tt*2.4+n.ph)*2,0,7); ctx.stroke(); }
+    /* body — SOLID; depth/dim = fog color lerp, never alpha */
+    ctx.beginPath(); ctx.arc(x,y,rr,0,7);
+    ctx.fillStyle = mix(BODY, FOG, n.dim*0.8); ctx.fill();
+    ctx.lineWidth = 1.2; ctx.strokeStyle = mix(n.dead? '#FF9F7E' : c, FOG, n.dim); ctx.stroke();
+    if(HAS_INTERNALS.has(n.id) && n.dim<0.5){ ctx.strokeStyle=rgba(c,0.30); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,rr+4,0,7); ctx.stroke(); }
+    if(n.latent && n.dim>0.5){ ctx.setLineDash([3,3]); ctx.strokeStyle=rgba(c,0.35);
+      ctx.beginPath(); ctx.arc(x,y,rr+3,0,7); ctx.stroke(); ctx.setLineDash([]); }
+    /* mark — monochrome stroke glyph, takes the node's light */
+    ctx.save(); ctx.strokeStyle=mix(c,FOG,n.dim); ctx.globalAlpha=0.55+n.glow*0.4; ctx.lineWidth=1.1;
+    mark(n,x,y,rr*0.5); ctx.restore();
+    /* dead cross */
+    if(n.dead){ ctx.strokeStyle=rgba('#FF9F7E',0.9); ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(x-r*0.5,y-r*0.5); ctx.lineTo(x+r*0.5,y+r*0.5);
+      ctx.moveTo(x+r*0.5,y-r*0.5); ctx.lineTo(x-r*0.5,y+r*0.5); ctx.stroke(); }
+    /* demand bar (forecast) */
+    if(n.bar>0.05){ const bh=16*n.bar; ctx.fillStyle=rgba('#7EC8FF',0.75);
+      ctx.fillRect(x+r+5, y-bh, 3, bh);
+      ctx.font='8px '+MONO; ctx.fillStyle=rgba('#7EC8FF',0.85); ctx.textAlign='left';
+      ctx.fillText('+9%', x+r+10, y-bh+6); }
+    /* label */
+    const la = (1-n.dim)*(0.68);
+    if(la>0.04){ ctx.font=(n.kind==='plant'||n.kind==='warehouse'?'700 ':'')+'9px '+MONO;
+      ctx.textAlign='center'; ctx.fillStyle=rgba('#dcefe0', la);
+      ctx.fillText(portrait?n.short:n.name, x, y+rr+11);
+      if(n.loc){ ctx.font='7.5px '+MONO; ctx.fillStyle=rgba(n.sla?'#E8C97A':'#7fae8d', la*0.75);
+        ctx.fillText(n.loc, x, y+rr+20); } }
+  });
+
+  if(scopeOn) drawScopeBox(tt);
+  drawRobots(tt);
+  if(N.RF && N.RF.dim<0.5){ chip(N.RF.px+N.RF.jx, N.RF.py+N.RF.jy+nodeR(N.RF)+26, 'lead time −31 days ✓', '#7DF9C8'); }
+
+  /* objection token — drawn above everything it disputes */
+  objXYLive = objXY;
+  if(objXY) drawObjection(objXY[0], objXY[1], tt);
+
+  /* Cu buffer chip on Winding */
+  if(N.S5.dead){ const l2=N.L2;
+    chip(l2.px+l2.jx, l2.py+l2.jy+nodeR(l2)+26,
+      chosen? 'Cu buffer: 11d ✓' : 'Cu buffer: 4 days', chosen? '#7DF9C8':'#E8C97A'); }
+  /* PO stamp near S6 */
+  if(chosen){ const s6=N.S6;
+    chip(s6.px+s6.jx, s6.py+s6.jy-nodeR(s6)-14, 'PO #4471-D · APPROVED · HUMAN', '#7DF9C8'); }
+  if(chosen==='A'){ const c4=N.C4;
+    chip(c4.px+c4.jx, c4.py+c4.jy-nodeR(c4)-14, 'SLA WATCH', '#E8C97A'); }
+}
+function strokeEdge(g){ ctx.beginPath(); ctx.moveTo(g.ax,g.ay);
+  if(g.q) ctx.quadraticCurveTo(g.qx,g.qy,g.bx,g.by); else ctx.lineTo(g.bx,g.by); ctx.stroke(); }
+const MONO='ui-monospace,"SF Mono",Menlo,monospace';
+function chip(x,y,text,color){ ctx.save(); ctx.font='8px '+MONO;
+  const w=ctx.measureText(text).width+12;
+  ctx.fillStyle='rgba(10,15,11,0.88)'; ctx.strokeStyle=rgba(color,0.5); ctx.lineWidth=1;
+  roundRect(x-w/2,y-9,w,15,4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=rgba(color,0.95); ctx.textAlign='center'; ctx.fillText(text,x,y+2); ctx.restore(); }
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function mark(n,x,y,s){ ctx.beginPath(); switch(n.kind){
+  case 'supplier': case 'gateway': ctx.moveTo(x-s,y+s*0.5); ctx.lineTo(x,y-s*0.7); ctx.lineTo(x+s,y+s*0.5); break;
+  case 'plant': ctx.rect(x-s*0.7,y-s*0.7,s*1.4,s*1.4); break;
+  case 'line': ctx.moveTo(x-s,y); ctx.lineTo(x+s,y); ctx.moveTo(x,y-s); ctx.lineTo(x,y+s); break;
+  case 'warehouse': ctx.moveTo(x,y-s); ctx.lineTo(x+s,y); ctx.lineTo(x,y+s); ctx.lineTo(x-s,y); ctx.closePath(); break;
+  case 'carrier': ctx.moveTo(x-s,y); ctx.lineTo(x+s*0.6,y); ctx.moveTo(x+s*0.1,y-s*0.5); ctx.lineTo(x+s*0.7,y); ctx.lineTo(x+s*0.1,y+s*0.5); break;
+  case 'customer': ctx.arc(x,y,s*0.55,0,7); break;
+  case 'compute': ctx.rect(x-s*0.6,y-s*0.6,s*1.2,s*1.2);
+    ctx.moveTo(x-s*0.3,y-s); ctx.lineTo(x-s*0.3,y-s*0.6); ctx.moveTo(x+s*0.3,y-s); ctx.lineTo(x+s*0.3,y-s*0.6);
+    ctx.moveTo(x-s*0.3,y+s*0.6); ctx.lineTo(x-s*0.3,y+s); ctx.moveTo(x+s*0.3,y+s*0.6); ctx.lineTo(x+s*0.3,y+s); break; } ctx.stroke(); }
+function drawObjection(x,y,tt){ const p=REDUCED?0:Math.sin(tt*3.4)*0.5+0.5;
+  ctx.save(); ctx.translate(x,y); const R=9+p*2;
+  ctx.beginPath(); for(let i=0;i<6;i++){ const a=Math.PI/6+i*Math.PI/3;
+    const px=Math.cos(a)*R, py=Math.sin(a)*R; i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+  ctx.closePath(); ctx.fillStyle='rgba(10,15,11,0.92)'; ctx.fill();
+  ctx.strokeStyle=rgba('#C8A86E',0.75+p*0.25); ctx.lineWidth=1.6; ctx.stroke();
+  ctx.fillStyle=rgba('#C8A86E',0.95); ctx.font='700 9px '+MONO; ctx.textAlign='center';
+  ctx.fillText('!',0,3); ctx.restore();
+  chip(x, y+22, 'DISSENT IS A FIRST-CLASS OBJECT', '#C8A86E'); }
+
+/* ── main loop ─────────────────────────────────────────── */
+let lastSample=0, lastFrame=performance.now();
+function tick(ts){ const dt=Math.min(0.05,(ts-lastFrame)/1000); lastFrame=ts;
+  step(dt, ts-T0); requestAnimationFrame(tick); }
+/* step(dt): one unit of story time + paint. Deterministic — also driven directly
+   by the verification harness (window.__demo.step) so beats can be proven frame-exact. */
+function step(dt, tnow){ now = (tnow!==undefined)? tnow : now+dt*1000;
+  if(!paused){ storyT+=dt;
+    const next=beatIdx+1;
+    if(next<BEATS.length && storyT>=BEATS[next].t){ beatIdx=next; BEATS[next].enter(); } }
+  if(grantOpen){ grantTimer+=dt; if(grantTimer>6) doGrant(true); }
+  if(choiceOpen){ choiceTimer+=dt; if(choiceTimer>8) choose('B',true); }
+  /* lerp visual states */
+  const k=1-Math.pow(0.0015,dt);
+  NODES.forEach(n=>{ n.dim+= (n.dimT-n.dim)*k; n.glow+=(n.glowT-n.glow)*k;
+    n.halo+=(n.haloT-n.halo)*k; n.bar+=(n.barT-n.bar)*k;
+    if(!REDUCED){ n.jx+=((Math.sin(now/1700+n.ph)*3)-n.jx)*0.02; n.jy+=((Math.cos(now/2100+n.ph)*3)-n.jy)*0.02; } });
+  EDGES.forEach(e=>{ e.dim+=(e.dimT-e.dim)*k; });
+  /* tokens accrue while intelligences run — metered, like any resource */
+  if(!paused) SLOTS.forEach(s=>{ if(s.active) tok[s.id]+=(tokRate[s.id]||0.1)*dt; });
+  /* KPIs ease + spark */
+  KPIS.forEach(K=>{ K.show += (K.v-K.show)*(1-Math.pow(0.02,dt));
+    K.vEl.textContent=K.fmt(K.show);
+    const d=K.v-K.base, up=d>0.5, dn=d<-0.5;
+    K.dEl.textContent = (up?'▲':dn?'▼':'—')+(Math.abs(d)>0.5?Math.abs(d).toFixed(0):'');
+    K.dEl.style.color = !up&&!dn ? 'var(--ink3)' : ((up===K.goodUp)?'var(--good)':'var(--bad)'); });
+  if(now-lastSample>380){ lastSample=now;
+    const act=SLOTS.filter(s=>s.active).map(s=>s.id.split('-')[0]).join('+');
+    $('tokhud').textContent='⚡ '+fmtTok(tokTotal())+' tok'+(act?' · '+act+' burning':' · idle');
+    KPIS.forEach(K=>{ K.spark.push(K.show); if(K.spark.length>42)K.spark.shift(); drawSpark(K); }); }
+  draw();
+}
+
+/* ── QR (baked at publish time; hidden until matrix present) ── */
+const QR_MATRIX = ["1111111000111000001010100000001111111","1000001000100101011011001010001000001","1011101011111001101111110001001011101","1011101011011010010100101111001011101","1011101011100000101111010000101011101","1000001010011001001010100111101000001","1111111010101010101010101010101111111","0000000011111101001011001010100000000","1011111000001111001011001010001111100","0011100001010101111010100011001010000","1001111011000010011011101011001000011","1101100111101110101111001000111110011","0110001111110010110010001111011011001","0111000110110101111111010100110101101","0110111101001100110010100001010010000","1011110100110101011101000001101110001","0101011000101111100011111001100001101","0100110001100111001100000001100010000","0110101100110111100000100100111001111","1101110010100001000001011011101000111","1000111001111011010010111110111010010","0100010010000010101111010000100100111","0101011011101011001010100001010011011","0110000110010101000110110100111010010","0000101101111111001101000100000000111","1011000101010101100001101101000011000","1000001100001000011010011111000000111","1000100010100000100101110011101100110","1010101010101100010110101111111110111","0000000011001000010101010011100010000","1111111001001001110010001110101011011","1000001010111101111011001100100010010","1011101011110010100101000101111111111","1011101011001111001110001100011111000","1011101010111001100010101001000001001","1000001001011001001101101001110111101","1111111010010101111000101010111110111"]; /* mailto:nathantoddcox@… · scan opens an email to Nathan · EC-M */
+function renderQR(){ if(!QR_MATRIX) return; const q=$('qr'); q.style.display='block';
+  const n=QR_MATRIX.length, c=q.getContext('2d'), px=Math.floor(86/(n+4));
+  q.width=q.height=(n+4)*px;
+  c.fillStyle='#dcefe0'; c.fillRect(0,0,q.width,q.height); c.fillStyle='#0a0f0b';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(QR_MATRIX[y][x]==='1') c.fillRect((x+2)*px,(y+2)*px,px,px); }
+
+
+/* ── node details — every node is tappable; the graph is the database (2026-07-08) ─────────── */
+function nodeFacts(n){
+  const F=[]; const p=(k,v)=>F.push([k,v]);
+  switch(n.kind){
+    case 'supplier': { const d={
+      S1:['Vessel-grade plate & structure','12 days','96.2%','4 open POs','$0.62/lb','128 ppm','dual-sourced'],
+      S2:['Cryostat & cold-mass insulation','9 days','97.8%','3 open POs','$4.10/unit','89 ppm','dual-sourced'],
+      S3:['Class-8 fasteners','7 days','99.1%','2 open POs','$0.03/unit','12 ppm','multi-sourced'],
+      S5:['Magnet-grade Cu stabilizer','11 days','95.4%','5 open POs','$3.86/lb','201 ppm','SINGLE-SOURCED'],
+      S6:['Cu stabilizer · coil-spec','13 days','97.0%','PO #4471-D','$4.02/lb','156 ppm','qualified 2024'],
+      S4:['Power converters (imported)','18 days','93.9%','6 open POs','$27.40/unit','340 ppm','single + import']}[n.id];
+      if(d){ p('SUPPLIES',d[0]); p('LEAD TIME',d[1]); p('ON-TIME',d[2]); p('OPEN ORDERS',d[3]); p('LAST PRICE',d[4]); p('QUALITY',d[5]+' defect'); p('SOURCING',d[6]); }
+      break; }
+    case 'gateway': p('ROLE','import gateway — control boards'); p('THROUGHPUT','~2,900 TEU/mo'); p('DWELL','2.1 days avg'); p('CUSTOMS','ACE cleared · no holds'); break;
+    case 'carrier': { const d={
+      K1:['FTL + LTL','14 mid-Atlantic lanes','91% tender accept','$2.41/mi avg'],
+      K2:['Expedite / hotshot','on-demand','98% tender accept','$3.95/mi avg'],
+      K3:['Rail · NS interchange','3 lanes','99% schedule adherence','$0.041/ton-mi']}[n.id];
+      if(d){ p('MODE',d[0]); p('LANES',d[1]); p('TENDER',d[2]); p('COST',d[3]); }
+      if(n.id==='K1') p('LOAD SHARE', chosen==='A' ? '⚠ 78% of outbound' : '54% of outbound');
+      break; }
+    case 'plant': p('SHIFTS','2 × 10 hr'); p('CAPACITY','82% utilized'); p('ORDER BACKLOG','11 days'); p('HEADCOUNT','214'); break;
+    case 'line': { const d={
+      L1:['240 strokes/hr','78% OEE','1.2 days WIP'],
+      L2:['118 stators/hr','81% OEE','0.8 days WIP'],
+      L3:['96 units/hr','84% OEE','0.4 days WIP']}[n.id];
+      if(d){ p('RATE',d[0]); p('OEE',d[1]); p('WIP',d[2]); }
+      if(n.id==='L2') p('Cu BUFFER', N.S5.dead ? (chosen ? '11 days ✓ recovery inbound' : '⚠ 4 days') : '9 days');
+      break; }
+    case 'warehouse': p('INVENTORY','23 days of supply'); p('SKUs','1,840 active'); p('DOCKS','6 · 71% utilized'); p('AUTOMATION','14 AMRs · wave-picked');
+      if(chosen) p('WAVE 14','re-sequenced · dock 3 → RVA Express'); break;
+    case 'customer': { const d={
+      C1:['38 open orders','$1.9M backlog','98.1%','standard · NET-30'],
+      C2:['22 open orders','$0.8M backlog','97.4%','blanket PO · quarterly'],
+      C3:['51 open orders','$2.6M backlog','96.8%','+9% demand trend (2 wk)'],
+      C4:['17 open orders','$3.1M backlog','99.2%','99% OTD contractual SLA']}[n.id];
+      if(d){ p('ORDERS',d[0]); p('BACKLOG',d[1]); p('OTD TO THEM',d[2]); p('TERMS',d[3]); }
+      break; }
+    case 'compute':
+      p('REGION','Northern Virginia · data-center alley');
+      p('LEASE','2× GPU nodes · metered per solve');
+      p('SPEND — LIVE','⚡ '+fmtTok(tokTotal())+' tokens this episode');
+      p('BY SLOT','ORACLE '+fmtTok(tok['ORACLE-7'])+' · SCRIV '+fmtTok(tok['SCRIVENER-3'])+' · GANTRY '+fmtTok(tok['GANTRY-1'])+' · CUOPT '+fmtTok(tok['CUOPT-1']));
+      p('BY DEPTH','surface ~0.4k/min · internals ~1.1k · deep ~2.6k — perception is metered');
+      break;
+  }
+  return F;
+}
+function nodeStory(n){
+  if(n.id==='GPU') return 'Every intelligence here runs on leased compute — and one day this rack draws its power from the plant it is helping build.';
+  if(n.id==='S5' && n.dead) return '⚠ OFFLINE — facility fire at T+18s. Cu-stabilizer supply halted; coil-winding buffer exposed.';
+  if(n.id==='S6') return n.latent ? 'Standby — on the approved-vendor list, not in the network.' :
+    (chosen ? 'Materialized from the approved-vendor list; PO #4471-D approved by HUMAN, first shipment in transit.' : 'Materialized from the approved-vendor list — two routes drafted, awaiting the human call.');
+  if(n.id==='C4' && chosen==='A') return '⚠ SLA WATCH — human approved the carrier-concentrated option over ORACLE-7\'s objection (preserved in the ledger).';
+  if(n.id==='C4' && chosen==='B') return '● SLA protected — the human approved the split-carrier option; the objection that protected it is preserved in the ledger.';
+  if(n.id==='K2' && chosen==='B') return 'Carrying the Hampton Roads expedite under approval #B.';
+  if(n.id==='DC' && chosen) return 'GANTRY-1 re-sequenced pick waves inside its autonomy ring; the outbound commitment carries the human approval.';
+  return '';
+}
+const KIND_LABEL={supplier:'SUPPLIER',gateway:'GATEWAY',plant:'PLANT',line:'PRODUCTION LINE',warehouse:'DISTRIBUTION',carrier:'CARRIER',customer:'CUSTOMER'};
+function openNodeSheet(n){ sheetSlot=null;
+  $('shHex').style.background=COL[n.kind]; sheet.style.setProperty('--c',COL[n.kind]);
+  $('shNm').textContent=n.name; $('shNm').style.color=COL[n.kind];
+  $('shRl').textContent=KIND_LABEL[n.kind]+(n.loc?' · '+n.loc:'');
+  $('shIdl').textContent='';
+  $('shH1').textContent='DETAILS';
+  const facts=nodeFacts(n);
+  $('shSc').innerHTML = facts.length ? facts.map(([k,v])=>'· <span style="color:var(--ink3)">'+k+'</span> — '+v).join('<br>') : '· no ledger data for this node';
+  const st=nodeStory(n);
+  $('shH2').textContent='IN THIS EPISODE';
+  $('shBd').textContent = st || 'Steady state — no moves against this node in the current episode.';
+  $('shH3').style.display='none'; $('shTr').style.display='none';
+  wireDrillBtn(getInternals(n.id), n.name);
+  sheet.classList.add('show'); scrim.classList.add('show'); }
+function nodeAt(cx, cy){ let best=null, bd=1e9;
+  for(const n of NODES){ if(n.dim>0.9 && n.latent) continue;
+    const dx=cx-(n.px+n.jx), dy=cy-(n.py+n.jy), d=Math.hypot(dx,dy), r=Math.max(nodeR(n)+14,24);
+    if(d<r && d<bd){ bd=d; best=n; } }
+  return best; }
+cv.addEventListener('click', e=>{
+  if(drillStack.length){ const it=drillNodeAt(e.clientX,e.clientY);
+    if(it && it.action==='cowork' && !coworkOn){ coworkOn=true;
+      drillStack[drillStack.length-1]=softwareStack(); renderDrillBar(); return; }
+    if(it) openItemSheet(it); return; }
+  if(objXYLive && Math.hypot(e.clientX-objXYLive[0], e.clientY-objXYLive[1])<28){ openChat(); return; }
+  const n=nodeAt(e.clientX, e.clientY); if(n) openNodeSheet(n); });
+cv.addEventListener('mousemove', e=>{
+  cv.style.cursor = (drillStack.length ? drillNodeAt(e.clientX,e.clientY) : nodeAt(e.clientX, e.clientY)) ? 'pointer' : 'default'; });
+
+
+/* ── internals — each level graphs the PROCESS occurring there (2026-07-08, Nathan) ─────────── */
+const HAS_INTERNALS=new Set(['DC','PLANT','L2','S5','C4']);
+const SUBC={dock:'#C8A86E',wave:'#7EC8FF',amr:'#FF9F7E',zone:'#7DF9C8',po:'#D17EFF',order:'#FF9F7E',
+  cell:'#7EC8FF',lab:'#7DF9C8',desk:'#C8A86E',pick:'#7EC8FF',cert:'#7DF9C8',maint:'#C8A86E',out:'#C8A86E',
+  saas:'#7EC8FF',saas2:'#C8A86E',seat:'#7DF9C8',cowork:'#D97757',outp:'#E8C97A'};
+/* item: {name,k,u,v,st:'active'|'busy'|'done'|'queued'|'hold'|'idle', stLabel, facts, internals}
+   edge: [fromIdx,toIdx,'flow'|'signal'|'held'] — flow animates, signal dashes, held is choked. */
+function getInternals(id){
+  const dead=N.S5.dead;
+  switch(id){
+  case 'DC': return { title:'Chesterfield staging', items:[
+    {name:'Dock 1 · rail',k:'dock',u:.06,v:.24,st:'active',stLabel:'receiving',facts:[['ASSIGNED','Commonwealth Rail'],['NEXT CAR','11:40 ETA'],['UTILIZATION','64%']]},
+    {name:'Dock 2 · truck',k:'dock',u:.06,v:.62,st:'active',stLabel:'receiving',facts:[['ASSIGNED','Blue Ridge · Keystone'],['APPTS TODAY','7'],['UTILIZATION','58%']]},
+    {name:'Zone A · fast',k:'zone',u:.30,v:.30,st:'busy',stLabel:'putaway + pick',facts:[['LOCATIONS','98% occupied'],['TURNS','26/yr'],['CYCLE COUNT','Fri 06:00']]},
+    {name:'Zone C · reserve',k:'zone',u:.30,v:.70,st:'idle',stLabel:'standing',facts:[['LOCATIONS','71% occupied'],['TURNS','4/yr'],['NOTE','2 pallets quarantined']]},
+    {name:'Wave queue',k:'wave',u:.55,v:.44,st:'busy',stLabel:'wave 13 picking',facts:[['WAVE 12','complete 09:10 · 342 lines'],['WAVE 13','picking · 291 lines · 62%'],['WAVE 14', chosen ? 're-sequenced · housings +2 priority' : 'queued · 318 lines']],
+      internals:{ title:'Wave 14', items:[
+        {name:'HSG-210 ×48',k:'pick',u:.10,v:.38,st:'busy',stLabel:'in progress',sub:'station 1',facts:[['ITEM','cast housing'],['STATUS','in progress'],['TOTE','T-2214']]},
+        {name:'CTL-880 ×12',k:'pick',u:.30,v:.62,st:'queued',stLabel:'queued',sub:'station 2',facts:[['ITEM','controller assembly'],['STATUS','queued'],['NOTE','serial-tracked']]},
+        {name:'MTR-5540 ×24',k:'pick',u:.50,v:.34,st:'done',stLabel:'picked',sub:'station 3',facts:[['ITEM','M-450 marine motor'],['STATUS','picked'],['TOTE','T-2211']]},
+        {name:'BRG-77 ×96',k:'pick',u:.70,v:.60,st:'queued',stLabel:'queued',sub:'station 4',facts:[['ITEM','sealed bearing'],['STATUS','queued'],['AMR','AMR-07 en route']]},
+        {name:'PKG-STD ×360',k:'pick',u:.90,v:.36,st:'done',stLabel:'staged',sub:'station 5',facts:[['ITEM','export crating'],['STATUS','staged'],['NOTE','ISPM-15 stamped']]}],
+        edges:[[0,1,'flow'],[1,2,'flow'],[2,3,'flow'],[3,4,'flow']]}},
+    {name:'AMR fleet',k:'amr',u:.55,v:.82,st:'busy',stLabel:'12 on task',facts:[['ACTIVE','12'],['CHARGING','2'],['AVG TOTE','3.1 min'],['MISSIONS TODAY','1,204']]},
+    {name:'Dock 3 · expedite',k:'dock',u:.88,v:.28,st:(chosen?'busy':'idle'),stLabel:(chosen?'RVA Express 16:40':'standing'),facts:[['ASSIGNED', chosen ? 'RVA Express · 16:40 pickup' : 'RVA Express'],['UTILIZATION','81%'],['STATUS', chosen ? 're-assigned under approval #B' : 'standing']]},
+    {name:'Docks 4–6 · FTL',k:'dock',u:.88,v:.66,st:'active',stLabel:'loading',facts:[['ASSIGNED','Piedmont Freight'],['LOADS TODAY','11'],['UTILIZATION','77%']]}],
+    edges:[[0,2,'flow'],[1,2,'flow'],[1,3,'flow'],[2,4,'flow'],[3,4,'signal'],[5,4,'signal'],[4,6, chosen?'flow':'signal'],[4,7,'flow']]};
+  case 'PLANT': return { title:'CFS Devens · Magnet Works', items:[
+    {name:'Receiving',k:'desk',u:.07,v:.5,st:'active',stLabel:'unloading',facts:[['TODAY','9 inbound'],['DISCREPANCIES','1 (short 40 pcs)'],['DOCK-TO-STOCK','3.8 hr']]},
+    {name:'Quality lab',k:'lab',u:.33,v:.26,st:'busy',stLabel:'3 NCRs open',facts:[['INCOMING','156 ppm avg'],['OPEN NCRs','3'],['GAGE CAL','current thru Q3']]},
+    {name:'Scheduling desk',k:'desk',u:.60,v:.5,st:'busy',stLabel:'sequencing',facts:[['BACKLOG','11 days'],['NEXT MPS RUN','Monday'],['EXPEDITES','1 open (C4)']]},
+    {name:'Maintenance',k:'maint',u:.33,v:.74,st:'active',stLabel:'2 WOs',facts:[['MTBF','340 hr'],['OPEN WOs','2'],['NEXT PM','Friday · Stamping press']]},
+    {name:'To the lines',k:'out',u:.90,v:.5,st:'active',stLabel:'released',facts:[['RELEASED TODAY','14 jobs'],['SEQUENCE','stamping → winding → assembly']]},
+    {name:'Software stack',k:'desk',u:.62,v:.16,st:'busy',stLabel:'3 subscriptions',facts:[['CRM','Salesforce · 12 seats'],['LOGISTICS','SAP TM · 8 seats'],['NEW','Claude Cowork — tap through to connect']],internals:softwareStack}],
+    edges:[[0,1,'flow'],[1,2,'flow'],[3,2,'signal'],[2,4,'flow'],[5,2,'signal']]};
+  case 'L2': return { title:'TF coil winding', items:[
+    {name:'Cu LOT-8841',k:'zone',u:.08,v:.30,st:(dead&&!chosen?'hold':'active'),stLabel:'2.1 days',facts:[['LOT','8841'],['REMAINING','2.1 days'],['SOURCE','Carolina Copper']]},
+    {name:'Cu LOT-8846',k:'zone',u:.08,v:.70,st:(dead&&!chosen?'hold':'active'),stLabel:'1.9 days',facts:[['LOT','8846'],['REMAINING','1.9 days'],['SOURCE','Carolina Copper']]},
+    {name:'Cell A',k:'cell',u:.42,v:.20,st:'busy',stLabel:'42/hr',facts:[['RATE','42 m/hr wound'],['STATUS','running'],['CREW','3']]},
+    {name:'Cell B',k:'cell',u:.42,v:.50,st:'busy',stLabel:'39/hr',facts:[['RATE','39 m/hr wound'],['STATUS','running'],['CREW','3']]},
+    {name:'Cell C',k:'cell',u:.42,v:.80,st:(dead&&!chosen?'hold':'busy'),stLabel:(dead&&!chosen?'Cu-constrained':'37/hr'),facts:[['RATE','37 m/hr wound'],['STATUS', dead&&!chosen ? '⚠ Cu-constrained' : 'running'],['CREW','2']]},
+    {name:'QA + handoff',k:'lab',u:.75,v:.5,st:'active',stLabel:'to assembly',facts:[['FIRST-PASS','98.4%'],['HANDOFF','continuous'],['INBOUND Cu', chosen ? 'Monongahela · rail · 4 days' : (dead ? '— none —' : 'weekly')]]}],
+    edges:[[0,2,dead&&!chosen?'held':'flow'],[0,3,dead&&!chosen?'held':'flow'],[1,4,dead&&!chosen?'held':'flow'],[2,5,'flow'],[3,5,'flow'],[4,5,dead&&!chosen?'held':'flow']]};
+  case 'S5': return { title:'Carolina Copper', items:[
+    {name:'PO-4402 · 6t',k:'po',u:.12,v:.30,st:(dead?'hold':'active'),stLabel:(dead?'FIRE HOLD':'confirmed'),facts:[['DUE','Thursday'],['STATUS', dead ? '⚠ FIRE HOLD' : 'confirmed'],['VALUE','$46,300']]},
+    {name:'PO-4396 · 4t',k:'po',u:.12,v:.70,st:(dead?'hold':'active'),stLabel:(dead?'FIRE HOLD':'confirmed'),facts:[['DUE','next Tue'],['STATUS', dead ? '⚠ FIRE HOLD' : 'confirmed'],['VALUE','$30,900']]},
+    {name:'Drawing mill',k:'cell',u:.45,v:.5,st:(dead?'hold':'busy'),stLabel:(dead?'offline — fire':'drawing'),facts:[['LINE','wire draw + enamel'],['STATUS', dead?'⚠ OFFLINE — fire':'running'],['RESTART','unknown']]},
+    {name:'Certifications',k:'cert',u:.72,v:.5,st:'idle',stLabel:'on file',facts:[['UL','current · exp 2027-03'],['ISO 9001','current'],['CONFLICT MINERALS','filed 2026']]},
+    {name:'Outbound',k:'out',u:.92,v:.5,st:(dead?'hold':'active'),stLabel:(dead?'nothing ships':'weekly'),facts:[['CADENCE', dead?'suspended':'weekly'],['CARRIER','Piedmont LTL']]}],
+    edges:[[0,2,dead?'held':'flow'],[1,2,dead?'held':'flow'],[2,4,dead?'held':'flow'],[3,4,'signal']]};
+  case 'C4': return { title:'Grid intertie · Dominion', items:[
+    {name:'WP-201 · switchgear',k:'order',u:.10,v:.32,st:'busy',stLabel:(chosen==='A'?'⚠ lane risk':'on track'),facts:[['MILESTONE','07-15'],['STATUS', chosen==='B' ? 'on track · expedite armed' : (chosen==='A' ? '⚠ carrier-concentrated lane' : 'on track')],['VALUE','$412,000']]},
+    {name:'WP-207 · transformers',k:'order',u:.10,v:.68,st:'active',stLabel:'in fabrication',facts:[['MILESTONE','07-22'],['STATUS','in fabrication'],['VALUE','$188,400']]},
+    {name:'SLA clock',k:'cert',u:.48,v:.5,st:(chosen==='A'?'hold':'active'),stLabel:'99.2% rolling',facts:[['CONTRACT','99% OTD rolling 90-day'],['CURRENT','99.2%'],['MISSES ALLOWED','1 in next 41 shipments']]},
+    {name:'Promise dates',k:'out',u:.88,v:.5,st:'active',stLabel:'07-15 · 07-22',facts:[['NEXT','07-15 · 40 units'],['CARRIER', chosen==='B' ? 'RVA Express expedite' : 'Piedmont Freight']]}],
+    edges:[[0,2,'flow'],[1,2,'flow'],[2,3,chosen==='A'?'signal':'flow']]};
+  }
+  return null;
+}
+let coworkOn=false;
+/* the software cross-section — subscriptions × seats × output; Claude Cowork joins on tap */
+function softwareStack(){
+  const on=coworkOn;
+  const x=(base,mult,unit)=>on? (Math.round(base*mult))+unit+' ▲' : base+unit;
+  const items=[
+    {name:'Salesforce · CRM',k:'saas',u:.07,v:.30,st:'active',stLabel:'12 seats · $1,980/mo',
+      facts:[['SEATS','12 (5 shown)'],['RENEWAL','March'],['UTILIZATION','71%'],['SPEND','$1,980/mo']]},
+    {name:'SAP TM · logistics',k:'saas2',u:.07,v:.72,st:'active',stLabel:'8 seats · $3,400/mo',
+      facts:[['SEATS','8 (4 shown)'],['MODULE','transportation mgmt'],['UTILIZATION','64%'],['SPEND','$3,400/mo']]},
+    {name:'Claude Cowork',k:'cowork',u:.50,v:.10,st:on?'busy':'idle',stLabel:on?'governed · on the record':'⌕ tap to connect',
+      action:'cowork',
+      facts:on?[['ROLE','agentic co-worker on every seat'],['GOVERNANCE','ALIGNMENT harness — every action traced'],['DISSENT','enabled — objections are first-class objects'],['EFFECT','output ×2.4 · cycle time −38%']]
+             :[['STATUS','not connected'],['NOTE','tap the node to slot it into every seat']],
+      story:on?'Connected to all five seats under the same governance you watched resolve the objection — every Cowork action lands in the ledger, and it can be objected to like any other worker.':'A third subscription, waiting. Tap it.'},
+    {name:'Ops planner · KT',k:'seat',u:.36,v:.34,st:'busy',stLabel:x(6,2.5,' plans/d'),
+      facts:[['SUBS','Salesforce + SAP TM'+(on?' + Cowork':'')],['OUTPUT',x(6,2.5,' plans/d')+' · '+x(11,2.2,' tenders/d')],['NOTE',on?'Cowork drafts, KT signs':'dual-subscription seat']]},
+    {name:'Account mgr · DL',k:'seat',u:.36,v:.62,st:'busy',stLabel:x(7,2.4,' quotes/d'),
+      facts:[['SUBS','Salesforce + SAP TM'+(on?' + Cowork':'')],['OUTPUT',x(7,2.4,' quotes/d')+' · '+x(5,2.4,' SOs/d')],['NOTE',on?'quotes priced against live lanes':'dual-subscription seat']]},
+    {name:'Sales rep · MJ',k:'seat',u:.52,v:.44,st:'active',stLabel:x(9,2.2,' quotes/d'),
+      facts:[['SUBS','Salesforce'+(on?' + Cowork':'')],['OUTPUT',x(9,2.2,' quotes/d')],['NOTE',on?'follow-ups drafted before the call ends':'single-subscription seat']]},
+    {name:'Dispatcher · RB',k:'seat',u:.52,v:.78,st:'active',stLabel:x(14,2.6,' loads/d'),
+      facts:[['SUBS','SAP TM'+(on?' + Cowork':'')],['OUTPUT',x(14,2.6,' loads/d')],['NOTE',on?'tenders + docs auto-filed, RB approves':'single-subscription seat']]},
+    {name:'Broker desk · AS',k:'seat',u:.68,v:.58,st:'active',stLabel:x(8,2.3,' tenders/d'),
+      facts:[['SUBS','SAP TM'+(on?' + Cowork':'')],['OUTPUT',x(8,2.3,' tenders/d')],['NOTE',on?'carrier emails handled end-to-end':'single-subscription seat']]},
+    {name:'Output · today',k:'outp',u:.92,v:.46,st:on?'busy':'active',stLabel:on?'×2.4 · cycle −38%':'baseline',
+      facts:on?[['QUOTES','38/d (was 16)'],['LOADS','36/d (was 14)'],['TENDERS','44/d (was 19)'],['CYCLE TIME','−38%'],['AUDIT','every Cowork action traced']]
+             :[['QUOTES','16/d'],['LOADS','14/d'],['TENDERS','19/d'],['CYCLE TIME','baseline']]}];
+  const edges=[
+    [0,3,'flow'],[0,4,'flow'],[0,5,'flow'],
+    [1,3,'flow'],[1,4,'flow'],[1,6,'flow'],[1,7,'flow'],
+    [3,8,'flow',on?2.6:1],[4,8,'flow',on?2.6:1],[5,8,'flow',on?2.4:1],[6,8,'flow',on?2.6:1],[7,8,'flow',on?2.4:1]];
+  if(on) edges.push([2,3,'cowork',2.2],[2,4,'cowork',2.2],[2,5,'cowork',2.2],[2,6,'cowork',2.2],[2,7,'cowork',2.2]);
+  return { title:'Software stack', items, edges };
+}
+const drillStack=[];
+function wireDrillBtn(def, fromName){ const b=$('shDrill');
+  if(typeof def==='function') def=def();
+  if(!def){ b.style.display='none'; b.onclick=null; return; }
+  b.textContent='⌕ EXPLORE INTERNALS — '+def.title.toUpperCase();
+  b.style.display='block';
+  b.onclick=()=>{ closeSheet(); drillStack.push(def); renderDrillBar(); };
+}
+function renderDrillBar(){ const bar=$('drillbar');
+  if(!drillStack.length){ bar.style.display='none'; return; }
+  bar.style.display='flex';
+  bar.innerHTML='<span>← BACK</span><span class="db-path">'+drillStack.map(d=>d.title.toUpperCase()).join(' ▸ ')+
+    ' · ⚡ ~'+(drillStack.length*1.1).toFixed(1)+'k tok/level</span>';
+}
+$('drillbar').addEventListener('click', ()=>{ drillStack.pop(); renderDrillBar(); });
+const ST_VIS={ active:{glow:.14,dim:0}, busy:{glow:.30,dim:0}, done:{glow:.10,dim:0},
+  queued:{glow:.04,dim:.45}, idle:{glow:.04,dim:.45}, hold:{glow:.20,dim:0} };
+function drawDrill(tt){ const top=drillStack[drillStack.length-1]; const items=top.items;
+  const padT=Math.max(224, chromeBottom+72), padB=170, padL=Math.max(80,W*0.12), padR=Math.max(80,W*0.12);
+  for(const it of items){ it.px=lerp(padL, W-padR, it.u); it.py=lerp(padT, H-padB, it.v) + (REDUCED?0:Math.sin(tt*0.8+it.u*9)*2); }
+  ctx.font='9px '+MONO; ctx.textAlign='center';
+  ctx.fillStyle=rgba('#7fae8d',0.5);
+  ctx.fillText('INTERNALS · '+top.title.toUpperCase()+' — the process at this level · tap a node · ← BACK', W/2, padT-16);
+  /* process edges first — the level IS a flow */
+  for(const [a,b,kind,spd] of (top.edges||[])){ const A=items[a], B=items[b]; if(!A||!B) continue;
+    const held=kind==='held', cw=kind==='cowork', speed=spd||1;
+    ctx.save(); ctx.lineCap='butt';
+    ctx.strokeStyle = held ? rgba('#FF9F7E',0.45) : cw ? rgba('#D97757',0.5)
+      : (kind==='signal' ? rgba('#C77DFF',0.4) : rgba('#7DF9C8', speed>1?0.5:0.35));
+    ctx.lineWidth = cw ? 1.6 : speed>1 ? 1.8 : 1.4;
+    if(kind!=='flow' && !cw) ctx.setLineDash(held?[2,5]:[2,6]);
+    ctx.beginPath(); ctx.moveTo(A.px,A.py); ctx.lineTo(B.px,B.py); ctx.stroke(); ctx.setLineDash([]);
+    if((kind==='flow'||cw) && !REDUCED){ const pc = cw ? '#D97757' : '#5BC8F0';
+      const n = speed>1 ? 5 : 3;
+      for(let i=0;i<n;i++){ const t=((tt*0.16*speed)+i/n)%1;
+        ctx.fillStyle=rgba(pc,0.85); ctx.beginPath();
+        ctx.arc(lerp(A.px,B.px,t), lerp(A.py,B.py,t), speed>1?2.5:2.1, 0, 7); ctx.fill(); } }
+    if(held){ const mx=(A.px+B.px)/2, my=(A.py+B.py)/2;
+      ctx.strokeStyle=rgba('#FF9F7E',0.85); ctx.lineWidth=1.3;
+      ctx.beginPath(); ctx.moveTo(mx-4,my-4); ctx.lineTo(mx+4,my+4); ctx.moveTo(mx+4,my-4); ctx.lineTo(mx-4,my+4); ctx.stroke(); }
+    ctx.restore(); }
+  for(const it of items){ const x=it.px, y=it.py, r=16;
+    const c = it.st==='hold' ? '#FF9F7E' : (SUBC[it.k]||'#7DF9C8');
+    const vis=ST_VIS[it.st]||ST_VIS.active;
+    const pulse = it.st==='busy' && !REDUCED ? (Math.sin(tt*3+it.u*7)*0.5+0.5)*0.14 : 0;
+    const rg=ctx.createRadialGradient(x,y,r*0.4,x,y,r*2.3); rg.addColorStop(0,rgba(c,vis.glow+pulse)); rg.addColorStop(1,rgba(c,0));
+    ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,r*2.3,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,r,0,7);
+    ctx.fillStyle=mix(BODY,FOG,vis.dim*0.8); ctx.fill();
+    ctx.lineWidth=1.3; ctx.strokeStyle=mix(c,FOG,vis.dim); ctx.stroke();
+    if(it.internals){ ctx.setLineDash([3,3]); ctx.strokeStyle=rgba(c,0.55); ctx.beginPath(); ctx.arc(x,y,r+4,0,7); ctx.stroke(); ctx.setLineDash([]); }
+    if(it.k==='cowork' && coworkOn){ ctx.setLineDash([5,6]); ctx.strokeStyle=rgba('#D97757',0.5+ (REDUCED?0:Math.sin(tt*2)*0.15));
+      ctx.beginPath(); ctx.arc(x,y,r+9,0,7); ctx.stroke(); ctx.setLineDash([]); }
+    if(it.k==='cowork' && !coworkOn && !REDUCED){ ctx.setLineDash([2,4]); ctx.strokeStyle=rgba('#D97757',0.35+Math.sin(tt*2.6)*0.2);
+      ctx.beginPath(); ctx.arc(x,y,r+6,0,7); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.save(); ctx.strokeStyle=c; ctx.lineWidth=1.4;
+    if(it.st==='done'){ ctx.beginPath(); ctx.moveTo(x-5,y+1); ctx.lineTo(x-1.5,y+4.5); ctx.lineTo(x+5,y-4); ctx.stroke(); }
+    else if(it.st==='hold'){ ctx.beginPath(); ctx.moveTo(x-4.5,y-4.5); ctx.lineTo(x+4.5,y+4.5); ctx.moveTo(x+4.5,y-4.5); ctx.lineTo(x-4.5,y+4.5); ctx.stroke(); }
+    else if(it.st==='busy'){ ctx.globalAlpha=0.8; ctx.beginPath(); ctx.arc(x,y,4.5, tt*2%(Math.PI*2), tt*2%(Math.PI*2)+Math.PI*1.4); ctx.stroke(); }
+    ctx.restore();
+    ctx.font='10px '+MONO; ctx.textAlign='center'; ctx.fillStyle=rgba('#dcefe0', it.st==='queued'||it.st==='idle'?0.5:0.85);
+    ctx.fillText(it.name, x, y+r+14);
+    const stC = it.st==='hold' ? '#FF9F7E' : it.st==='done' ? '#7DF9C8' : it.st==='busy' ? '#E8C97A' : '#7fae8d';
+    ctx.font='8px '+MONO; ctx.fillStyle=rgba(stC,0.85); ctx.fillText(it.stLabel||it.sub||'', x, y+r+25); }
+}
+function drillNodeAt(cx,cy){ const top=drillStack[drillStack.length-1]; if(!top) return null;
+  for(const it of top.items){ if(it.px!==undefined && Math.hypot(cx-it.px,cy-it.py)<32) return it; } return null; }
+function openItemSheet(it){ sheetSlot=null; const c=SUBC[it.k]||'#7DF9C8';
+  $('shHex').style.background=c; sheet.style.setProperty('--c',c);
+  $('shNm').textContent=it.name; $('shNm').style.color=c;
+  $('shRl').textContent=(drillStack.map(d=>d.title).join(' ▸ '))+(it.sub?' · '+it.sub:'');
+  $('shIdl').textContent='';
+  $('shH1').textContent='DETAILS';
+  $('shSc').innerHTML=(it.facts||[]).map(([k,v])=>'· <span style="color:var(--ink3)">'+k+'</span> — '+v).join('<br>')||'· —';
+  $('shH2').textContent='IN THIS EPISODE';
+  $('shBd').textContent=it.story||'Steady state.';
+  $('shH3').style.display='none'; $('shTr').style.display='none';
+  wireDrillBtn(it.internals, it.name);
+  sheet.classList.add('show'); scrim.classList.add('show'); }
+
+/* ── THE EXCHANGE — the objection as a readable conversation (2026-07-08, Nathan) ───────────── */
+const chatMsgs=[];
+function pushChat(who,cls,t,text){ chatMsgs.push({who,cls,t,text});
+  if($('chat').classList.contains('show')) renderChat(); }
+function renderChat(){ $('chatlog').innerHTML=chatMsgs.map(m=>
+  m.cls==='sys' ? '<div class="msg sys">'+m.text+'</div>'
+  : '<div class="msg '+m.cls+'"><div class="who">'+m.who+' · T+'+m.t+'s</div>'+m.text+'</div>').join(''); }
+function openChat(){ if(!chatMsgs.length) return; renderChat();
+  $('chat').classList.add('show'); scrim.classList.add('show'); }
+function closeChat(){ $('chat').classList.remove('show'); }
+$('exchip').addEventListener('click', openChat);
+let objXYLive=null;
+
+/* ── SCOPE & CULL — managed perception, then the graph gets simpler (2026-07-08, Nathan) ────── */
+let scopeOn=false; const addedIds=[];
+function addNode(def){ if(N[def.id]) return N[def.id];
+  def.jx=0; def.jy=0; def.ph=(def.u*37+def.v*17)%6.28;
+  def.dim=1; def.dimT=0.12; def.glow=0; def.glowT=0.5; def.halo=0; def.haloT=0; def.bar=0; def.barT=0; def.dead=false;
+  NODES.push(def); N[def.id]=def; addedIds.push(def.id); layout(); return def; }
+function addEdge(a,b,kind){ const e={a,b,kind,flow:(kind==='inbound'||kind==='outbound'),dim:1,dimT:0,dead:false,solid:true,pk:3};
+  EDGES.push(e); return e; }
+/* ── the robotic workforce — expands cell by cell, each cell a fresh human grant ── */
+let robotsOn=false, robotsT0=0, robotsT1=0, robotGranted=false, grantOpen=false, grantTimer=0;
+const ROBOT_WAVE=[['C1'],['C2','C3'],['C4','DC'],['K1','K2'],['L3','PLANT']];
+function doGrant(auto){ if(!grantOpen) return; grantOpen=false; robotGranted=true; robotsT1=storyT;
+  $('grantrow').classList.remove('show');
+  trace('MASON-4','expansion grant received'+(auto?' (auto-granted for the demo)':' — human tap')+' · cells 2–5 unlocked, each logged');
+  caption('GRANTED · FLEET EXPANDING','#E8C97A','<b>Granted'+(auto?' (auto-granted for the demo)':'')+'.</b> The fleet spreads cell by cell — cryoplant, turbine island, intertie, staging — every geofence carries your signature and a flag-out.'); }
+function drawRobots(tt){
+  if(!robotsOn) return;
+  ROBOT_WAVE.forEach((ids,stage)=>{
+    const on = stage===0 ? storyT-robotsT0 : (robotGranted ? storyT-robotsT1-(stage-1)*3.5 : -1);
+    if(on<0) return;
+    const fresh=Math.max(0,1-on/2.5);       // spawn pulse fades over 2.5s
+    for(const id of ids){ const n=N[id]; if(!n||n.dim>0.6) continue;
+      const x=n.px+n.jx, y=n.py+n.jy, r=nodeR(n)+9;
+      ctx.save(); ctx.setLineDash([4,5]); ctx.lineCap='butt';
+      ctx.strokeStyle=rgba('#E8C97A',0.28+fresh*0.45); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); ctx.setLineDash([]);
+      if(!REDUCED){ const bots=stage===0?5:3;
+        for(let i=0;i<bots;i++){ const a=tt*(0.9+i*0.17)+i*2.1+stage;
+          ctx.fillStyle=rgba('#E8C97A',0.85);
+          ctx.beginPath(); ctx.arc(x+Math.cos(a)*r*0.82, y+Math.sin(a)*r*0.7, 1.5, 0, 7); ctx.fill(); } }
+      if(fresh>0.1){ ctx.font='7px '+MONO; ctx.textAlign='center';
+        ctx.fillStyle=rgba('#E8C97A',fresh*0.9); ctx.fillText('CELL GRANTED', x, y-r-5); }
+      ctx.restore(); } });
+}
+const SCOPE_IDS=['OS1','OS2','PORT','S4'];
+function cullImports(){
+  for(const id of SCOPE_IDS){ const n=N[id]; if(n){ n.dimT=0.93; n.glowT=0; n.haloT=0; } }
+  for(const e of EDGES){ if(SCOPE_IDS.includes(e.a)||SCOPE_IDS.includes(e.b)) e.dimT=0.97; } }
+function drawScopeBox(tt){
+  const pts=SCOPE_IDS.map(id=>N[id]).filter(Boolean);
+  if(!pts.length) return;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const n of pts){ x0=Math.min(x0,n.px-30); y0=Math.min(y0,n.py-24); x1=Math.max(x1,n.px+30); y1=Math.max(y1,n.py+36); }
+  ctx.save(); ctx.setLineDash([6,5]); ctx.lineCap='butt';
+  ctx.strokeStyle=rgba('#D17EFF',0.45+(REDUCED?0:Math.sin(tt*1.8)*0.1)); ctx.lineWidth=1.3;
+  roundRect(x0,y0,x1-x0,y1-y0,12); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font='8px '+MONO; ctx.textAlign='left';
+  ctx.fillStyle=rgba('#D17EFF',0.8);
+  ctx.fillText('SCOPE · IMPORT CHAIN · READ — granted by HUMAN', x0+6, y0-7);
+  ctx.restore(); }
+
+
+/* ── expose + boot ─────────────────────────────────────── */
+window.__demo = { jumpTo, choose:(o)=>choose(o,false),
+  step:(dt,n)=>{ for(let i=0;i<(n||1);i++) step(dt); },
+  start:()=>{ $('cardIntro').classList.add('gone'); runClock(); },
+  state:()=>({beat:beatIdx, t:Math.round(storyT*10)/10, paused, choiceOpen, chosen, ended,
+    kpis:Object.fromEntries(KPIS.map(K=>[K.k,Math.round(K.show)])),
+    traces:Object.fromEntries(SLOTS.map(s=>[s.id,s.trace.length])) }) };
+resize(); renderQR(); BEATS[0].enter(); beatIdx=0; draw();
+requestAnimationFrame(tick);
+/* story starts when WATCH is tapped; auto-start after 10s if the phone is just being looked at */
+setTimeout(()=>{ if(paused && !ended && beatIdx===0 && !$('cardIntro').classList.contains('gone')){
+  $('cardIntro').classList.add('gone'); runClock(); } }, 10000);
+</script>
