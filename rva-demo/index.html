@@ -1,9 +1,9 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>ALIGNMENT × ARC Fusion — Build Chain Live</title>
+<title>ALIGNMENT · Fictional Fusion Supply Chain Demo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f0b">
-<meta name="description" content="A 95-second live demo by Nathan Cox for AI Ready RVA: an ALIGNMENT canvas runs a supply chain, each AI shows its role and limits, dissent is pinned to the option it argues against, and a person approves the call. Demonstration scenario with illustrative figures.">
+<meta name="description" content="A 95-second live demo by Nathan Cox for AI Ready RVA: an ALIGNMENT canvas runs a supply chain, each AI shows its role and limits, dissent is pinned to the option it argues against, and a person approves the call. A fictional scenario built from publicly available information; events and figures are invented and no company named is affiliated.">
 <link rel="canonical" href="https://n8cox.github.io/rva-demo/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,6 +118,9 @@
   #cardClose .contact .who .h{font-size:8.5px; color:var(--ink3); letter-spacing:1px; margin-top:5px;}
   #qr{width:86px; height:86px; flex:0 0 86px; image-rendering:pixelated; border-radius:6px;
     background:var(--subtle); display:none;}
+  .card p.fiction{font-size:11.5px; color:var(--ink); border:1px solid #5a4a2e; border-left:3px solid #C8A86E; background:rgba(200,168,110,0.08); border-radius:6px; padding:9px 11px; margin:0 0 14px;}
+  .card p.fiction b{color:#C8A86E;}
+  #cardClose .event.fiction-note{font-size:10px; color:var(--ink2); letter-spacing:0.3px; line-height:1.5;}
   #cardClose .event{font-size:8.5px; color:var(--ink3); letter-spacing:0.8px; margin-top:10px;
     line-height:1.6; text-align:center;}
 
@@ -209,7 +212,7 @@
 
   <div id="hdr">
     <div class="t">ALIGNMENT <small>— AI you can see working.</small></div>
-    <div class="s">ARC · Commonwealth Fusion Systems · Chesterfield VA — the build chain, live (illustrative)</div>
+    <div class="s">FICTIONAL SCENARIO · built from public information · no affiliation</div>
   </div>
 
   <div id="kpis"></div>
@@ -233,9 +236,10 @@
 
   <div class="cardwrap" id="cardIntro">
     <div class="card">
-      <div class="eyebrow">ALIGNMENT · LIVE DEMO</div>
+      <div class="eyebrow">ALIGNMENT · FICTIONAL DEMO</div>
       <h1>Three AI models are about to work on this supply chain. You will see every move.</h1>
-      <p>The live build chain for ARC — Commonwealth Fusion Systems' 400 MW fusion plant at the James River Industrial Center, Chesterfield VA (demonstration scenario; figures illustrative). Each AI is <b style="color:var(--ink)">slotted</b> — a visible identity, scope, and trust boundary. Nothing they do is hidden. Nothing consequential ships without you.</p>
+      <p>Each AI is <b style="color:var(--ink)">slotted</b> — a visible identity, scope, and trust boundary. Nothing they do is hidden. Nothing consequential ships without you.</p>
+      <p class="fiction"><b>A fictional scenario.</b> It previews the kind of work I can do with AI and publicly available data. The setting comes from public announcements: Commonwealth Fusion Systems' planned 400 MW ARC fusion plant at the James River Industrial Center in Chesterfield, VA. Everything that happens here is invented: the events, suppliers' problems, carriers, figures and AI agents. Not affiliated with or endorsed by Commonwealth Fusion Systems or any other company named.</p>
       <button class="go" id="goBtn">▸ WATCH — 2 MINUTES</button>
     </div>
   </div>
@@ -250,7 +254,7 @@
         <div class="who">
           <div class="n">Nathan Cox</div>
           <div class="e">nathantoddcox@gmail.com</div>
-          <div class="h">VIRGINIA CONSTRUCT TECHNOLOGY</div>
+          <div class="h">VIRGINIA CONSTRUCTION TECHNOLOGY</div>
           <div class="h" style="margin-top:3px; color:var(--ink2)">scan → email me · model-agnostic tools for AI at work</div>
         </div>
       </div>
@@ -259,6 +263,7 @@
         <button class="go" id="exploreBtn" style="flex:1.4; color:var(--ink2); border-color:var(--border-sub)">✕ KEEP EXPLORING</button>
       </div>
       <div class="event">Built for AI Ready RVA · Advanced Manufacturing, Logistics &amp;<br>Supply Chain Management AI Cohort Launch · July 8, 2026</div>
+      <div class="event fiction-note">Fictional scenario built from public information. Events, figures, carriers and AI agents are invented; no company named is affiliated with or endorsed this demo.</div>
     </div>
   </div>
 
@@ -476,7 +481,7 @@ scrim.addEventListener('click',()=>{ closeSheet(); closeChat(); });
 let storyT=0, paused=true, beatIdx=-1, choiceOpen=false, choiceTimer=0, chosen=null, ended=false;
 
 const BEATS = [
- {t:0, enter(){ caption('','', 'The build chain for ARC — the first commercial fusion power plant, rising in Chesterfield. Parts flow toward the site; the three AI slots above are idle.'); }},
+ {t:0, enter(){ caption('','', 'A fictional build chain for ARC, the fusion power plant planned for Chesterfield. Parts flow toward the site; the three AI slots above are idle.'); }},
  {t:8, enter(){ setActive('ORACLE-7',true,['C1','C2','C3','C4','DC']);
    ['C1','C2','C3','C4'].forEach(id=>{N[id].haloT=1;}); N.C3.barT=1; N.DC.glowT=0.6;
    trace('ORACLE-7','scanned 4 work-front schedules (36 mo)');
