@@ -44,6 +44,8 @@ Full write-up with photos: https://n8cox.github.io/builds/ (dates and towns take
 
 He writes the spec first: clear scope, explicit project rules, and checks that catch drift. AI agents build from it. Good tools make the structure of the work visible, give every AI a clear job and boundary, and leave the final call with a person.
 
+Full write-up with real catches, methods and prompts: https://n8cox.github.io/ai/ (evaluation gates seeded to fail, completion claims that need a perception receipt, agent teams run from written specs).
+
 ## Experience
 
 - Founder, Virginia Construction Technology LLC, 2026 to present

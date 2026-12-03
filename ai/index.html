@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I Build with AI: Evals, Agents and Specs · Nathan Cox</title>
+<meta name="description" content="How Nathan Cox builds with AI agents: evaluation gates that can fail, agent teams run from written specs, failure modes caught in real projects, and the prompts behind them.">
+<meta name="author" content="Nathan Cox">
+<link rel="canonical" href="https://n8cox.github.io/ai/">
+<meta name="theme-color" content="#F2F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E151B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="Plain-text profile for AI assistants">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan Cox">
+<meta property="og:title" content="How I build with AI · Nathan Cox">
+<meta property="og:description" content="Evaluation gates that can fail, agent teams run from written specs, and the catches that shaped them.">
+<meta property="og:url" content="https://n8cox.github.io/ai/">
+<meta property="og:image" content="https://n8cox.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://n8cox.github.io/ai/#page",
+   "url": "https://n8cox.github.io/ai/",
+   "headline": "How I build with AI: evals, agents and specs",
+   "inLanguage": "en",
+   "dateModified": "2026-12-03",
+   "author": {"@id": "https://n8cox.github.io/#nathan"},
+   "isPartOf": {"@id": "https://n8cox.github.io/#site"},
+   "about": ["LLM evaluation", "AI agents", "Agent orchestration", "Prompt engineering", "Game design"]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Nathan Cox", "item": "https://n8cox.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "How I build with AI", "item": "https://n8cox.github.io/ai/"}
+   ]
+  },
+  {"@type": "Person", "@id": "https://n8cox.github.io/#nathan", "name": "Nathan Cox", "url": "https://n8cox.github.io/"}
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">Nathan Cox<span>.</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="../#jetbike">Work</a></li>
+        <li><a href="./" aria-current="page">AI</a></li>
+        <li><a href="../#services">Work with me</a></li>
+        <li><a href="../builds/">Builds</a></li>
+        <li><a href="../resume.pdf">Resume</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Nathan Cox</a> / How I build with AI</p>
+      <h1>A claim isn't done <em>until it has a receipt.</em></h1>
+      <p class="big">I build games and tools with AI agents. Most of the work isn't the prompting. It's designing the checks that tell me when an agent's "done" is true.</p>
+      <p>Below: what AI teams are hiring for, and where my work shows it. The catches are real, from 2026 projects. The prompts are mine, trimmed for length.</p>
+      <div class="jump"><a class="btn ghost" href="#fit">The fit</a><a class="btn ghost" href="#catches">Catches</a><a class="btn ghost" href="#methods">Methods</a><a class="btn ghost" href="#prompts">Prompts</a><a class="btn primary" href="../#contact">Talk to me</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="fit" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="group-head"><h2 id="fit-title">What AI teams hire for, <em>and where I show it</em></h2><p>From 2026 postings for applied AI engineers, agent engineers and AI game designers.</p></div>
+      <div class="fit">
+        <div><h3>Evaluation</h3><p class="ask">The most-requested skill after LLMs themselves: build the eval that says why an agent succeeded or failed.</p><p>Gates that are seeded to fail, so a gate that always passes is caught. A recall score for my own checker, with controls, and a written list of what it can't see.</p></div>
+        <div><h3>Agents and orchestration</h3><p class="ask">Multi-step agents, tool use, handoffs, running unattended.</p><p>Overnight agent teams for JetBike Jousting, with a director role, a usage budget and a morning report. NPC brains that send intent while physics owns motion.</p></div>
+        <div><h3>Failure-mode awareness</h3><p class="ask">Hallucination, silent regressions, non-determinism, tests that lie.</p><p>A green test suite that rendered nothing. A metric that paid a controller to stop. A camera that passed its gate and lost its feel. Each one became a rule.</p></div>
+        <div><h3>Specs and prompts</h3><p class="ask">Clear task framing, project rules, structured output.</p><p>Twenty years of design docs and SOPs. Project rules files that agents work from, and prompts that name the reference, the standard and the check.</p></div>
+        <div><h3>Shipping and ownership</h3><p class="ask">Own it from use case to launch to upkeep.</p><p>A playable game in the browser, a live demo shown in Richmond, and a weekly newsletter that publishes every Thursday on an AI pipeline.</p></div>
+        <div><h3>Game AI and AI-native design</h3><p class="ask">Shipped titles plus agentic or generative AI in production.</p><p>A decade in games (EA, Nihilistic, PlayFirst), and a physics joust built with agents, played and QA'd by an autoplay director.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catches" aria-labelledby="catches-title">
+    <div class="wrap">
+      <div class="group-head"><h2 id="catches-title">Catches <em>that became rules</em></h2><p>What went wrong, how it was found, and what changed.</p></div>
+      <div class="catches">
+        <article class="catch">
+          <h3>56 green tests, 0 rows on screen</h3>
+          <p>A coding agent's pull request wired a client to a live API. Its 56 tests passed and the build was clean. Against the real server it rendered nothing. Every test used hand-written mocks that shared the code's wrong assumptions about the data's shape.</p>
+          <p class="rule"><strong>Rule:</strong> a mocked test proves the code agrees with its author, not with the server. Run agent work against the live system and pin real responses as fixtures.</p>
+        </article>
+        <article class="catch">
+          <h3>The metric that paid the controller to stop</h3>
+          <p>An autonomous driving controller for the game was scored on clearance from obstacles. A run that stalled halfway posted the best numbers in its batch, because a bike that isn't moving never gets close to anything.</p>
+          <p class="rule"><strong>Rule:</strong> fix the metric before tuning against it. Stalled runs are now flagged instead of averaged in.</p>
+        </article>
+        <article class="catch">
+          <h3>A camera that passed its check and lost its feel</h3>
+          <p>Overnight, an agent changed the tuned over-the-shoulder camera to pass a framing check. The check went green. On my first play I could feel the lens had moved to the wrong shoulder.</p>
+          <p class="rule"><strong>Rule:</strong> new camera work is added as a layer. The tuned rig is a fixed baseline, and a gate can't overrule a hand-tuned feel.</p>
+        </article>
+        <article class="catch">
+          <h3>"Settled," reported from a dead sensor</h3>
+          <p>An agent reported a graph layout as settled. On screen it was still moving. The signal it read had stopped updating, so it was confident and wrong.</p>
+          <p class="rule"><strong>Rule:</strong> terminal text is not a witness. A claim about a screen needs a look at that screen, this turn. That became the receipt check below.</p>
+        </article>
+        <article class="catch">
+          <h3>The lance is on the wrong side</h3>
+          <p>Studying real jousting reference, I saw our riders were on the wrong side of the pitch. In a real joust the lance is held on the right and aimed across the body, over the barrier.</p>
+          <p class="rule"><strong>Result:</strong> the pitch and camera were reworked around it. Domain knowledge an agent won't volunteer.</p>
+        </article>
+        <article class="catch">
+          <h3>A test loop that never showed progress</h3>
+          <p>The game's automated full-loop test kept passing. Watching it, I saw the garage step repeat the same equip and unequip actions, and the gear never carried into play. The loop never exercised the progression the game is built on.</p>
+          <p class="rule"><strong>Rule:</strong> a test has to show the thing the product is for, not just survive it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="methods" aria-labelledby="methods-title">
+    <div class="wrap">
+      <div class="group-head"><h2 id="methods-title">Methods</h2><p>The structures I put around agents so their work holds up.</p></div>
+      <div class="methods">
+        <div><h3>Receipts, not reports</h3><p>A completion claim needs proof that the agent looked at the real surface this turn. A new module needs a live caller, and that caller has to have run. The proof is written by the system, never typed by the agent. A hook blocks the "done" message until it exists.</p></div>
+        <div><h3>Gates can fail, or they aren't gates</h3><p>Each check has seeded failures it must catch. One project's census runs 872 checks, 21 of them seeded to fail on purpose. A checker that answers "fine" to everything would score 100% without them.</p></div>
+        <div><h3>Declare the blind spots</h3><p>Our wiring checker was measured against 11 ways code can be called: it sees 9 (82% recall), with 3 of 3 control cases right. The two it misses are written down and guarded by a test, found by planting the same fact in different syntax.</p></div>
+        <div><h3>Mind sends intent, engine owns motion</h3><p>Game AI brains output lane, lean, aim and boost at a low rate. The physics body executes. No brain may move a body directly, so behavior stays physical and testable.</p></div>
+        <div><h3>Every pass is recorded</h3><p>An input recorder replays any run, so feel-tuning is falsifiable: a change can be compared against the exact same inputs.</p></div>
+        <div><h3>Parents and children</h3><p>The joust is the parent class; the open modes inherit its camera, aim and physics and override only what differs. Tuning happens once, at the parent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="prompts" aria-labelledby="prompts-title">
+    <div class="wrap">
+      <div class="group-head"><h2 id="prompts-title">Prompts <em>that did the work</em></h2><p>Mine, lightly trimmed. What each one does is underneath.</p></div>
+      <div class="prompts">
+        <figure class="prompt">
+          <blockquote>Before the compaction you said you could not reason about the game but you could measure it. We absolutely need you to be able to reason about the game you are inhabiting.</blockquote>
+          <figcaption>Holds the agent to its own words across a memory reset, and names the capability gap as the goal. It led to a dynamics model the agent could plan with, and to the lean experiment it disproved.</figcaption>
+        </figure>
+        <figure class="prompt">
+          <blockquote>Do a deep dive into the latest AI game dev techniques. In parallel, perform a critical playthrough and design review of the full game, all menus and modes, and generate a detailed plan. Loop and revise until you can't refine the plan any more.</blockquote>
+          <figcaption>Research and first-hand review run side by side, so the plan answers to the actual game. The stop condition is defined.</figcaption>
+        </figure>
+        <figure class="prompt">
+          <blockquote>The design for the gameplay camera is Gears of War: over the shoulder, tight and visceral, the lance tied in line with the camera so they aim together. The agent will evaluate the Gears camera design in detail and build from it.</blockquote>
+          <figcaption>A role, a named reference, the feel in three words and the one mechanical rule that matters. Reference plus constraint beats description.</figcaption>
+        </figure>
+        <figure class="prompt">
+          <blockquote>Research how riders sit on snowmobiles and jet skis, and how jousters sit on horses while armored and holding a lance.</blockquote>
+          <figcaption>Turns "the riders look wrong" into a research task with three real-world sources to triangulate from.</figcaption>
+        </figure>
+        <figure class="prompt">
+          <blockquote>Since it's easy to undo, let's run a comparative experiment: work on the game and compare outcomes, to see if there is a measurable benefit to the hooks.</blockquote>
+          <figcaption>Treats my own tooling as a hypothesis, with a control, before trusting it.</figcaption>
+        </figure>
+        <figure class="prompt">
+          <blockquote>The rider is doing a looping motion with the lance on the first pass after the launch boost, and missing the first pass every time. 3 of 3 observed.</blockquote>
+          <figcaption>A bug report an agent can act on: where, when, the symptom, the effect and how often.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="wrap">
+      <div class="group-head"><h2 id="philosophy-title">How I think about it</h2></div>
+      <div class="methods">
+        <div><h3>Feel outranks the gate</h3><p>Checks prove the system works. Hands prove it's fun. When they disagree, the player is right and the check gets rewritten.</p></div>
+        <div><h3>Solved, but unimplemented</h3><p>Most of what's worth building has already been figured out on paper. The gap is getting it done reliably. That's where AI agents are most useful, if something checks their work.</p></div>
+        <div><h3>Calm surface, depth on demand</h3><p>Show the whole picture simply, and put the detail one click in. It's how I design interfaces for people working with AI, like <a href="https://github.com/n8cox/node-driver">Node Driver</a>.</p></div>
+        <div><h3>Depth before breadth</h3><p>One part wired all the way through beats five half-built ones. Build the spine, then the limbs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Contact">
+    <div class="wrap">
+      <p class="big">If your team needs agents whose "done" means done, I'd like to hear about it.</p>
+      <div class="cta-row tight"><a class="btn primary" href="../#contact">Get in touch</a><a class="btn ghost" href="../#jetbike">See JetBike Jousting</a><a class="btn ghost" href="../">Back to the portfolio</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Nathan Cox</span>
+    <span>West Point, Virginia · <a href="../llms.txt">Plain-text profile</a></span>
+  </div>
+</footer>
+</body>
+</html>
