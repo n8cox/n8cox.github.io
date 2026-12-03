@@ -571,7 +571,10 @@ nav a { padding-block: 8px; display: inline-block; }
 .fiction-list .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
 @media (max-width: 900px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .posts { grid-template-columns: 1fr; } }
-@media (max-width: 900px) { .grove .shots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.build-intro { grid-template-columns: 1fr !important; }
+.build-intro .crews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .build-intro .crews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .build-intro .crews { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -582,7 +585,6 @@ nav a { padding-block: 8px; display: inline-block; }
     <nav aria-label="Sections">
       <ul>
         <li><a href="#jetbike">Work</a></li>
-        <li class="more"><a href="#timeline">Timeline</a></li>
         <li><a href="#method">How I work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="more"><a href="#builds">Builds</a></li>
@@ -687,22 +689,21 @@ nav a { padding-block: 8px; display: inline-block; }
     </div>
   </section>
 
-  <section class="grove" id="garden" aria-labelledby="garden-title">
+  <section class="grove" id="alignment" aria-labelledby="al-title">
     <div class="wrap">
       <div class="show-head">
-        <h2 id="garden-title">The ALIGNMENT Garden</h2>
-        <span class="status"><i></i>In design</span>
+        <h2 id="al-title">ALIGNMENT</h2>
+        <span class="status"><i></i>In development</span>
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">A place to wander through ideas, and a place your AI can live. It grows out of ALIGNMENT, my canvas for thinking with AI: a graph of nodes instead of a chat log.</p>
+          <p class="lead">My canvas for thinking with AI: a graph of nodes instead of a chat log. The AI responds to the structure, and each node type changes how a signal moves.</p>
           <div class="vocab" aria-label="Node vocabulary"><span>Seed</span><span>Anchor</span><span>Filter</span><span>Transformer</span><span>Mirror</span><span>Amplifier</span><span>Void</span></div>
-          <figure class="shot" style="margin-top:22px"><img src="img/al-tl-canvas.webp" width="877" height="433" loading="lazy" alt="Dense ALIGNMENT graph of hundreds of linked nodes in teal and violet."><figcaption>The ALIGNMENT canvas, v0.9.</figcaption></figure>
         </div>
-        <div class="shots">
-          <figure><img src="img/grove-lantern.webp" width="512" height="512" loading="lazy" alt="A lantern glowing on a tree in a bare, misty grove."><figcaption>A lantern in the Waking Grove.</figcaption></figure>
-          <figure><img src="img/grove-lantern-2.webp" width="512" height="512" loading="lazy" alt="A lantern hanging among dense dark branches."><figcaption>Grove study.</figcaption></figure>
-        </div>
+        <figure class="shot">
+          <img src="img/al-tl-canvas.webp" width="877" height="433" loading="lazy" alt="Dense ALIGNMENT graph of hundreds of linked nodes in teal and violet, with Claude connected as a player.">
+          <figcaption>The ALIGNMENT canvas, v0.9, with Claude connected as a player.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -754,40 +755,6 @@ nav a { padding-block: 8px; display: inline-block; }
           <div class="soul-card" id="soul-card" aria-live="polite"><strong>Tap a node or a thread</strong><span>Sample nodes drawn from this portfolio. My own graph stays private.</span></div>
           <div class="soul-legend" aria-label="Legend"><span><i class="s-proven"></i>Proven</span><span><i class="s-active"></i>Active</span><span><i class="s-dormant"></i>Dormant</span><span><i class="s-frontier"></i>Frontier</span></div>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="timeline" aria-labelledby="tl-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="tl-title">How it got built</h2>
-        <p class="sec-note">Dated snapshots from my phone and my notes, first sketch to latest build. Pick a project, then step through.</p>
-      </div>
-      <div class="tl" data-tl>
-        <div class="tl-filters" role="group" aria-label="Show project">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="jb" aria-pressed="false"><i class="dot jb"></i>JetBike</button>
-          <button type="button" data-f="al" aria-pressed="false"><i class="dot al"></i>ALIGNMENT</button>
-          <button type="button" data-f="nd" aria-pressed="false"><i class="dot nd"></i>Node Driver</button>
-        </div>
-        <ol class="tl-rail" aria-label="Milestones"></ol>
-        <div class="tl-stage">
-          <figure class="tl-view" aria-live="polite">
-            <div class="tl-media"></div>
-            <figcaption>
-              <span class="tl-meta"></span>
-              <strong class="tl-head"></strong>
-              <span class="tl-body"></span>
-            </figcaption>
-          </figure>
-          <div class="tl-nav">
-            <button type="button" data-step="-1" aria-label="Earlier milestone">&larr; Earlier</button>
-            <span class="tl-count" aria-hidden="true"></span>
-            <button type="button" data-step="1" aria-label="Later milestone">Later &rarr;</button>
-          </div>
-        </div>
-        <noscript><p>Turn on JavaScript to step through the timeline.</p></noscript>
       </div>
     </div>
   </section>
@@ -845,7 +812,7 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="builds-title">Built with <em>my own hands</em></h2>
-        <p class="sec-note">Pools, decks, plumbing, electrical and remodels, 2021 to 2026.</p>
+        <p class="sec-note">Pools, decks, electrical and remodels, 2021 to 2026.</p>
       </div>
       <div class="build-intro">
         <div>
@@ -859,24 +826,12 @@ nav a { padding-block: 8px; display: inline-block; }
           <li><small>2021 – 2023</small><b>B&amp;D Contracting</b><span>Custom home finish-out, a flood-claim kitchen rebuild and a home flip.</span></li>
         </ul>
       </div>
-      <div class="tl-filters" role="group" aria-label="Show builds" data-builds-filter>
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="pool" aria-pressed="false">Pools</button>
-        <button type="button" data-f="deck" aria-pressed="false">Decks</button>
-        <button type="button" data-f="trade" aria-pressed="false">Plumbing &amp; electrical</button>
-        <button type="button" data-f="remodel" aria-pressed="false">Remodels</button>
-      </div>
       <div class="build-grid" data-builds>
         <figure class="wide" data-k="pool"><img src="img/build-pool-finished.webp" width="698" height="524" loading="lazy" alt="A finished rectangular in-ground pool with a pavilion beside it"><figcaption><b>Pool</b>Finished install, January 2026.</figcaption></figure>
-        <figure data-k="pool"><img src="img/build-pool-equipment.webp" width="476" height="635" loading="lazy" alt="Pool equipment pad with pump, filter and plumbing"><figcaption><b>Pool</b>Equipment pad, plumbed.</figcaption></figure>
         <figure data-k="pool"><img src="img/build-pavers.webp" width="476" height="635" loading="lazy" alt="Herringbone pavers being laid beside a pool, with a speed square"><figcaption><b>Pool</b>Herringbone pavers going down.</figcaption></figure>
         <figure class="wide" data-k="deck"><img src="img/build-deck-composite.webp" width="888" height="666" loading="lazy" alt="Gray composite deck with white rails and wide stairs on a brick house"><figcaption><b>Deck</b>Composite deck with rail and stairs.</figcaption></figure>
-        <figure data-k="trade"><img src="img/build-shower-roughin.webp" width="571" height="761" loading="lazy" alt="Shower valve and supply lines roughed in inside new framing"><figcaption><b>Plumbing</b>Shower valve roughed in.</figcaption></figure>
         <figure data-k="trade"><img src="img/build-panels.webp" width="571" height="761" loading="lazy" alt="Two electrical panels with circuits landed, mounted on new framing"><figcaption><b>Electrical</b>Two panels, circuits landed.</figcaption></figure>
         <figure class="wide" data-k="deck"><img src="img/build-deck-steps.webp" width="887" height="666" loading="lazy" alt="Pressure-treated deck with wide wraparound steps"><figcaption><b>Deck</b>Wraparound steps, pressure-treated.</figcaption></figure>
-        <figure data-k="trade"><img src="img/build-copper-runs.webp" width="571" height="761" loading="lazy" alt="Copper supply lines run through floor joists"><figcaption><b>Plumbing</b>Copper runs under the floor.</figcaption></figure>
-        <figure data-k="pool"><img src="img/build-pool-fence.webp" width="476" height="635" loading="lazy" alt="A fenced pool with a stone feature"><figcaption><b>Pool</b>Fenced, with a stone feature.</figcaption></figure>
-        <figure class="wide" data-k="deck"><img src="img/build-deck-framing.webp" width="888" height="666" loading="lazy" alt="A new deck framed around a tree, with tools on the boards"><figcaption><b>Deck</b>Decked around a tree, mid-build.</figcaption></figure>
         <figure data-k="remodel"><img src="img/build-kitchen.webp" width="571" height="761" loading="lazy" alt="A remodeled kitchen with white cabinets, an island and new flooring"><figcaption><b>Remodel</b>Kitchen, finished.</figcaption></figure>
         <figure class="wide" data-k="deck"><img src="img/build-deck-two-story.webp" width="888" height="666" loading="lazy" alt="A two-story deck with white rails over a covered patio"><figcaption><b>Deck</b>Two-story deck over a covered patio.</figcaption></figure>
       </div>
@@ -1024,27 +979,6 @@ nav a { padding-block: 8px; display: inline-block; }
     </div>
   </section>
 
-  <section class="block" id="workshop" aria-labelledby="shelf-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="shelf-title">On the workbench</h2>
-        <p class="sec-note">Ideas in progress.</p>
-      </div>
-      <div class="shelf">
-        <div class="idea">
-          <span class="tag">Hardware concept</span>
-          <h3>Wrist display bracer</h3>
-          <p>A flexible touchscreen on the forearm that mirrors any device. For hands-busy work.</p>
-        </div>
-        <div class="idea">
-          <span class="tag">Newsletter model</span>
-          <h3>The local newsletter kit, town two</h3>
-          <p>Taking the Star&rsquo;s kit to a second town, to test whether an AI-run paper can pay for itself.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
       <div>
@@ -1070,102 +1004,6 @@ nav a { padding-block: 8px; display: inline-block; }
 
 <script>
   try { document.getElementById("year").textContent = new Date().getFullYear(); } catch (e) {}
-
-  // Timeline: add a milestone by adding one line here; the rail, filters and counter update on their own.
-  const MILESTONES = [
-    { p: "jb", date: "2019", title: "The design notes", body: "I wrote JetBike Jousting's design notes in 2019. Seven years later they're the spec the AI agents build from." },
-    { p: "al", date: "2026-04-06", title: "First playable thought network", body: "A phone prototype: idea nodes like Seed, Amplifier, Filter and Transformer, with AI players taking turns beside you.", img: "img/al-tl-prototype.webp", w: 447, h: 500, alt: "ALIGNMENT phone prototype showing a small network of glowing idea nodes and a turn bar." },
-    { p: "al", date: "2026-04-20", title: "Working it out on the whiteboard", body: "The core idea in marker: a personal AI that becomes an extension of yourself, and a balancing game to steer it.", img: "img/al-tl-whiteboard.webp", w: 460, h: 690, alt: "Handwritten whiteboard titled ALIGNMENT with notes on personal AI and a balancing game." },
-    { p: "al", date: "2026-05-26", title: "A canvas of hundreds of nodes", body: "Version 0.9 of the ALIGNMENT canvas, with Claude plugged in from the terminal as one of the players.", img: "img/al-tl-canvas.webp", w: 877, h: 433, alt: "Dense ALIGNMENT graph of hundreds of linked nodes in teal and violet, with a Claude terminal slot on the left." },
-    { p: "al", date: "2026-05-31", title: "A tree that grows as it's seen", body: "An experiment in growth: a glowing tree that grows each time it's perceived, built in one session with Claude Code.", img: "img/al-tl-tree.webp", w: 376, h: 494, alt: "A glowing green tree of linked nodes rising from a branching yellow trunk on a dark background." },
-    { p: "al", date: "2026-06-09", title: "The substrate view", body: "Work laid out as stacked story nodes by day, so a project's history becomes something you can walk through.", img: "img/al-tl-substrate.webp", w: 571, h: 640, alt: "Columns of glowing story nodes stacked by date above a long horizontal row of nodes." },
-    { p: "nd", date: "2026-06", title: "Node Driver starts", body: "A project kept as nested bullets in one outline file that the AI and I both work in." },
-    { p: "al", date: "2026-07-08", title: "A live demo in Richmond", body: "An ALIGNMENT canvas run as a supply chain for AI Ready RVA's manufacturing and supply chain AI cohort launch.", link: "rva-demo/" },
-    { p: "jb", date: "2026-07-10", title: "First run down the track", body: "Grey-box build: a rider with a lance, a bike, and a rail down the middle of the lane.", img: "img/jb-tl-greybox.webp", w: 571, h: 700, alt: "Early JetBike build: a blocky rider on a jet bike beside a red rail under a sunset sky." },
-    { p: "jb", date: "2026-07-12", title: "Ink and a canyon", body: "Ink shading lands, the track drops into a canyon, and a debug readout tracks speed and boost.", img: "img/jb-tl-canyon.webp", w: 366, h: 805, alt: "JetBike build window showing a rider racing down an ink-shaded orange canyon." },
-    { p: "al", date: "2026-07-25", title: "Architecture on the whiteboard", body: "The next ALIGNMENT stack sketched by hand: substrate, the Atlas framework, a hypergraph cortex, and local and cloud models.", img: "img/al-tl-architecture.webp", w: 571, h: 761, alt: "Hand-drawn architecture diagram with Substrate, Atlas Framework and connections to local and cloud AI models." },
-    { p: "jb", date: "2026-10-01", title: "Riders and a title screen", body: "Concepts for the four riders next to the new title screen: all advanced tech, armor and lance.", img: "img/jb-tl-riders.webp", w: 900, h: 512, alt: "Four armored rider concepts beside the JetBike Jousting title screen with Gear and Joust buttons." },
-    { p: "jb", date: "2026-11-16", title: "Pick your bike", body: "The comic-style garage: VANGUARD, ridden by KESS, the balanced bike every other machine is read against.", img: "img/jb-tl-vanguard.webp", w: 726, h: 1396, alt: "Bike select screen showing the VANGUARD jet bike ridden by KESS, with engine, thruster and plating parts." },
-    { p: "jb", date: "2026-11-16", title: "Boost or dodge", body: "Mid-pass, a timing bar decides it: boost early, or dodge the lance.", img: "img/jb-tl-boost.webp", w: 558, h: 1040, alt: "First-person joust down an arena lane with a timing bar marked Boost and Dodge and two big buttons." },
-    { p: "jb", date: "2026-11-16", title: "Outpointed", body: "The result screen. Losing is funny, so go again.", img: "img/jb-tl-outpointed.webp", w: 560, h: 1110, alt: "Result screen reading OUTPOINTED, scoring 0 to 5 against VANCE, with Gear, Menu and Joust buttons." },
-    { p: "nd", date: "2026-11-26", title: "Node Driver in the browser", body: "A demo anyone can open: drop in a project file and it becomes an outline you can work in.", link: "node-driver-demo/" }
-  ];
-  const NAMES = { jb: "JetBike Jousting", al: "ALIGNMENT", nd: "Node Driver" };
-  const COLORS = { jb: "var(--jb-orange)", al: "var(--grove-leaf)", nd: "#a78bfa" };
-  function fmtDate(d) {
-    const parts = d.split("-");
-    if (parts.length === 1) return parts[0];
-    const m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+parts[1] - 1];
-    return parts.length === 2 ? m + " " + parts[0] : m + " " + (+parts[2]) + ", " + parts[0];
-  }
-  (function initTimeline() {
-    const root = document.querySelector("[data-tl]");
-    if (!root) return;
-    const rail = root.querySelector(".tl-rail"), media = root.querySelector(".tl-media");
-    const meta = root.querySelector(".tl-meta"), head = root.querySelector(".tl-head"), body = root.querySelector(".tl-body");
-    const count = root.querySelector(".tl-count"), prev = root.querySelector('[data-step="-1"]'), next = root.querySelector('[data-step="1"]');
-    const all = MILESTONES.slice().sort((a, b) => a.date.localeCompare(b.date));
-    let filter = "all", list = all, idx = 0;
-    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-    function buildRail() {
-      rail.replaceChildren();
-      list.forEach((m, i) => {
-        const li = el("li"), b = el("button");
-        b.type = "button";
-        const d = el("span", "d"); d.append(el("i", "dot " + m.p), fmtDate(m.date));
-        b.append(d, el("span", "t", m.title));
-        b.addEventListener("click", () => show(i, true));
-        b.addEventListener("keydown", (e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(Math.max(0, Math.min(list.length - 1, idx + (e.key === "ArrowRight" ? 1 : -1))), true, true); }
-        });
-        li.append(b); rail.append(li);
-      });
-    }
-    function show(i, scroll, focus) {
-      idx = i; const m = list[i];
-      rail.querySelectorAll("button").forEach((b, j) => {
-        if (j === i) { b.setAttribute("aria-current", "step"); b.style.setProperty("--sel", COLORS[m.p]); } else b.removeAttribute("aria-current");
-      });
-      const cur = rail.children[i] && rail.children[i].firstChild;
-      if (cur && scroll) {
-        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        rail.scrollTo({ left: cur.parentNode.offsetLeft - rail.offsetLeft - 8, behavior: reduce ? "auto" : "smooth" });
-      }
-      if (cur && focus) cur.focus();
-      media.replaceChildren();
-      if (m.img) {
-        const im = el("img"); im.src = m.img; im.alt = m.alt || ""; im.width = m.w; im.height = m.h; im.decoding = "async";
-        media.append(im);
-      } else {
-        const c = el("div", "card"); c.append(el("b", null, NAMES[m.p]), m.title);
-        if (m.link) { const a = el("a", null, " Try it \u2197"); a.href = m.link; a.target = "_blank"; a.rel = "noopener"; a.style.display = "block"; a.style.marginTop = "12px"; a.style.color = "#c4b5fd"; c.append(a); }
-        media.append(c);
-      }
-      meta.replaceChildren(el("i", "dot " + m.p), NAMES[m.p] + " \u00b7 " + fmtDate(m.date));
-      head.textContent = m.title; body.textContent = m.body;
-      count.textContent = (i + 1) + " / " + list.length;
-      prev.disabled = i === 0; next.disabled = i === list.length - 1;
-    }
-    root.querySelectorAll(".tl-filters button").forEach((b) => b.addEventListener("click", () => {
-      filter = b.dataset.f;
-      root.querySelectorAll(".tl-filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      list = filter === "all" ? all : all.filter((m) => m.p === filter);
-      buildRail(); show(list.length - 1, true);
-    }));
-    prev.addEventListener("click", () => { if (idx > 0) show(idx - 1, true); });
-    next.addEventListener("click", () => { if (idx < list.length - 1) show(idx + 1, true); });
-    buildRail(); show(list.length - 1, true);
-  })();
-  (function initBuilds() {
-    const bar = document.querySelector("[data-builds-filter]");
-    const grid = document.querySelector("[data-builds]");
-    if (!bar || !grid) return;
-    bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-      const f = b.dataset.f;
-      bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      grid.querySelectorAll("figure").forEach((fig) => { fig.hidden = f !== "all" && fig.dataset.k !== f; });
-    }));
-  })();
 
   (function initSoul() {
     try {
