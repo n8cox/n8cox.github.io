@@ -1,6 +1,6 @@
 # Nathan Cox
 
-> Game and systems designer in West Point, Virginia. Seven years in game development (Electronic Arts, Nihilistic Software, PlayFirst) and 20 years of writing the design docs, technical specs and SOPs that teams build from. He now builds games and tools with AI agents (Claude Code) working from specs he writes. Open to game and systems design roles and to freelance work.
+> Game and systems designer in West Point, Virginia. A decade in game development (2003 to 2013: university projects, a Rainbow Studios internship, Tulga Games, then Electronic Arts, Nihilistic Software and PlayFirst) and 20 years of writing the design docs, technical specs and SOPs that teams build from. He now builds games and tools with AI agents (Claude Code) working from specs he writes. Open to game and systems design roles and to freelance work.
 
 Facts in this file match the portfolio at https://n8cox.github.io/ and the resume at https://n8cox.github.io/resume.pdf.
 
