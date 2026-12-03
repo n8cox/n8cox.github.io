@@ -1,0 +1,49 @@
+# Nathan Cox
+
+> Game and systems designer in West Point, Virginia. Seven years in game development (Electronic Arts, Nihilistic Software, PlayFirst) and 20 years of writing the design docs, technical specs and SOPs that teams build from. He now builds games and tools with AI agents (Claude Code) working from specs he writes. Open to game and systems design roles and to freelance work.
+
+Facts in this file match the portfolio at https://n8cox.github.io/ and the resume at https://n8cox.github.io/resume.pdf.
+
+## Contact
+
+- Email: nathantoddcox@gmail.com
+- LinkedIn: https://www.linkedin.com/in/nathantoddcox
+- GitHub: https://github.com/n8cox
+- Writing: https://n8cox.substack.com
+
+## Current work (2026)
+
+- [JetBike Jousting](https://n8cox.github.io/#jetbike): a physics jousting game on hover bikes, with an arcade feel and an inked comic-book look. Built web-first in Three.js so it plays in a phone browser, from game design notes he wrote in 2019. In development; a public playable build is coming.
+- [Node Driver](https://github.com/n8cox/node-driver): an open-source interface for teams of people and AI. A project is laid out as nested bullets both sides can read and change, with a roster showing who is driving each part. Web app and macOS app. [Browser demo](https://n8cox.github.io/node-driver-demo/).
+- [AI Ready RVA demo](https://n8cox.github.io/rva-demo/): a 95-second live demo, shown in Richmond in July 2026 at AI Ready RVA's Advanced Manufacturing, Logistics & Supply Chain cohort launch. An ALIGNMENT canvas runs a supply chain; each AI shows its role and limits, objections are pinned to the option they argue against, and a person approves the call. The scenario is fictional, a preview of work built from publicly available information: its setting is a publicly announced fusion plant in Chesterfield, VA, but the events, figures, carriers and AI agents are invented, and no company named is affiliated with it or endorsed it.
+- ALIGNMENT: a visual workspace for thinking with AI, where reasoning is a graph of nodes and edges rather than a chat log. Runs locally; in development.
+- [The West Point Star](https://westpointstar.com): a weekly local events newsletter and website run on a documented AI pipeline (gather, verify, draft, final check, publish), packaged as a kit another town can reuse.
+- Founder, Virginia Construction Technology LLC (June 2026 to present): consulting in game and systems design, production audits and AI workflows.
+
+## How he works with AI
+
+He writes the spec first: clear scope, explicit project rules, and checks that catch drift. AI agents build from it. Good tools make the structure of the work visible, give every AI a clear job and boundary, and leave the final call with a person.
+
+## Experience
+
+- Founder, Virginia Construction Technology LLC, 2026 to present
+- Pool Installation Lead to Department Manager, Bear Creek Outdoor Living, 2025 to 2026: stood up a new pool installation department; the first pool went in with a rookie crew in three days
+- Project and installation lead, Devil Dog Construction, River Pools and B&D Contracting, 2021 to 2025: remodels, decks, pools, plumbing and electrical; wrote the pool install SOP
+- Data Specialist / Operations Supervisor, UPS, Richmond VA, 2018 to 2020: SOPs, queries and reports for a new package operation; lowest misload frequency and fewest excess hours
+- UX Designer, SecurityMetrics, Orem UT, 2014 to 2017: scope, feature design and style guides; products helped secure clients including a $20 million deal
+- Design Lead, PlayFirst, San Francisco, 2013: live updates planned from telemetry across millions of players, including Diner Dash Rush
+- Project Lead / Senior Designer, Nihilistic Software, Novato CA, 2007 to 2012: projects for Activision, Sony, Disney and THQ, including Call of Duty: Black Ops Declassified, Resistance: Burning Skies, PlayStation Move Heroes, Zombie Apocalypse and Conan; led the team that delivered on unproven prototype hardware for Sony
+- Designer, Electronic Arts Los Angeles, 2006 to 2007: launch title on a new hardware generation (level buildout, scripting, systems design)
+- Art Asset Manager, Tulga Games, 2006
+
+## Skills
+
+- Game design: systems and mechanics, level buildout, scripting, live-ops telemetry, design documentation
+- AI tooling: Claude Code and AI coding agents, prompt and pipeline design, agent specs and project rules, human-in-the-loop interface design
+- Prototyping: Three.js and WebGL, Godot 4 with Jolt physics, single-file HTML and JavaScript prototypes, Electron
+- Systems and UX design: graph and node-based interfaces, information design, style guides, SOP writing, production planning
+- Field: residential electrical, low-voltage and plumbing; excavation and equipment operation
+
+## Education
+
+- BA in Design, University of Advancing Technology, Phoenix AZ, 2003 to 2006. Magna cum laude, University Innovation Award, 3D design internship at Rainbow Studios.
