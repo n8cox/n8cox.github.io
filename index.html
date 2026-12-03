@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nathan Cox · AI Game Designer &amp; Systems Designer</title>
-<meta name="description" content="Nathan Cox is a game and systems designer in Virginia with 20 years of writing design docs, specs and SOPs, including shipped titles for Electronic Arts, Activision, Sony, Disney and THQ. He now builds games and tools with AI agents working from specs he writes.">
+<meta name="description" content="Nathan Cox is a game and systems designer in Virginia, available for freelance work and full-time roles. Shipped titles for Electronic Arts, Activision, Sony, Disney and THQ, five years running construction crews, and now games and AI workflows built by agents from specs he writes.">
 <meta name="author" content="Nathan Cox">
 <link rel="canonical" href="https://n8cox.github.io/">
 <meta name="theme-color" content="#F2F5F7" media="(prefers-color-scheme: light)">
@@ -574,6 +574,33 @@ nav a { padding-block: 8px; display: inline-block; }
 .build-intro .crews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .build-intro .crews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .build-intro .crews { grid-template-columns: 1fr; } }
+
+/* builds: in detail */
+.detail { margin-top: 56px; border-top: 1px solid var(--line, #2a2f3a); padding-top: 32px; }
+.detail-head h3 { font-size: 1.5rem; margin: 0 0 6px; }
+.detail-head p { color: var(--muted); max-width: 40em; margin: 0 0 8px; }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line, #2a2f3a); }
+.proj header h4 { font-size: 1.15rem; margin: 6px 0 8px; }
+.proj header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.proj-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-content: start; }
+.proj-photos figure { margin: 0; }
+.proj-photos.n2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proj-photos.n4, .proj-photos.n6 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.proj-photos img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: #222; }
+.proj-photos figure:first-child { grid-column: span 2; }
+.proj-photos figure:first-child img { aspect-ratio: 4 / 3; }
+.proj-photos figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+@media (max-width: 860px) { .proj { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 520px) { .proj-photos, .proj-photos.n2, .proj-photos.n4, .proj-photos.n6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* services */
+.offers .doc p { margin: 0 0 12px; }
+.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0 20px; padding: 0; }
+.steps li { counter-increment: s; border-top: 2px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 0.95rem; }
+.steps li b { display: block; color: var(--fg); font-family: var(--display); font-size: 1.05rem; margin-bottom: 4px; }
+.steps li b::before { content: counter(s) ". "; color: var(--accent); }
+.cta-row .fine { color: var(--muted); font-size: 0.85rem; align-self: center; }
+@media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -584,7 +611,7 @@ nav a { padding-block: 8px; display: inline-block; }
     <nav aria-label="Sections">
       <ul>
         <li><a href="#jetbike">Work</a></li>
-        <li><a href="#method">How I work</a></li>
+        <li><a href="#services">Work with me</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="more"><a href="#builds">Builds</a></li>
         <li class="more"><a href="#writing">Writing</a></li>
@@ -601,10 +628,10 @@ nav a { padding-block: 8px; display: inline-block; }
       <div>
         <p class="eyebrow">Nathan Cox · AI game designer &amp; systems designer · Virginia</p>
         <h1>I write the spec. <em>AI and I build it.</em></h1>
-        <p class="lede">Design docs at EA and Nihilistic, SOPs for field crews, and now specs that AI agents build from. Here&rsquo;s what came out of it.</p>
+        <p class="lede">I designed levels and systems on games for EA, Sony and Activision, then spent five years running crews in the field. Now I write the specs that AI agents build from, and I ship what they build.</p>
         <div class="cta-row">
           <a class="btn primary" href="#jetbike">See the work</a>
-          <a class="btn ghost" href="#method">How I work with AI</a>
+          <a class="btn ghost" href="#services">Work with me</a>
           <a class="btn ghost" href="resume.pdf">Resume (PDF)</a>
         </div>
       </div>
@@ -621,7 +648,7 @@ nav a { padding-block: 8px; display: inline-block; }
         <div><dt>Games</dt><dd>7 years at Electronic Arts, Nihilistic Software and PlayFirst, on titles for EA, Activision, Sony, Disney and THQ</dd></div>
         <div><dt>Docs teams build from</dt><dd>20 years of design docs, technical specs and SOPs, for game teams, software teams and field crews</dd></div>
         <div><dt>Now</dt><dd>Building games and tools with AI agents (Claude Code) from specs I write. Founder, Virginia Construction Technology LLC</dd></div>
-        <div><dt>Open to</dt><dd>Game and systems design roles, and freelance work. <a href="#contact">Get in touch</a></dd></div>
+        <div><dt>Open to</dt><dd>Game and systems design roles, and freelance projects. <a href="#services">What I offer</a></dd></div>
       </dl>
     </div>
   </section>
@@ -761,6 +788,42 @@ nav a { padding-block: 8px; display: inline-block; }
     </div>
   </section>
 
+  <section class="block" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-title">Work <em>with me</em></h2>
+        <p class="sec-note">Most of what eats a team&rsquo;s week is a solved problem nobody has implemented yet. I implement it.</p>
+      </div>
+      <div class="docs offers">
+        <article class="doc">
+          <span class="when">Games</span>
+          <h3>Game and systems design</h3>
+          <p>Mechanics, progression and economies, written up as docs a team or an AI agent can build from, with a playable prototype to prove them. Seven years on shipped titles; <a href="#jetbike">JetBike Jousting</a> is the current proof.</p>
+          <p class="names">Design docs · systems specs · web prototypes</p>
+        </article>
+        <article class="doc">
+          <span class="when">AI</span>
+          <h3>AI workflows that run</h3>
+          <p>I take a job you do every week, write it down as a spec, and set AI agents to run it, with a person checking the output before it ships. <a href="#star">The West Point Star</a> goes out every Thursday this way.</p>
+          <p class="names">Process spec · working pipeline · handoff docs</p>
+        </article>
+        <article class="doc">
+          <span class="when">Operations</span>
+          <h3>Production audits</h3>
+          <p>For studios and field crews: where the hours go, where handoffs break, and the SOP that fixes it. I&rsquo;ve written SOPs crews followed on day one, at UPS and on pool installs.</p>
+          <p class="names">Audit report · SOPs · checklists</p>
+        </article>
+      </div>
+      <ol class="steps" aria-label="How a project runs">
+        <li><b>Call</b>You tell me what&rsquo;s slow, broken or missing.</li>
+        <li><b>Spec</b>Scope, rules and checks in plain language. You approve it before anything gets built.</li>
+        <li><b>Build</b>AI agents and I build from the spec, and the checks catch drift.</li>
+        <li><b>Handoff</b>It runs without me, and the docs explain why.</li>
+      </ol>
+      <div class="cta-row tight"><a class="btn primary" href="mailto:nathantoddcox@gmail.com?subject=Project%20inquiry">Tell me about your project</a><span class="fine">Freelance work runs through Virginia Construction Technology LLC.</span></div>
+    </div>
+  </section>
+
   <section class="block" id="method" aria-labelledby="method-title">
     <div class="wrap">
       <div class="sec-head">
@@ -819,7 +882,7 @@ nav a { padding-block: 8px; display: inline-block; }
       <div class="build-intro">
         <div>
           <p class="big">A design isn&rsquo;t finished until it survives a tape measure, wet ground and an inspector.</p>
-          <p>Five years of framing, plumbing, wiring, pools and decks. I write specs like someone who has had to build from them.</p>
+          <p>Five years of framing, plumbing, wiring, pools and decks. A saw cut has no undo button, so I plan before I cut, and I write specs like someone who has had to build from them. <a href="#builds-detail">Nine jobs in detail ↓</a></p>
         </div>
         <ul class="crews">
           <li><small>2025 – 2026</small><b>Bear Creek Outdoor Living</b><span>Stood up a new pool installation department; the first pool went in with a rookie crew in three days.</span></li>
@@ -835,6 +898,92 @@ nav a { padding-block: 8px; display: inline-block; }
         <figure class="wide" data-k="deck"><img src="img/build-deck-steps.webp" width="887" height="666" loading="lazy" alt="Pressure-treated deck with wide wraparound steps"><figcaption><b>Deck</b>Wraparound steps, pressure-treated.</figcaption></figure>
         <figure data-k="remodel"><img src="img/build-kitchen.webp" width="571" height="761" loading="lazy" alt="A remodeled kitchen with white cabinets, an island and new flooring"><figcaption><b>Remodel</b>Kitchen, finished.</figcaption></figure>
       </div>
+      <div class="detail" id="builds-detail">
+        <div class="detail-head"><h3>In detail</h3><p>Nine jobs from 2023 and 2024, oldest first. For each: the finished result first, then the site, the equipment and the planning behind it.</p></div>
+        <article class="proj">
+          <header><span class="when">June – July 2023 · Harpers Mill, VA</span><h4>Fiberglass pool</h4><p>Shell set and plumbed in June; water, coping and a clean deck by July.</p></header>
+          <div class="proj-photos n4">
+            <figure><img src="img/pd-1835.webp" width="601" height="804" loading="lazy" alt="A blue fiberglass pool with dark coping behind a house with a screened porch"><figcaption>The finished pool, July 2023.</figcaption></figure>
+            <figure><img src="img/pd-1436.webp" width="601" height="804" loading="lazy" alt="A blue fiberglass shell set in gravel with white plumbing around it"><figcaption>Shell set level, plumbing run.</figcaption></figure>
+            <figure><img src="img/pd-1439.webp" width="601" height="804" loading="lazy" alt="Pool heater, cartridge filter and pump plumbed on a new concrete pad"><figcaption>Equipment pad: heater, filter, pump.</figcaption></figure>
+            <figure><img src="img/pd-1442.webp" width="1070" height="804" loading="lazy" alt="Valves and PVC runs fanning out from the equipment pad into a trench"><figcaption>Plumbing manifold before backfill.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">June 2023 · Midlothian, VA</span><h4>Freeform pool set</h4><p>A freeform shell flown in by telehandler, set on a graded base while the crew guides it down.</p></header>
+          <div class="proj-photos n2">
+            <figure><img src="img/pd-1468.webp" width="1070" height="804" loading="lazy" alt="A green telehandler lifting a gray freeform pool shell into the dig beside a house"><figcaption>Telehandler and skid steer on a tight suburban lot.</figcaption></figure>
+            <figure><img src="img/pd-1471.webp" width="601" height="804" loading="lazy" alt="Crew guiding a gray freeform shell into the excavation on straps"><figcaption>Guiding the shell onto the base.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">June 2023 · Disputanta, VA</span><h4>Fiberglass pool</h4><p>A crane pick over the tree line, then a tidy equipment pad on a poured slab.</p></header>
+          <div class="proj-photos n2">
+            <figure><img src="img/pd-1554.webp" width="1070" height="804" loading="lazy" alt="A white fiberglass pool shell hanging from a crane on yellow straps"><figcaption>Shell in the air.</figcaption></figure>
+            <figure><img src="img/pd-1790.webp" width="601" height="804" loading="lazy" alt="Heater, filter and pump plumbed on a concrete pad against a brick house"><figcaption>Equipment pad on a finished slab.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">July – August 2023 · Moseley, VA</span><h4>Pool with tanning ledge, spa and fire bowls</h4><p>The whole job on one whiteboard: plumbing layout, task tree and the goal at the top, a pool full of water.</p></header>
+          <div class="proj-photos n4">
+            <figure><img src="img/pd-1969.webp" width="1070" height="804" loading="lazy" alt="A rectangular pool with fresh concrete coping, an excavator behind it"><figcaption>Coping poured, water in.</figcaption></figure>
+            <figure><img src="img/pd-1874.webp" width="601" height="804" loading="lazy" alt="Whiteboard with a plumbing diagram of pool, spa and fire bowls and a task checklist"><figcaption>My whiteboard plan for the job.</figcaption></figure>
+            <figure><img src="img/pd-1872.webp" width="601" height="804" loading="lazy" alt="Excavator backfilling beside a blue shell with plumbing in the trench"><figcaption>Backfill and plumbing at the wall.</figcaption></figure>
+            <figure><img src="img/pd-1880.webp" width="1070" height="804" loading="lazy" alt="Pool equipment plumbed on a concrete pad against a brick wall"><figcaption>Equipment pad: two pumps, heater, filter.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">March 2024 · Jamaica, VA</span><h4>Waterfront pool</h4><p>A rectangle on the bay, set with an excavator and a telehandler between the house and the water.</p></header>
+          <div class="proj-photos n4">
+            <figure><img src="img/pd-2216.webp" width="1070" height="804" loading="lazy" alt="A rectangular pool set in gravel at sunrise with the bay behind it"><figcaption>Dawn on the bay, pool set.</figcaption></figure>
+            <figure><img src="img/pd-2220.webp" width="1070" height="804" loading="lazy" alt="A filled rectangular pool on a gravel base overlooking open water"><figcaption>Filled, with the bay behind it.</figcaption></figure>
+            <figure><img src="img/pd-2170.webp" width="1070" height="804" loading="lazy" alt="An excavator lifting a pool shell over a white fence"><figcaption>Flying the shell over the fence.</figcaption></figure>
+            <figure><img src="img/pd-2203.webp" width="601" height="804" loading="lazy" alt="A new cartridge filter, pump and fittings laid out against a house"><figcaption>Equipment staged before plumbing.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">April 2024 · Middle Peninsula, VA</span><h4>Pool installs</h4><p>A busy spring: a waterfront pool finished with coping, and an equipment pad with a heat pump.</p></header>
+          <div class="proj-photos n3">
+            <figure><img src="img/pd-2235.webp" width="601" height="804" loading="lazy" alt="A pool with gray coping and a creek behind it"><figcaption>Coping on, by the water.</figcaption></figure>
+            <figure><img src="img/pd-2240.webp" width="601" height="804" loading="lazy" alt="A filled rectangular pool with rebar grid on gravel and orange safety fence"><figcaption>Filled, rebar laid for the deck.</figcaption></figure>
+            <figure><img src="img/pd-2230.webp" width="601" height="804" loading="lazy" alt="A heat pump, filter and pump plumbed on a pad beside a brick house"><figcaption>Heat pump and filter on the pad.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">July 2024 · Richmond, VA</span><h4>Pool with bench and steps</h4><p>A tight backyard against a retaining wall. Coping went down on mortar the same month.</p></header>
+          <div class="proj-photos n4">
+            <figure><img src="img/pd-2284.webp" width="603" height="804" loading="lazy" alt="Clear blue water over a pool bench and steps, a modern black house behind"><figcaption>Bench and steps, clear water.</figcaption></figure>
+            <figure><img src="img/pd-2286.webp" width="603" height="804" loading="lazy" alt="A rectangular pool on a gravel base inside a block retaining wall"><figcaption>The pool against the retaining wall.</figcaption></figure>
+            <figure><img src="img/pd-2289.webp" width="603" height="804" loading="lazy" alt="Stone coping set on mortar along the pool edge with a rubber mallet"><figcaption>Setting coping on mortar.</figcaption></figure>
+            <figure><img src="img/pd-2283.webp" width="603" height="804" loading="lazy" alt="A pump and filter plumbed on a pad tight to a stucco wall"><figcaption>Pump and filter, tight to the wall.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">November 2024 · Virginia</span><h4>Pool</h4><p>Set and filled on open ground, with the equipment pad wired and plumbed against the house.</p></header>
+          <div class="proj-photos n2">
+            <figure><img src="img/pd-2416.webp" width="603" height="804" loading="lazy" alt="A filled rectangular pool beside a patio behind a white farmhouse"><figcaption>Filled and level beside the patio.</figcaption></figure>
+            <figure><img src="img/pd-2418.webp" width="603" height="804" loading="lazy" alt="Heat pump, filter, pump and an automation panel on a pad beside a white house"><figcaption>Equipment pad: heat pump, filter, automation.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">October – November 2024 · Bottoms Bridge, VA</span><h4>Upper-level deck with stairs</h4><p>Drawn first, by hand: the framing plan with spans and materials, then the elevations. Then built.</p></header>
+          <div class="proj-photos n6">
+            <figure><img src="img/pd-2441.webp" width="603" height="804" loading="lazy" alt="A second-story composite deck with black rails and stairs down to the yard"><figcaption>Finished: composite decking, black rail.</figcaption></figure>
+            <figure><img src="img/pd-2355.webp" width="1066" height="804" loading="lazy" alt="Hand-drawn deck framing plan on graph paper with a materials key"><figcaption>Framing plan: spans, footings, materials.</figcaption></figure>
+            <figure><img src="img/pd-2356.webp" width="1066" height="804" loading="lazy" alt="Hand-drawn rear elevation of the deck and its switchback stairs"><figcaption>Rear elevation with the stair landing.</figcaption></figure>
+            <figure><img src="img/pd-2374.webp" width="603" height="804" loading="lazy" alt="Pressure-treated deck framing on posts with temporary bracing"><figcaption>Framing on the posts.</figcaption></figure>
+            <figure><img src="img/pd-2428.webp" width="603" height="804" loading="lazy" alt="Composite stairs with a landing and black aluminum rail"><figcaption>Stairs and landing, finished.</figcaption></figure>
+            <figure><img src="img/pd-2440.webp" width="603" height="804" loading="lazy" alt="The finished deck and stairs seen across the lawn"><figcaption>From the yard.</figcaption></figure>
+          </div>
+        </article>
+        <article class="proj">
+          <header><span class="when">2024 · notebooks</span><h4>The math before the dig</h4><p>Every pool starts on paper: dig depths from the benchmark, and a rig for lifting shells when a crane can&rsquo;t reach.</p></header>
+          <div class="proj-photos n2">
+            <figure><img src="img/pd-2241.webp" width="601" height="804" loading="lazy" alt="A dig sheet with hand-calculated dig depths at ten points"><figcaption>Dig sheet: depths at ten points.</figcaption></figure>
+            <figure><img src="img/pd-2486.webp" width="601" height="520" loading="lazy" alt="Notebook sketch of a spreader-bar rig with a winch, carried by a telehandler"><figcaption>Sketch of a spreader-bar rig for a telehandler.</figcaption></figure>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -842,13 +991,13 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="writing-title">Writing</h2>
-        <p class="sec-note">Essays on <a href="https://n8cox.substack.com" target="_blank" rel="noopener">n8, my Substack ↗</a>, and short fiction.</p>
+        <p class="sec-note">Essays about the space between the analog and the digital, on <a href="https://n8cox.substack.com" target="_blank" rel="noopener">n8, my Substack ↗</a>. Plus short fiction.</p>
       </div>
       <ul class="posts" aria-label="Essays">
-        <li><a href="https://n8cox.substack.com/p/driving-blindly-into-the-exponential" target="_blank" rel="noopener"><img src="img/sub-exponential.webp" width="600" height="338" loading="lazy" alt=""><strong>Driving Blindly into the Exponential Curve</strong><span>Hyperscaling versus the manual wall</span></a></li>
-        <li><a href="https://n8cox.substack.com/p/what-does-it-costreally" target="_blank" rel="noopener"><img src="img/sub-cost.webp" width="600" height="338" loading="lazy" alt=""><strong>What does it Cost, Really?</strong><span>The prices we pay</span></a></li>
-        <li><a href="https://n8cox.substack.com/p/no3-what-do-we-make-of-ourselves" target="_blank" rel="noopener"><img src="img/sub-ourselves.webp" width="600" height="338" loading="lazy" alt=""><strong>What do We Make of Ourselves?</strong><span>The nature of the artificial</span></a></li>
-        <li><a href="https://n8cox.substack.com/p/no4-money" target="_blank" rel="noopener"><img src="img/sub-money.webp" width="600" height="338" loading="lazy" alt=""><strong>Money</strong><span>The stories I tell myself</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/driving-blindly-into-the-exponential" target="_blank" rel="noopener"><img src="img/sub-exponential.webp" width="600" height="338" loading="lazy" alt=""><strong>Driving Blindly into the Exponential Curve</strong><span>Most of the world lives with problems that are solved but not implemented.</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/what-does-it-costreally" target="_blank" rel="noopener"><img src="img/sub-cost.webp" width="600" height="338" loading="lazy" alt=""><strong>What does it Cost, Really?</strong><span>Games end up in the bargain bin. A set of stairs lasts for generations.</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/no3-what-do-we-make-of-ourselves" target="_blank" rel="noopener"><img src="img/sub-ourselves.webp" width="600" height="338" loading="lazy" alt=""><strong>What do We Make of Ourselves?</strong><span>AI isn&rsquo;t something other. What we build is an extension of who we are.</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/no4-money" target="_blank" rel="noopener"><img src="img/sub-money.webp" width="600" height="338" loading="lazy" alt=""><strong>Money</strong><span>The stories I tell myself, starting with $30 for a week of hauling hay.</span></a></li>
       </ul>
       <p class="fiction-list"><span class="when">Short fiction</span> Padge&rsquo;s Day · How to Steer the Sun · The Black Ships</p>
     </div>
@@ -983,7 +1132,7 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap contact">
       <div>
         <h2 id="contact-title">Let's build something that runs.</h2>
-        <p class="sec-note" style="margin-top:12px">Open to game and systems design roles, and freelance work in design, production audits and AI workflows.</p>
+        <p class="sec-note" style="margin-top:12px">Freelance: game and systems design, AI workflows and production audits. Full time: game and systems design roles. Tell me what&rsquo;s slow, broken or missing, and I&rsquo;ll tell you what I&rsquo;d build.</p>
       </div>
       <ul class="reach" aria-label="Contact">
         <li><span class="when">Email</span><a href="mailto:nathantoddcox@gmail.com">nathantoddcox@gmail.com</a></li>

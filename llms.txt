@@ -21,6 +21,14 @@ Facts in this file match the portfolio at https://n8cox.github.io/ and the resum
 - [The West Point Star](https://westpointstar.com): a weekly local events newsletter and website run on a documented AI pipeline (gather, verify, draft, final check, publish), packaged as a kit another town can reuse.
 - Founder, Virginia Construction Technology LLC (June 2026 to present): consulting in game and systems design, production audits and AI workflows.
 
+## Work with him (freelance, via Virginia Construction Technology LLC)
+
+- Game and systems design: mechanics, progression and economies written as docs a team or an AI agent can build from, with a playable prototype.
+- AI workflows that run: a recurring job written down as a spec and run by AI agents, with a person checking the output (example: the West Point Star, every Thursday).
+- Production audits: for studios and field crews, where the hours go, where handoffs break, and the SOPs that fix it.
+- How a project runs: call, written spec you approve, build with checks, handoff with docs.
+- Contact: nathantoddcox@gmail.com
+
 ## How he works with AI
 
 He writes the spec first: clear scope, explicit project rules, and checks that catch drift. AI agents build from it. Good tools make the structure of the work visible, give every AI a clear job and boundary, and leave the final call with a person.
