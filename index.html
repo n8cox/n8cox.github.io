@@ -90,7 +90,7 @@
       "@type": "ItemList",
       "name": "Selected work",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": "Web browser", "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
+        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": ["Web browser", "iPad", "Steam Deck"], "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
         { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Node Driver", "url": "https://n8cox.github.io/#node-driver", "codeRepository": "https://github.com/n8cox/node-driver", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source outliner where you and several AI models work in the same document: ask a bullet and every installed model answers, agreed down to one plain sentence with each answer folded underneath." } },
         { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "H-Space", "url": "https://n8cox.github.io/h-space/", "codeRepository": "https://github.com/n8cox/h-space", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "TypeScript", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source browser tool where models of any type judge claims in one shared hypergraph; Wolfram-style rewriting shows exactly where they disagree." } },
         { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "AI Ready RVA supply chain demo (fictional scenario)", "url": "https://n8cox.github.io/rva-demo/", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "dateCreated": "2026-07", "description": "A 95-second live demo of an ALIGNMENT canvas running a fictional supply chain, built from publicly available information, with visible AI roles, pinned dissent and a human approval. Not affiliated with any company named." } },
@@ -162,23 +162,24 @@
     <div class="wrap">
       <div class="show-head">
         <h2 id="jb-title">JetBike <span>Jousting</span></h2>
-        <span class="status"><i></i>In development · playable in your browser</span>
+        <span class="status"><i></i>In development · playable in your browser, on iPad and on Steam Deck</span>
       </div>
       <div class="show-grid">
         <div>
           <p class="lead">Jousting on jet bikes. Two riders charge, lances couched, and physics decides who stays in the saddle. It has the feel of an arcade racer and the look of an inked comic book. Designed from my 2019 notes, built in 2026 by AI agents working from my specs.</p>
           <dl class="facts">
-            <div><dt>The game</dt><dd>Three passes per joust. Land the lance on a scoring zone, or unhorse the other rider outright. Win money and spend it in the garage on armour, engines and lances. It is built for a phone browser and plays at a desk too.</dd></div>
+            <div><dt>The game</dt><dd>Three passes per joust. Land the lance on a scoring zone, or unhorse the other rider outright. Win money and spend it in the garage on armour, engines and lances. It is built for a phone browser and plays at a desk, on an iPad from the home screen, and on a Steam Deck, with touch or a Bluetooth controller (PlayStation, Switch Pro, Xbox).</dd></div>
             <div><dt>What I built</dt><dd>
               <ul>
                 <li>Every blow is decided by physics: the momentum along the lance against the rider&rsquo;s hold. Nothing is scripted.</li>
                 <li>The joust is a parent class. The open modes, Infinite 8 and Journey, inherit its physics, launch and camera and change only what they need to.</li>
                 <li>An autoplay director that plays full laps. It doubles as the QA harness and the camera for the footage on this page.</li>
+                <li>A QA build for outside testers: controller support across the joust, the modes and every menu, checked headless at iPad and Steam Deck sizes, with opt-in play telemetry and in-game notes.</li>
               </ul></dd></div>
             <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
           </dl>
           <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
-          <p class="fine">Built for phones; works on desktop. A build ships only after the automated joust-and-modes test gate passes.</p>
+          <p class="fine">Built for phones; works on desktop, iPad and Steam Deck. A build ships only after the automated joust-and-modes test gate passes. Testing it? <a href="https://github.com/n8cox/jetbike-play#readme">Install, pair a controller, and send notes</a>.</p>
         </div>
         <div class="shots">
           <figure class="wide"><div class="frame"><video src="img/jb-hero.mp4" poster="img/jb-poster.webp" width="960" height="540" controls muted playsinline preload="none" aria-label="About 40 seconds of JetBike Jousting gameplay: the garage, a launch, blows landing, the result screen, Infinite 8 and Journey."></video></div><figcaption>Gameplay, captured December 2026 from the public build. About 40 seconds.</figcaption></figure>
