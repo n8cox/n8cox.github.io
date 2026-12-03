@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Node Driver Demo</title>
-<meta name="description" content="Node Driver browser demo by Nathan Cox: drop in a project file and work through it as an outline of nested bullets with editable status, beside a roster of people and AI.">
+<meta name="description" content="Node Driver browser demo by Nathan Cox: drop in a project file and work through it as an outline of nested bullets, then see how the app's ensemble answers a bullet: one plain sentence, with each model's own answer folded underneath.">
 <link rel="canonical" href="https://n8cox.github.io/node-driver-demo/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -120,6 +120,11 @@ ul.ol ul { list-style: none; margin: 0; padding: 0; }
 .txt.done { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--line); }
 .num { font: 11px var(--mono); color: var(--dim); min-width: 46px; padding-top: 3px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
 .who { font: 10px var(--mono); color: var(--dim); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-top: 3px; flex: none; }
+.who.voice { color: var(--fg); }
+.who.ens { color: var(--hemisphere); border-color: color-mix(in srgb, var(--hemisphere) 45%, var(--line)); }
+.txt.note { color: var(--dim); font-size: 12px; }
+.asking { font: 10px var(--mono); color: var(--accent); margin-top: 4px; flex: none; animation: pulse .7s infinite alternate; }
+.item.try { box-shadow: inset 2px 0 0 var(--accent); }
 [hidden] { display: none !important; }
 .drop {
   position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
@@ -175,7 +180,7 @@ ul.ol ul { list-style: none; margin: 0; padding: 0; }
       <button class="btn primary" id="openBtn" type="button">Open a project file</button>
       <button class="btn" id="sampleBtn" type="button">Load sample</button>
       <button class="btn" id="copyBtn" type="button">Copy as Markdown</button>
-      <button class="btn" id="aiBtn" type="button" aria-disabled="true" title="Coming in the next version">Link your AI</button>
+      <button class="btn" id="aiBtn" type="button" title="Ask the ensemble about the bullet you are on (⌘Enter)">Ask the ensemble</button>
       <input type="file" id="fileIn" hidden accept=".md,.markdown,.txt,.json,.opml,.org,.yaml,.yml,.csv,.js,.ts,.py,.html,.css">
     </div>
   </header>
@@ -195,7 +200,7 @@ ul.ol ul { list-style: none; margin: 0; padding: 0; }
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
-const STORE = 'nd-demo-outline-v1';
+const STORE = 'nd-demo-outline-v2';
 const PHASES = ['new', 'crescent', 'quarter', 'gibbous', 'full', 'done'];
 const PHASE_LABEL = { new: 'Not started', crescent: 'Started', quarter: 'Under way', gibbous: 'Nearly there', full: 'Ready for review', done: 'Done' };
 
@@ -296,32 +301,43 @@ function linearize(name, text) {
 /* ---------- Sample project file (Node Driver's own plan, as Markdown) ---------- */
 const SAMPLE_NAME = 'node-driver/ROADMAP.md';
 const SAMPLE = `# Node Driver
-Standalone working interface for machine-intelligence ensembles.
-## v1 roster (shipped)
-- [x] Identity strip and driver roster
-- [x] Roles: human, hemisphere, connection, motor
-  - [x] Human-first roster order
-  - [x] Role glyphs and colours
-- [x] Lazy expand into activity sub-nodes
-- [x] Driving badge, keyboard focus, refresh on R
-- [x] Adapter seam: SampleAdapter, HttpAdapter stub
-- [x] macOS desktop app (Electron)
-## Browser demo (this page)
-- [x] Run with no install, no keys
+An outliner where you and several AI models work in the same document.
+## Try it: ask the ensemble
+- What should a team check before announcing a launch date?
+## In the app
+- [x] Outline: nested bullets, status, zoom, search, undo
+- [x] Ask the ensemble with Cmd+Enter
+  - [x] Every model installed on your Mac answers
+  - [x] One plain sentence, with each answer folded underneath
+  - [x] Every line says who wrote it, and who could not answer
+- [x] Members found on your Mac: local models, Claude, Grok, an image model
+- [x] The outline is saved on your Mac and updates live when anything else writes to it
+- [x] Cmd+Option+Enter turns a bullet into work on a repository, checked by its own tests
+## This browser demo
+- [x] Runs with no install and no keys
 - [x] Linearize a project file into nested bullets
   - [x] Markdown headings and lists
   - [x] JSON objects and arrays
   - [x] OPML and indented text
-- [x] Status per bullet, drawn as moon phases
+- [x] A pre-written ensemble answer, to show what Cmd+Enter does
 - [x] Copy the outline back out as Markdown
-## Next: work with your own AI
-- Sign in and keep projects between visits
-- Link the AI you already use
-  - Through a connector, so your AI reads and edits the outline
-  - Every change it makes shows who made it
-- Shared H canvas beside the roster
-  - Selection sync both ways
 `;
+
+/* ---------- The ensemble, simulated ----------
+   No model runs in this page. One question has a pre-written answer in the shape
+   the app produces, and the page says so on the answer itself. */
+const TRY_Q = 'What should a team check before announcing a launch date?';
+const CANNED = {
+  [TRY_Q]: {
+    sentence: "Check that the product is really finished and tested, that support, stock and shipping are ready, and that the date doesn't clash with anything you can't move.",
+    agreement: 'both other members approved this wording · drafted by Claude',
+    members: [
+      ['llama3.2:3b', ['Is testing complete, with known bugs fixed or written down?', 'Are stock, shipping and fulfilment ready?', "Does the date clash with a holiday or a competitor's launch?"]],
+      ['Claude', ['Is it finished: does it pass its own acceptance checks, not just the demo?', 'Can support handle the first week: docs, an FAQ, someone on call?', 'If something slips, who decides to move the date, and by when?']],
+      ['Grok', ["List what has to be true on launch day that isn't true today, and give each item an owner.", "Check the date against events you can't move.", 'A slipped date costs more than a later one. Pick the date you can keep.']],
+    ],
+  },
+};
 
 /* ---------- State ---------- */
 let state = load() || { name: SAMPLE_NAME, root: linearize(SAMPLE_NAME, SAMPLE), view: 'tree' };
@@ -371,12 +387,13 @@ function branch(n, path, depth) {
     const linear = state.view === 'linear';
     const kids = has && !c.collapsed ? `<ul role="group">${branch(c, p, depth + 1)}</ul>` : '';
     return `<li role="treeitem" aria-expanded="${has ? !c.collapsed : ''}" data-id="${c.id}">
-      <div class="item${focusId === c.id ? ' focus' : ''}" style="padding-left:${(linear ? 0 : depth * 20) + 10}px">
+      <div class="item${focusId === c.id ? ' focus' : ''}${c.text === TRY_Q && !answered(c) ? ' try' : ''}" style="padding-left:${(linear ? 0 : depth * 20) + 10}px">
         ${linear ? `<span class="num">${p.join('.')}</span>` : ''}
         <button class="caret${has ? '' : ' leaf'}" type="button" data-act="fold" aria-expanded="${!c.collapsed}" aria-label="${c.collapsed ? 'Expand' : 'Collapse'}" tabindex="-1">▼</button>
         <button class="moon" type="button" data-act="phase" title="${PHASE_LABEL[c.status]}: click to advance" aria-label="Status: ${PHASE_LABEL[c.status]}" tabindex="-1">${moonSVG(c.status)}</button>
         <div class="txt ${c.kind}${c.status === 'done' ? ' done' : ''}" contenteditable="plaintext-only" spellcheck="false" data-act="text">${esc(c.text)}</div>
-        ${c.author === 'you' ? '<span class="who">you</span>' : ''}
+        ${c.asking ? '<span class="asking">asking…</span>' : ''}
+        ${chip(c.author)}
       </div>${kids}</li>`;
   }).join('');
 }
@@ -396,14 +413,15 @@ function renderSide() {
         <kbd>↑ ↓</kbd><span>Move between bullets</span>
         <kbd>Ctrl .</kbd><span>Advance status</span>
         <kbd>Ctrl ↑ ↓</kbd><span>Collapse or expand</span>
-        <kbd>Backspace</kbd><span>On an empty bullet, remove it</span></div></section>
-      <section class="soon"><h2>Next: your AI in the outline</h2>
-        <p>The next version adds a sign-in and a connector, so the AI you already use can work in the same outline with you.</p>
-        <ol><li>Sign in and open a project file.</li><li>Link your AI through the connector.</li><li>It reads the bullets, adds and checks off its own, and each change shows who made it.</li></ol></section>
+        <kbd>Backspace</kbd><span>On an empty bullet, remove it</span>
+        <kbd>⌘ Enter</kbd><span>Ask the ensemble</span></div></section>
+      <section class="soon"><h2>Ask the ensemble</h2>
+        <p>In the Node Driver app, ⌘Enter on a bullet asks every model installed on your Mac. One drafts a plain sentence from all the answers, the others approve it or offer better wording, and each model's own answer is folded underneath.</p>
+        <p style="margin-top:6px">No model runs on this page. The first bullet has a pre-written answer to show the shape: put the cursor on it and press ⌘Enter.</p></section>
       <p>Your edits stay in this browser only. Nothing is uploaded.</p>`;
   } else {
     side.innerHTML = `
-      <section><h2>Ensemble roster</h2><p>This is the roster from the open-source Node Driver app, running on its built-in sample data. Each row is one member of a working group of people, AI models, local models and bots.</p></section>
+      <section><h2>Ensemble roster</h2><p>This is the roster from the open-source Node Driver app's built-in sample data. Each row is one member of a working group of people, AI models, local models and bots. On your Mac, the app lists the members it actually finds instead.</p></section>
       <section><h2>Roles</h2><div class="legend">
         <span class="r-human"><span class="glyph">☉</span> human</span><span class="r-hemisphere"><span class="glyph">◐</span> hemisphere</span>
         <span class="r-connection"><span class="glyph">⎔</span> connection</span><span class="r-motor"><span class="glyph">⚙</span> motor</span></div></section>
@@ -436,6 +454,7 @@ surface.addEventListener('keydown', e => {
   const el = e.target; if (el.dataset.act !== 'text') return;
   const id = el.closest('li').dataset.id; const f = find(id); if (!f) return;
   const ctrl = e.ctrlKey || e.metaKey;
+  if (e.key === 'Enter' && ctrl) { e.preventDefault(); ask(f.node); return; }
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     const n = node(''); n.author = 'you';
@@ -503,7 +522,43 @@ $('#copyBtn').onclick = async () => {
     $('#mdOut').select(); toast('Copy was blocked here, so the Markdown is selected above');
   }
 };
-$('#aiBtn').onclick = () => toast('Linking your own AI comes in the next version');
+$('#aiBtn').onclick = () => {
+  const f = focusId && find(focusId);
+  if (f) { ask(f.node); return; }
+  const q = visible().find(n => n.text === TRY_Q);
+  if (q) { focusNode(q.id); ask(q); } else toast('Put the cursor on a bullet, then press ⌘Enter');
+};
+
+/* ---------- Asking ---------- */
+function answered(n) { return n.children.some(c => c.author === 'Ensemble'); }
+function chip(author) {
+  if (!author || author === 'file') return '';
+  if (author === 'demo') return '';
+  if (author === 'Ensemble') return '<span class="who ens">Ensemble</span>';
+  return `<span class="who${author === 'you' ? '' : ' voice'}">${esc(author)}</span>`;
+}
+function ask(n) {
+  const c = CANNED[n.text.trim()];
+  if (!c) { toast(`No model runs on this page. Try ⌘Enter on "${TRY_Q}"`); return; }
+  if (answered(n)) { n.collapsed = false; commit(n.id); toast('Already answered: the answer is under the question'); return; }
+  if (n.asking) return;
+  n.asking = true; renderOutline(); focusNode(n.id);
+  setTimeout(() => {
+    n.asking = false;
+    const head = node(`Ensemble · ${c.sentence}`); head.author = 'Ensemble';
+    const agree = node(c.agreement); agree.author = 'Ensemble';
+    const note = node('Pre-written for this demo. In the app, the models installed on your Mac answer.', 'note'); note.author = 'demo';
+    const work = node('What each member said'); work.author = 'Ensemble'; work.collapsed = true;
+    for (const [who, lines] of c.members) {
+      const m = node(`${who} · ${lines[0]}`); m.author = who;
+      for (const l of lines.slice(1)) { const x = node(l); x.author = who; m.children.push(x); }
+      work.children.push(m);
+    }
+    head.children.push(agree, note, work);
+    n.children.unshift(head); n.collapsed = false;
+    commit(head.id);
+  }, 1100);
+}
 
 let tId; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tId); tId = setTimeout(() => t.hidden = true, 2600); }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
