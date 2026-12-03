@@ -1,10 +1,24 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Node Driver Demo</title>
+<title>Node Driver demo · Nathan Cox</title>
 <meta name="description" content="Node Driver browser demo by Nathan Cox: drop in a project file and work through it as an outline of nested bullets, then see how the app's ensemble answers a bullet: one plain sentence, with each model's own answer folded underneath.">
 <link rel="canonical" href="https://n8cox.github.io/node-driver-demo/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Cox">
+<meta property="og:title" content="Node Driver demo · Nathan Cox">
+<meta property="og:description" content="An outliner where you and several AI models work in the same document. Ask a bullet and the ensemble agrees on one plain sentence, with each model's answer folded underneath.">
+<meta property="og:url" content="https://n8cox.github.io/node-driver-demo/">
+<meta property="og:image" content="https://n8cox.github.io/img/og-node-driver.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node Driver: a question in an outline, answered by the ensemble with one sentence and each model's answer folded underneath.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Node Driver","url":"https://n8cox.github.io/node-driver-demo/","codeRepository":"https://github.com/n8cox/node-driver","programmingLanguage":["TypeScript","JavaScript"],"license":"https://opensource.org/licenses/MIT","creator":{"@type":"Person","name":"Nathan Cox","url":"https://n8cox.github.io/"},"description":"Open-source outliner where you and several AI models work in the same document: ask a bullet and every installed model answers, agreed down to one plain sentence with each answer folded underneath."}
+</script>
 <style>
 /* Layout: one-screen tool. Identity strip on top, tab bar, then the working surface
    (outline or roster) with a slim side panel that folds under on phones.
@@ -47,7 +61,7 @@ button { font: inherit; color: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   background: var(--panel); border-bottom: 1px solid var(--line);
 }
-.product { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.product { margin: 0; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ident { min-width: 0; flex: 1 1 200px; display: flex; gap: 8px; align-items: baseline; overflow: hidden; }
 .ident b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ident span { color: var(--dim); font: 11px var(--mono); white-space: nowrap; }
@@ -174,7 +188,7 @@ ul.ol ul { list-style: none; margin: 0; padding: 0; }
 
 <div class="app">
   <header class="strip">
-    <span class="product">Node Driver</span>
+    <h1 class="product">Node Driver</h1>
     <div class="ident"><b id="projName">Sample project</b><span id="projMeta">demo · runs in your browser</span></div>
     <div class="actions">
       <button class="btn primary" id="openBtn" type="button">Open a project file</button>
