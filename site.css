@@ -544,3 +544,18 @@ nav a { padding-block: 8px; display: inline-block; }
 .proj-photos.n1 figure:first-child img { aspect-ratio: auto; }
 .proj header h3 { font-family: var(--display); font-size: 1.15rem; margin: 6px 0 8px; }
 .page-head .big, .block .big { font-family: var(--display); font-size: 1.3rem; line-height: 1.35; max-width: 60ch; }
+
+/* ai/ page */
+.fit, .methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.fit > div, .methods > div { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: var(--surface, transparent); }
+.fit h3, .methods h3, .catch h3 { font-family: var(--display); font-size: 1.12rem; margin: 0 0 8px; }
+.fit p, .methods p { margin: 0 0 8px; }
+.fit .ask { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px; }
+.catches { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.catch { border: 1px solid var(--line); border-top: 3px solid var(--marker, var(--accent)); border-radius: 8px; padding: 18px 20px; }
+.catch p { margin: 0 0 10px; }
+.catch .rule { background: var(--accent-soft); border-radius: 6px; padding: 10px 12px; margin: 0; font-size: 0.95rem; }
+.prompts { display: grid; gap: 16px; }
+.prompt { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.prompt blockquote { margin: 0; padding: 16px 20px; font-family: var(--mono); font-size: 0.9rem; line-height: 1.55; background: var(--accent-soft); }
+.prompt figcaption { font-family: var(--body); margin-top: 0; opacity: 1; padding: 12px 20px; color: var(--muted); font-size: 0.95rem; }
