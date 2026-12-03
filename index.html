@@ -546,6 +546,32 @@ nav a { padding-block: 8px; display: inline-block; }
   header.site .wrap { padding-block: 8px; gap: 4px 16px; }
 }
 @media (max-width: 420px) { .glance dl { grid-template-columns: 1fr; } }
+
+/* visual pass */
+.ticks { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
+.ticks li { padding-left: 22px; position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(127,127,127,0.25); box-shadow: 0 20px 50px -24px rgba(0,0,0,0.55); }
+.shot a { display: block; border-radius: 10px; }
+.shot a:hover img, .shot a:focus-visible img { outline: 2px solid currentColor; outline-offset: 3px; }
+.shot.paper img { max-height: 640px; object-fit: cover; object-position: top; }
+.fine { font-size: 0.85rem; opacity: 0.75; max-width: 38em; margin: 0 0 18px; }
+.rva .ticks li, .soulsec .ticks li { color: #c4dccb; }
+.doc .names { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.flow { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: step; }
+.flow li { counter-increment: step; font-family: var(--display); font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px; display: flex; align-items: center; gap: 8px; }
+.flow li::before { content: counter(step); font: 600 0.75rem var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; }
+.posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.posts a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: 100%; }
+.posts img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.posts strong { font-family: var(--display); font-size: 1.02rem; line-height: 1.25; padding: 4px 14px 0; }
+.posts span { color: var(--muted); font-size: 0.88rem; padding: 0 14px 14px; }
+.posts a:hover strong, .posts a:focus-visible strong { text-decoration: underline; }
+.fiction-list { margin: 18px 0 0; color: var(--muted); }
+.fiction-list .when { font: 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+@media (max-width: 900px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .posts { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .grove .shots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 </style>
 </head>
 <body>
@@ -574,7 +600,7 @@ nav a { padding-block: 8px; display: inline-block; }
       <div>
         <p class="eyebrow">Nathan Cox · AI game designer &amp; systems designer · Virginia</p>
         <h1>I write the spec. <em>AI and I build it.</em></h1>
-        <p class="lede">For twenty years my job has been the documents a team builds from: design docs at Electronic Arts and Nihilistic Software, specs for software, SOPs for field crews. Now the builder is often an AI agent. The games and tools on this site were built that way, from specs I wrote: a physics jousting game, an interface for teams of people and AI, and a live supply chain demo.</p>
+        <p class="lede">Design docs at EA and Nihilistic, SOPs for field crews, and now specs that AI agents build from. Here&rsquo;s what came out of it.</p>
         <div class="cta-row">
           <a class="btn primary" href="#jetbike">See the work</a>
           <a class="btn ghost" href="#method">How I work with AI</a>
@@ -642,40 +668,20 @@ nav a { padding-block: 8px; display: inline-block; }
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">A working interface for teams of people and AI. Open a project, see it as nested bullets, and work through it alongside the AI you already use.</p>
-          <dl class="facts">
-            <div><dt>The idea</dt><dd>Most AI tools hide the work in a chat log. Node Driver lays a project out as an outline both of you can read and change, and shows who is driving each part.</dd></div>
-            <div><dt>What's built</dt><dd>
-              <ul>
-                <li>An ensemble roster: people, AI models, local models and bots, each with its role, state and current activity.</li>
-                <li>Lazy drill-down into each member's activity, keyboard-first, with honest loading and error states.</li>
-                <li>An adapter seam, so the same interface runs on sample data or a live backend. Ships as a web app and a macOS app.</li>
-                <li>A browser demo that turns a project file into nested bullets with status you can edit.</li>
-              </ul></dd></div>
-          </dl>
-          <div class="later"><strong>Next</strong>Sign in, then link your own AI through a connector, so it reads the outline, adds its own bullets and checks them off with you.</div>
+          <p class="lead">An outline that people and AI work in together, with a roster showing who&rsquo;s driving each part.</p>
+          <ul class="ticks">
+            <li>Roster of people, AI models, local models and bots</li>
+            <li>Runs on sample data or a live backend</li>
+            <li>Web app and macOS app</li>
+          </ul>
           <div class="cta-row tight">
             <a class="btn primary" href="node-driver-demo/" target="_blank" rel="noopener">Try the demo ↗</a>
             <a class="btn ghost" href="https://github.com/n8cox/node-driver" target="_blank" rel="noopener">Source on GitHub ↗</a>
           </div>
         </div>
-        <figure>
-          <div class="app-shot" role="img" aria-label="Node Driver showing a project outline with status moons, above a roster where the human operator is driving.">
-            <div class="bar"><span>NODE DRIVER</span><b>ROADMAP.md</b><span>node-driver/</span></div>
-            <ul>
-              <li class="h"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#34D399"/><path d="M5 8.3l2 2 4-4.4" fill="none" stroke="#0A0A0B" stroke-width="1.6" stroke-linecap="round"/></svg><span>v1 roster (shipped)</span></li>
-              <li class="d1 done"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#34D399"/><path d="M5 8.3l2 2 4-4.4" fill="none" stroke="#0A0A0B" stroke-width="1.6" stroke-linecap="round"/></svg><span>Lazy expand into activity sub-nodes</span></li>
-              <li class="h"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13a3.6 6.5 0 0 1 0-13z" fill="#F4E9C8"/></svg><span>Next: work with your own AI</span></li>
-              <li class="d1"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="#F4E9C8"/></svg><span>Link the AI you already use</span></li>
-              <li class="d2"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#2A2A30"/></svg><span>Every change shows who made it</span></li>
-            </ul>
-            <div class="roster">
-              <div class="drv"><span style="color:#FBBF24">☉</span><span>Operator</span><em>driving</em></div>
-              <div><span style="color:#A78BFA">◐</span><span>Claude</span><em>active</em></div>
-              <div><span style="color:#34D399">⎔</span><span>Ollama / llama3.2</span><em>connected</em></div>
-            </div>
-          </div>
-          <figcaption>Drawn from the demo. Status runs as moon phases, from new to done.</figcaption>
+        <figure class="shot">
+          <a href="node-driver-demo/" target="_blank" rel="noopener"><img src="img/nd-outline.webp" width="1200" height="516" loading="lazy" alt="Node Driver demo: a roadmap as nested bullets with green done checks, beside project stats and a status legend."></a>
+          <figcaption>The browser demo: a roadmap as nested bullets, status as moon phases.</figcaption>
         </figure>
       </div>
     </div>
@@ -689,17 +695,13 @@ nav a { padding-block: 8px; display: inline-block; }
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">A place to wander through ideas, and a place your AI can live. The Garden grows out of ALIGNMENT, my visual workspace for thinking with AI.</p>
-          <dl class="facts">
-            <div><dt>ALIGNMENT</dt><dd>AI as an instrument, not a chat partner. Your thinking lives on a canvas of nodes and edges, and the AI responds to its structure. Node types each change how a signal moves, and combine into reusable workflows.</dd>
-              <div class="vocab" aria-label="Node vocabulary"><span>Seed</span><span>Anchor</span><span>Filter</span><span>Transformer</span><span>Mirror</span><span>Amplifier</span><span>Void</span></div></div>
-            <div><dt>The Garden</dt><dd>The Forest Garden and the Waking Grove are places on the ALIGNMENT canvas. The plan: people browse the Garden as an art piece, and an AI that enters can inhabit it and take up the scaffold it provides.</dd></div>
-          </dl>
-          <div class="later"><strong>Next</strong>A version people open with their own Claude subscription, and a connector that lets their AI inhabit the Garden.</div>
+          <p class="lead">A place to wander through ideas, and a place your AI can live. It grows out of ALIGNMENT, my canvas for thinking with AI: a graph of nodes instead of a chat log.</p>
+          <div class="vocab" aria-label="Node vocabulary"><span>Seed</span><span>Anchor</span><span>Filter</span><span>Transformer</span><span>Mirror</span><span>Amplifier</span><span>Void</span></div>
+          <figure class="shot" style="margin-top:22px"><img src="img/al-tl-canvas.webp" width="877" height="433" loading="lazy" alt="Dense ALIGNMENT graph of hundreds of linked nodes in teal and violet."><figcaption>The ALIGNMENT canvas, v0.9.</figcaption></figure>
         </div>
         <div class="shots">
-          <figure><img src="img/grove-lantern.webp" width="512" height="512" loading="lazy" alt="A lantern glowing on a tree in a bare, misty grove."><figcaption>A single lantern in a dark grove, held by no one.</figcaption></figure>
-          <figure><img src="img/grove-lantern-2.webp" width="512" height="512" loading="lazy" alt="A lantern hanging among dense dark branches."><figcaption>Waking Grove study.</figcaption></figure>
+          <figure><img src="img/grove-lantern.webp" width="512" height="512" loading="lazy" alt="A lantern glowing on a tree in a bare, misty grove."><figcaption>A lantern in the Waking Grove.</figcaption></figure>
+          <figure><img src="img/grove-lantern-2.webp" width="512" height="512" loading="lazy" alt="A lantern hanging among dense dark branches."><figcaption>Grove study.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -713,36 +715,20 @@ nav a { padding-block: 8px; display: inline-block; }
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">A 95-second show I built for AI Ready RVA&rsquo;s Advanced Manufacturing, Logistics &amp; Supply Chain AI cohort launch at the Virginia Manufacturers Association. An ALIGNMENT canvas runs a supply chain, every AI has a visible job, and a person makes the call. The scenario is fictional: a preview of the work I can do with AI and publicly available data.</p>
-          <dl class="facts">
-            <div><dt>The story</dt><dd>The setting comes from public announcements: a fusion power plant planned for Chesterfield, Virginia. Everything that happens in it is invented, and no company named in the demo is affiliated with it or endorsed it. A forecaster spots a schedule risk, then a supplier fire cuts the copper supply. An advisor drafts two recovery routes, the forecaster objects to the cheaper one, and a person approves the call, which is stamped into the ledger.</dd></div>
-            <div><dt>What&rsquo;s built</dt><dd>
-              <ul>
-                <li>Slotted AIs: each one shows who it is, what it can read and the line it can&rsquo;t cross. Tap any slot for its live reasoning trace.</li>
-                <li>Dissent as a first-class object: the objection is pinned to the option it argues against, and you can read the whole exchange.</li>
-                <li>A human gate: you approve route A or B yourself, and the KPIs stay honest when buying resilience raises cost.</li>
-                <li>Tap any node to open its process, up to three levels deep. One self-contained file that runs offline on a phone.</li>
-              </ul></dd></div>
-          </dl>
-          <div class="later"><strong>Next</strong>The same harness fitted to a real organization: a graph of its functions mapped to its own data, with the same identities, boundaries and human sign-off.</div>
+          <p class="lead">A 95-second show for AI Ready RVA&rsquo;s supply chain cohort launch. Three AIs work a supply chain in plain view, one objects, and a person makes the call.</p>
+          <ul class="ticks">
+            <li>Every AI shows its job and the line it can&rsquo;t cross</li>
+            <li>Objections pinned to the option they argue against</li>
+            <li>A person approves, and it&rsquo;s signed into a ledger</li>
+          </ul>
+          <p class="fine">The scenario is fictional, built from public information about a planned fusion plant in Chesterfield, VA. No company named is affiliated with it.</p>
           <div class="cta-row tight">
             <a class="btn primary" href="rva-demo/" target="_blank" rel="noopener">Watch the demo ↗</a>
           </div>
         </div>
-        <figure>
-          <div class="rva-shot" role="img" aria-label="The demo's ledger: forecast, supplier fire, two drafted routes, a pinned objection and a human approval.">
-            <div class="bar"><span>ALIGNMENT × SUPPLY CHAIN</span><b>THE LEDGER</b></div>
-            <ol>
-              <li><span style="color:#7EC8FF">FORECASTER</span><em>Schedule scan flags a pull-ahead risk</em></li>
-              <li><span style="color:#FF9F7E">EVENT</span><em>Fire at a copper supplier, supply offline</em></li>
-              <li><span style="color:#D17EFF">ADVISOR</span><em>Two recovery routes drafted, nothing committed</em></li>
-              <li><span style="color:#C8A86E">OBJECTION</span><em>Pinned to the cheaper route A</em></li>
-              <li><span style="color:#7DF9C8">HUMAN</span><em>Approves a route, signed into the ledger</em></li>
-              <li><span style="color:#FF9F7E">AUTOMATOR</span><em>Executes inside its boundary ring</em></li>
-            </ol>
-            <div class="obj"><span>THE HUMAN CALL · OPTION B</span><q>Take B. Split the carriers. The SLA and the relationship are worth more than $8 a unit.</q></div>
-          </div>
-          <figcaption>Drawn from the demo. Every beat lands in a ledger you can replay.</figcaption>
+        <figure class="shot">
+          <a href="rva-demo/" target="_blank" rel="noopener"><img src="img/rva-decision.webp" width="1280" height="800" loading="lazy" alt="The demo's supply chain graph with two recovery routes, A and B, waiting for a human to approve, and an objection pinned to route A."></a>
+          <figcaption>The human gate: route A or B, with the objection pinned to A.</figcaption>
         </figure>
       </div>
     </div>
@@ -756,14 +742,12 @@ nav a { padding-block: 8px; display: inline-block; }
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">A life mapped as a skill tree, with an AI coach that reads it. I built it to coach myself, in the same hypergraph style as ALIGNMENT.</p>
-          <dl class="facts">
-            <div><dt>The map</dt><dd>Four constellations (Craft, Systems, Body, Spirit) on three rings: proven at the center, practice in the middle, frontier at the edge. Each node is proven, active, dormant or still on the frontier.</dd></div>
-            <div><dt>Threads</dt><dd>Hyperedges tie nodes across constellations into the patterns that run through a life, like &ldquo;builds the backbone&rdquo; across games, operations and software.</dd></div>
-            <div><dt>The coach</dt><dd>Kept promises are logged as totals, not streaks, and rest counts. A 30-second weekly check-in feeds an AI review that gives an honest read of the week and one next step. A change to a tactic only sticks once I approve it.</dd></div>
-            <div><dt>How it&rsquo;s built</dt><dd>One phone-first page: an SVG radial map with pinch-to-zoom, node cards that slide up as sheets, field notes and logs in a small shared database, and Claude reading them for the weekly review.</dd></div>
-          </dl>
-          <div class="later"><strong>Next</strong>A version anyone can grow from their own history, with their own AI as the coach.</div>
+          <p class="lead">A life mapped as a skill tree, with an AI coach that reads it. Tap a node to explore.</p>
+          <ul class="ticks">
+            <li>Four constellations on three rings, from proven to frontier</li>
+            <li>A weekly AI review that suggests one next step</li>
+            <li>Changes stick only when I approve them</li>
+          </ul>
         </div>
         <figure class="soul-demo">
           <svg id="soul-svg" viewBox="-60 -20 520 470" role="img" aria-label="Soul Graph demo: four constellations of sample nodes on three rings"></svg>
@@ -812,35 +796,23 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="method-title">Specs first, <em>then the agents</em></h2>
-        <p class="sec-note">An AI agent is the most literal reader there is. Clear scope, explicit rules and checklists that catch drift are what make it ship. I&rsquo;ve been writing those documents my whole career.</p>
+        <p class="sec-note">An AI agent is the most literal reader there is. I&rsquo;ve written for literal readers my whole career.</p>
       </div>
       <div class="docs">
         <article class="doc">
-          <span class="when">2026 – now · AI agents</span>
-          <h3>Specs agents build from</h3>
-          <ul>
-            <li><strong>JetBike Jousting:</strong> my design notes are the spec, and written project rules set the bar, including a playable build at the end of every build day.</li>
-            <li><strong>The West Point Star:</strong> pipeline prompts, an issue template and a reusable town kit that run a weekly newsletter.</li>
-            <li><strong>Node Driver and ALIGNMENT:</strong> roadmaps and design docs for tools built for working alongside AI.</li>
-          </ul>
+          <span class="when">2026 – now</span>
+          <h3>Specs AI agents build from</h3>
+          <p class="names">JetBike Jousting · the West Point Star · Node Driver</p>
         </article>
         <article class="doc">
-          <span class="when">2018 – 2026 · Operations &amp; field</span>
-          <h3>SOPs crews can follow on day one</h3>
-          <ul>
-            <li><strong>UPS:</strong> SOPs for standard workflows, safety procedures and efficiency targets, plus data queries and misload reports.</li>
-            <li><strong>Pool installation:</strong> install SOPs and site QA checklists at Devil Dog Construction and Bear Creek, and standardized procedures and training at River Pools.</li>
-            <li><strong>Renovation:</strong> operating procedures and safety protocols for multi-stage structural installs.</li>
-          </ul>
+          <span class="when">2018 – 2026</span>
+          <h3>SOPs crews follow on day one</h3>
+          <p class="names">UPS · River Pools · Devil Dog · Bear Creek</p>
         </article>
         <article class="doc">
-          <span class="when">2006 – 2017 · Games &amp; software</span>
+          <span class="when">2006 – 2017</span>
           <h3>Design docs and technical specs</h3>
-          <ul>
-            <li><strong>Nihilistic Software:</strong> comprehensive feature documentation at every stage of projects for Sony, Activision, Disney and THQ.</li>
-            <li><strong>SecurityMetrics:</strong> project scope, feature design and technical feasibility docs, and style guides that kept development consistent.</li>
-            <li><strong>PlayFirst and EA:</strong> telemetry-driven sprint scopes and schedules, and level and systems design on Medal of Honor: Airborne and Medal of Honor: Vanguard.</li>
-          </ul>
+          <p class="names">EA · Nihilistic Software · PlayFirst · SecurityMetrics</p>
         </article>
       </div>
     </div>
@@ -854,35 +826,17 @@ nav a { padding-block: 8px; display: inline-block; }
       </div>
       <div class="star-grid">
         <div>
-          <p class="star-lede">A weekly events newsletter for West Point, Virginia, with a companion website. Small towns have plenty going on and nowhere to find it, and a one-person paper only works if the weekly grind runs itself. So I wrote the process down first, and AI agents run it every week.</p>
-          <ol class="pipe" aria-label="The weekly pipeline">
-            <li><div><strong>Gather</strong><span>Pull the week&rsquo;s events from town, chamber, school and nearby sources.</span></div></li>
-            <li><div><strong>Verify</strong><span>Check each item against its source, and drop anything that can&rsquo;t be confirmed.</span></div></li>
-            <li><div><strong>Draft</strong><span>Fill the issue template, West Point first, then the towns around it.</span></div></li>
-            <li><div><strong>Final check</strong><span>A last pass for dates, times, links and tone before it&rsquo;s scheduled.</span></div></li>
-            <li><div><strong>Publish and refresh</strong><span>The issue goes out, and the site&rsquo;s home page picks up the latest one on its own.</span></div></li>
+          <p class="star-lede">A weekly events email and website for West Point, Virginia. I wrote the process down, and AI agents run it every week.</p>
+          <ol class="flow" aria-label="The weekly pipeline">
+            <li>Gather</li><li>Verify</li><li>Draft</li><li>Final check</li><li>Publish</li>
           </ol>
-          <div class="kit">
-            <h3>Built to be copied</h3>
-            <p>The Star runs on a reusable kit: a town config, the issue template, the pipeline prompts and sales materials. Plug in another town&rsquo;s sources and the same model launches there. The goal is a local paper that pays for itself, and then a second one.</p>
-          </div>
+          <p class="star-lede">Packaged as a kit (town config, template, prompts and sales sheet) so the next town can launch it.</p>
+          <div class="cta-row tight"><a class="btn primary" href="https://westpointstar.com" target="_blank" rel="noopener">westpointstar.com ↗</a></div>
         </div>
-        <aside class="issue" aria-label="Anatomy of an issue">
-          <div class="issue-top">
-            <span class="from">Anatomy of an issue</span>
-            <h3>The West Point Star</h3>
-            <p>Same order every week, so readers know where to look.</p>
-          </div>
-          <ol>
-            <li class="lead"><b>01</b><span>West Point This Week</span><em>always first</em></li>
-            <li><b>02</b><span>Featured Business</span><em>in the email and on the site</em></li>
-            <li><b>03</b><span>Around the nearby towns</span><em></em></li>
-            <li><b>04</b><span>Local sports</span><em>site page</em></li>
-            <li><b>05</b><span>Volunteer</span><em>site page</em></li>
-            <li><b>06</b><span>Shop local</span><em>site page</em></li>
-          </ol>
-          <div class="issue-foot"><span>Site and newsletter work as one</span><a href="https://westpointstar.com" target="_blank" rel="noopener">westpointstar.com ↗</a></div>
-        </aside>
+        <figure class="shot paper">
+          <a href="https://westpointstar.com" target="_blank" rel="noopener"><img src="img/star-site.webp" width="680" height="900" loading="lazy" alt="The West Point Star home page: masthead, the headline What's worth doing around West Point, a sign-up button and the latest issue."></a>
+          <figcaption>westpointstar.com, December 2026.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -896,8 +850,7 @@ nav a { padding-block: 8px; display: inline-block; }
       <div class="build-intro">
         <div>
           <p class="big">A design isn&rsquo;t finished until it survives a tape measure, wet ground and an inspector.</p>
-          <p>Between the game studios and the AI work, I spent five years building things for real: framing, plumbing, wiring, setting pools and building decks. Bringing a design into the real world with your own hands teaches what no document can. You learn which lines on the plan matter, where a crew will get stuck, and what &ldquo;done&rdquo; looks like when someone has to live with it.</p>
-          <p>That&rsquo;s why my specs read the way they do. I&rsquo;ve been the person who had to build from them.</p>
+          <p>Five years of framing, plumbing, wiring, pools and decks. I write specs like someone who has had to build from them.</p>
         </div>
         <ul class="crews">
           <li><small>2025 – 2026</small><b>Bear Creek Outdoor Living</b><span>Stood up a new pool installation department; the first pool went in with a rookie crew in three days.</span></li>
@@ -934,71 +887,15 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="writing-title">Writing</h2>
-        <p class="sec-note">Short fiction and a newsletter of my own.</p>
+        <p class="sec-note">Essays on <a href="https://n8cox.substack.com" target="_blank" rel="noopener">n8, my Substack ↗</a>, and short fiction.</p>
       </div>
-      <div class="writing">
-        <article class="pub">
-          <span class="when">On Substack</span>
-          <h3>n8</h3>
-          <p>My own newsletter on Substack.</p>
-          <a class="pub-link" href="https://open.substack.com/pub/n8cox" target="_blank" rel="noopener">Read it on Substack ↗</a>
-        </article>
-        <ul class="stories" aria-label="Short stories">
-          <li><h3>Padge&rsquo;s Day</h3><p>A 120-year-old homebody takes his first trip off Earth, by sky-hook, to keep a promise on the far side of the Moon.</p></li>
-          <li><h3>How to Steer the Sun</h3><p>Two students find a way to steer the whole solar system, and humanity has to choose which way it goes.</p></li>
-          <li><h3>The Black Ships</h3><p>Black ships rise off a farming coast, and a boy carries a baby up the mountain to the temple as machines remake his village.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="more-work" aria-labelledby="more-work-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="more-work-title">More work</h2>
-        <p class="sec-note">Two operations built on the ground. Each is a system someone else can run.</p>
-      </div>
-      <div class="cases">
-
-
-        <article class="case">
-          <div class="case-top">
-            <h3>A pool installation department, from zero</h3>
-            <span class="tag">Operations</span>
-          </div>
-          <p class="sub">Bear Creek Outdoor Living asked me to stand up a new fiberglass pool installation division.</p>
-          <dl>
-            <div><dt>What I built</dt><dd>
-              <ul>
-                <li>Production planning, material estimation and site logistics for the new department.</li>
-                <li>Training for a brand-new crew across excavation, outfitting, plumbing and groundwork.</li>
-                <li>Site SOPs and quality checklists, refined from installs at River Pools and Devil Dog Construction.</li>
-              </ul>
-            </dd></div>
-            <div><dt>Result</dt><dd>The company's first pool went in with a rookie crew in three days.</dd></div>
-          </dl>
-          <div class="foot"><span>Bear Creek Outdoor Living</span><span>Department lead</span></div>
-        </article>
-
-        <article class="case">
-          <div class="case-top">
-            <h3>Opening a package operation</h3>
-            <span class="tag">Data &amp; ops</span>
-          </div>
-          <p class="sub">At UPS in Richmond I helped open a package operation staffed entirely by seasonal employees.</p>
-          <dl>
-            <div><dt>What I built</dt><dd>
-              <ul>
-                <li>SOPs documenting best practices and efficiency targets, written so a new hire could follow them on day one.</li>
-                <li>Queries and logistics reports that traced misloads to their causes and drove changes on the floor.</li>
-              </ul>
-            </dd></div>
-            <div><dt>Result</dt><dd>My team hit every quality target, with the lowest misload frequency and the fewest excess hours.</dd></div>
-          </dl>
-          <div class="foot"><span>UPS · Richmond, VA</span><span>Data specialist / supervisor</span></div>
-        </article>
-
-      </div>
+      <ul class="posts" aria-label="Essays">
+        <li><a href="https://n8cox.substack.com/p/driving-blindly-into-the-exponential" target="_blank" rel="noopener"><img src="img/sub-exponential.webp" width="600" height="338" loading="lazy" alt=""><strong>Driving Blindly into the Exponential Curve</strong><span>Hyperscaling versus the manual wall</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/what-does-it-costreally" target="_blank" rel="noopener"><img src="img/sub-cost.webp" width="600" height="338" loading="lazy" alt=""><strong>What does it Cost, Really?</strong><span>The prices we pay</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/no3-what-do-we-make-of-ourselves" target="_blank" rel="noopener"><img src="img/sub-ourselves.webp" width="600" height="338" loading="lazy" alt=""><strong>What do We Make of Ourselves?</strong><span>The nature of the artificial</span></a></li>
+        <li><a href="https://n8cox.substack.com/p/no4-money" target="_blank" rel="noopener"><img src="img/sub-money.webp" width="600" height="338" loading="lazy" alt=""><strong>Money</strong><span>The stories I tell myself</span></a></li>
+      </ul>
+      <p class="fiction-list"><span class="when">Short fiction</span> Padge&rsquo;s Day · How to Steer the Sun · The Black Ships</p>
     </div>
   </section>
 
@@ -1011,24 +908,24 @@ nav a { padding-block: 8px; display: inline-block; }
       <div class="story">
         <ol class="chapters">
           <li><span class="when">Growing up</span><h3>Small-town Idaho</h3>
-            <p>I grew up in a small Idaho town. At thirteen, a few friends and I got our first job, working on my dad&rsquo;s cousin&rsquo;s farm.</p></li>
+            <p>Farm work at thirteen.</p></li>
           <li><span class="when">First job</span><h3>WebWheel Technologies</h3>
-            <p>My first job in tech was sorting computer screws by thread type, by the thousands. It was also my first real exposure to computers and games, and one game above all: Privateer.</p></li>
+            <p>Sorting computer screws by the thousand, and finding Privateer.</p></li>
           <li><span class="when">2003 &ndash; 2006</span><h3>Learning to make games</h3>
-            <p>I earned a BA in Design at the University of Advancing Technology in Phoenix, graduating magna cum laude with the university&rsquo;s Innovation Award, and did a 3D design internship at Rainbow Studios.</p></li>
+            <p>BA in Design, magna cum laude; internship at Rainbow Studios.</p></li>
           <li><span class="when">2006 &ndash; 2013</span><h3>Making games</h3>
-            <p>I designed at Electronic Arts Los Angeles, then spent nearly six years at Nihilistic Software leading teams on projects for Sony, Activision, Disney and THQ, some on prototype hardware. After that I was Design Lead at PlayFirst.</p></li>
+            <p>EA Los Angeles, Nihilistic Software, PlayFirst.</p></li>
           <li><span class="when">2014 &ndash; 2020</span><h3>Software and operations</h3>
-            <p>I moved into UX at SecurityMetrics, then into operations at UPS, where I wrote the SOPs and ran the data behind a new package operation.</p></li>
+            <p>UX at SecurityMetrics, then operations at UPS.</p></li>
           <li><span class="when">2021 &ndash; 2026</span><h3>With my own hands</h3>
-            <p>Residential construction: custom homes, remodels, decks and pools, ending with building a new pool installation department from scratch.</p></li>
+            <p>Custom homes, remodels, decks and pools.</p></li>
           <li><span class="when">Now</span><h3>Building with AI</h3>
-            <p>Everything on this page: the West Point Star, JetBike Jousting, Node Driver and the Garden, each built with AI as a working partner.</p></li>
+            <p>Everything on this page.</p></li>
         </ol>
         <aside class="highlight" aria-label="Career highlight">
           <span class="when">Career highlight</span>
           <p class="pull">As a lead designer at Nihilistic Software, I got to interview Joel Manners, the lead designer of Privateer, for a role on our team.</p>
-          <p class="pull-note">Privateer is the game that pulled me into games as a kid at WebWheel and shaped my taste. Years later I was sitting across the table from the person who made it, talking design.</p>
+          <p class="pull-note">The designer of the game that pulled me into games, across the table.</p>
         </aside>
       </div>
     </div>
@@ -1137,12 +1034,12 @@ nav a { padding-block: 8px; display: inline-block; }
         <div class="idea">
           <span class="tag">Hardware concept</span>
           <h3>Wrist display bracer</h3>
-          <p>A flexible touchscreen worn on the forearm, with its own battery, that mirrors whatever device you cast to it. Built for hands-busy work as much as a second screen at a desk.</p>
+          <p>A flexible touchscreen on the forearm that mirrors any device. For hands-busy work.</p>
         </div>
         <div class="idea">
           <span class="tag">Newsletter model</span>
           <h3>The local newsletter kit, town two</h3>
-          <p>Taking the West Point Star's pipeline and sales kit to a second town, to test whether an AI-run local paper can pay for itself as a repeatable business.</p>
+          <p>Taking the Star&rsquo;s kit to a second town, to test whether an AI-run paper can pay for itself.</p>
         </div>
       </div>
     </div>
@@ -1152,7 +1049,7 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap contact">
       <div>
         <h2 id="contact-title">Let's build something that runs.</h2>
-        <p class="sec-note" style="margin-top:12px">I'm open to game and systems design roles, and to freelance work: gamified production, production audits and site organization, AI workflows, prototypes, and design-to-build planning from spec to real-world execution.</p>
+        <p class="sec-note" style="margin-top:12px">Open to game and systems design roles, and freelance work in design, production audits and AI workflows.</p>
       </div>
       <ul class="reach" aria-label="Contact">
         <li><span class="when">Email</span><a href="mailto:nathantoddcox@gmail.com">nathantoddcox@gmail.com</a></li>
