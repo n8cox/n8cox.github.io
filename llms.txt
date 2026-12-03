@@ -29,6 +29,17 @@ Facts in this file match the portfolio at https://n8cox.github.io/ and the resum
 - How a project runs: call, written spec you approve, build with checks, handoff with docs.
 - Contact: nathantoddcox@gmail.com
 
+## Construction work (2021 to 2026)
+
+Full write-up with photos: https://n8cox.github.io/builds/ (dates and towns taken from the photos; clients unnamed).
+
+- Kitchen remodels, April to August 2025, Williamsburg, VA: a wall opened between rooms, cabinets and quartz counters replaced, islands set.
+- Bathroom rebuilds, May to September 2025, West Point and Williamsburg, VA: gutted to studs and subfloor, rebuilt with new plumbing, tile showers, glass, a freestanding tub.
+- Whole-house remodel, September 2025, Williamsburg, VA: kitchen, laundry, interior finish, back-deck roof and front porch, run from a whiteboard checklist with a completion date.
+- Framing a new room, September to October 2022, New Kent, VA.
+- Fiberglass pool installs, 2023 to 2024: Harpers Mill, Midlothian, Disputanta, Moseley, Jamaica, the Middle Peninsula and Richmond, VA. Shells set by crane, excavator and telehandler; equipment pads plumbed and wired.
+- Upper-level deck with stairs, October to November 2024, Bottoms Bridge, VA: framing plan and elevations drawn by hand, then built.
+
 ## How he works with AI
 
 He writes the spec first: clear scope, explicit project rules, and checks that catch drift. AI agents build from it. Good tools make the structure of the work visible, give every AI a clear job and boundary, and leave the final call with a person.
