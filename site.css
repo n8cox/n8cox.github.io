@@ -74,6 +74,7 @@ nav a:hover { color: var(--accent); }
 .eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--accent); }
+.subhead { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--fg); margin: -6px 0 14px; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); }
