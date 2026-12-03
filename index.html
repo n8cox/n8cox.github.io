@@ -23,7 +23,7 @@
 <meta property="profile:first_name" content="Nathan">
 <meta property="profile:last_name" content="Cox">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/jetbike-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/jb-hero-still.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,7 +75,7 @@
       "@type": "ItemList",
       "name": "Selected work",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": "Web browser", "description": "Physics jousting on hover bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development." } },
+        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": "Web browser", "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
         { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Node Driver", "url": "https://n8cox.github.io/#node-driver", "codeRepository": "https://github.com/n8cox/node-driver", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source interface for teams of people and AI: a project as nested bullets both sides can read and change." } },
         { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "AI Ready RVA supply chain demo (fictional scenario)", "url": "https://n8cox.github.io/rva-demo/", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "dateCreated": "2026-07", "description": "A 95-second live demo of an ALIGNMENT canvas running a fictional supply chain, built from publicly available information, with visible AI roles, pinned dissent and a human approval. Not affiliated with any company named." } },
         { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "The West Point Star", "url": "https://westpointstar.com", "description": "A weekly local events newsletter and website run on a documented AI pipeline." } }
@@ -340,13 +340,12 @@ figcaption { font-family: var(--mono); font-size: 0.72rem; margin-top: 8px; opac
 .jb .status { color: var(--jb-teal); }
 .jb .lead { font-size: 1.15rem; margin: 0 0 22px; max-width: 34em; }
 .jb .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.jb .shots figure:nth-child(1) { grid-column: span 6; }
-.jb .shots figure:nth-child(n+2) { grid-column: span 2; }
-.jb .shots figure:nth-child(n+2) .frame img { aspect-ratio: 1 / 1; object-fit: cover; }
-.jb .shots .frame { border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
-.jb .shots figure:nth-child(4) .frame img { object-fit: contain; background: #fff; }
+.jb .shots figure.phone { grid-column: span 2; }
+.jb .shots .frame { border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #111; }
 .jb .shots figure.wide { grid-column: span 6; }
-.jb .shots figure.wide .frame img { aspect-ratio: auto; object-fit: cover; }
+.jb .shots video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; }
+.jb .shots figure.phone img { aspect-ratio: 9 / 16; object-fit: cover; }
+.jb .fine { color: #5C5248; }
 .jb .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .jb .chips span { font-family: var(--mono); font-size: 0.72rem; border: 2px solid var(--ink); border-radius: 4px; padding: 1px 8px; background: #fff; }
 .jb .later { margin-top: 22px; }
@@ -610,8 +609,8 @@ nav a { padding-block: 8px; display: inline-block; }
         </div>
       </div>
       <figure class="hero-shot">
-        <div class="frame"><img src="img/jetbike-hero.webp" width="768" height="512" fetchpriority="high" alt="Comic-style concept art of an orange and teal jet bike in flight above red rock, exhaust flaring behind it."></div>
-        <figcaption>Now building: JetBike Jousting. Concept art.</figcaption>
+        <div class="frame"><img src="img/jb-hero-still.webp" width="768" height="432" fetchpriority="high" alt="JetBike Jousting gameplay: a rider in armour charges down the lane, lance couched, with the BRACE meter reading GOOD at 106 mph."></div>
+        <figcaption>Now building: JetBike Jousting. <a href="https://n8cox.github.io/jetbike-play/">Play it in your browser</a>.</figcaption>
       </figure>
     </div>
   </section>
@@ -632,31 +631,34 @@ nav a { padding-block: 8px; display: inline-block; }
     <div class="wrap">
       <div class="show-head">
         <h2 id="jb-title">JetBike <span>Jousting</span></h2>
-        <span class="status"><i></i>In development · playable locally</span>
+        <span class="status"><i></i>In development · playable in your browser</span>
       </div>
       <div class="show-grid">
         <div>
-          <p class="lead">Jousting on hover bikes. A physics game with the feel of an arcade hover racer and the look of an inked comic book.</p>
+          <p class="lead">Jousting on jet bikes. Two riders charge, lances couched, and physics decides who stays in the saddle. It has the feel of an arcade racer and the look of an inked comic book.</p>
           <dl class="facts">
-            <div><dt>The game</dt><dd>Riders charge each other on hover bikes and try to land the hit. It is built web-first, so it plays in a phone browser as well as at a desk.</dd></div>
+            <div><dt>The game</dt><dd>Three passes per joust. Land the lance on a scoring zone, or unhorse the other rider outright. Win money and spend it in the garage on armour, engines and lances. It is built for a phone browser and plays at a desk too.</dd></div>
             <div><dt>What I built</dt><dd>
               <ul>
-                <li>Game design from my original 2019 design notes, now turned into a working build.</li>
-                <li>Four riders (KESS, VANCE, MIRA and RONIN), each a rigged 3D character seated on the bike, and eight bike designs.</li>
-                <li>A concept pipeline: art generated locally, picked in an in-game gear screen, then built into 3D bikes.</li>
-                <li>A studio rule: every build day ends with a playable build.</li>
+                <li>Every blow is decided by physics: the momentum along the lance against the rider&rsquo;s hold. Nothing is scripted.</li>
+                <li>The joust is a parent class. The open modes, Infinite 8 and Journey, inherit its physics, launch and camera and change only what they need to.</li>
+                <li>An art pipeline from concept to Hunyuan3D to paint. Every gear slot is modelled from approved concept art.</li>
+                <li>An autoplay director that plays full laps. It doubles as the QA harness and the camera for the footage on this page.</li>
+                <li>Game design from notes I wrote in 2019, built in 2026 with AI coding agents working from my specs.</li>
               </ul></dd></div>
-            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
           </dl>
-          <span class="play" aria-disabled="true" role="link">Play in the browser · coming soon</span>
-          <div class="later"><strong>Next</strong>A public playable build in the browser, released only when the game&rsquo;s automated test gate passes.</div>
+          <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
+          <p class="fine">Built for phones; works on desktop. A build ships only after the automated joust-and-modes test gate passes.</p>
         </div>
         <div class="shots">
-          <figure><div class="frame"><img src="img/jetbike-sheet.webp" width="1024" height="576" loading="lazy" alt="Concept sheet showing four orange and teal jet bike variants from the side."></div><figcaption>Bike concept sheet, side views.</figcaption></figure>
-          <figure><div class="frame"><img src="img/jetbike-heavy.webp" width="768" height="512" loading="lazy" alt="Yellow and teal armored heavy bike concept with alternate angles."></div><figcaption>Heavy hull study.</figcaption></figure>
-          <figure><div class="frame"><img src="img/arena-mesa.webp" width="768" height="512" loading="lazy" alt="Red sandstone mesa with stepped ledges."></div><figcaption>Arena rock, red sandstone mesa.</figcaption></figure>
-          <figure><div class="frame"><img src="img/arena-pylon.webp" width="512" height="768" loading="lazy" alt="Tall steel energy pylon with glowing red emitters."></div><figcaption>Arena prop, energy pylon.</figcaption></figure>
-          <figure class="wide"><div class="frame"><img src="img/jetbike-build-jul.webp" width="1095" height="664" loading="lazy" alt="Early debug build of JetBike Jousting: a rider on a jet bike speeds down a long teal track toward an orange sunset horizon."></div><figcaption>A running debug build, July 2026. Phone capture of the screen.</figcaption></figure>
+          <figure class="wide"><div class="frame"><video src="img/jb-hero.mp4" poster="img/jb-poster.webp" width="960" height="540" controls muted playsinline preload="none" aria-label="About 40 seconds of JetBike Jousting gameplay: the garage, a launch, blows landing, the result screen, Infinite 8 and Journey."></video></div><figcaption>Gameplay, captured December 2026 from the public build. About 40 seconds.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-charge.webp" width="432" height="768" loading="lazy" alt="Rider charging down the lane at 106 mph with the BRACE meter reading GOOD."></div><figcaption>The charge.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-contact.webp" width="432" height="768" loading="lazy" alt="Lance contact: TORSO +2, you're out of the saddle."></div><figcaption>Contact: a torso hit.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-result.webp" width="432" height="768" loading="lazy" alt="Result screen: Unhorsed, 4 to 3 on points, with Fit Gear, Garage and Joust buttons."></div><figcaption>The result.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-garage.webp" width="432" height="768" loading="lazy" alt="The Armourer: a rider on the stand with gear slots and armour for sale."></div><figcaption>The garage.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-infinite8.webp" width="432" height="768" loading="lazy" alt="Infinite 8 mode: a blow lands on a figure-eight course, score 11 to 14."></div><figcaption>Infinite 8 mode.</figcaption></figure>
+          <figure class="phone"><div class="frame"><img src="img/jb-journey.webp" width="432" height="768" loading="lazy" alt="Journey mode: a challenge rider on the Basalt Fields at sunset."></div><figcaption>Journey mode.</figcaption></figure>
         </div>
       </div>
     </div>
