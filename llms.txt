@@ -1,6 +1,6 @@
 # Nathan Cox
 
-> Game and systems designer in West Point, Virginia. A decade in game development (2003 to 2013: university projects, a Rainbow Studios internship, Tulga Games, then Electronic Arts, Nihilistic Software and PlayFirst) and 20 years of writing the design docs, technical specs and SOPs that teams build from. He now builds games and tools with AI agents (Claude Code) working from specs he writes. Open to game and systems design roles and to freelance work.
+> Game and systems designer in West Point, Virginia. A decade in game development (2003 to 2013: university projects, a Rainbow Studios internship, Tulga Games, then Electronic Arts, Nihilistic Software and PlayFirst) and 20 years of writing the design docs, technical specs and SOPs that teams build from. He now builds games and tools with AI agents (Claude Code) working from specs he writes. Looking for freelance and consulting projects that bring AI into real-world work, and open to game and systems design roles.
 
 Facts in this file match the portfolio at https://n8cox.github.io/ and the resume at https://n8cox.github.io/resume.pdf.
 
@@ -22,12 +22,15 @@ Facts in this file match the portfolio at https://n8cox.github.io/ and the resum
 - [The West Point Star](https://westpointstar.com): a weekly local events newsletter and website run on a documented AI pipeline (gather, verify, draft, final check, publish), packaged as a kit another town can reuse.
 - Founder, Virginia Construction Technology LLC (June 2026 to present): consulting in game and systems design, production audits and AI workflows.
 
-## Work with him (freelance, via Virginia Construction Technology LLC)
+## Work with him (freelance and consulting, via Virginia Construction Technology LLC)
 
-- Game and systems design: mechanics, progression and economies written as docs a team or an AI agent can build from, with a playable prototype.
-- AI workflows that run: a recurring job written down as a spec and run by AI agents, with a person checking the output (example: the West Point Star, every Thursday).
-- Production audits: for studios and field crews, where the hours go, where handoffs break, and the SOPs that fix it.
-- How a project runs: call, written spec you approve, build with checks, handoff with docs.
+He is looking for projects that bring AI into real-world work: the crews, shops and job sites where plans meet people. The games and AI tools show he can build it; five years running remodels, pools and decks show he knows where it has to hold up. Each project starts small enough to judge on real work.
+
+- Paper to system: the board, binder or spreadsheet a crew already runs on, written as a spec and built with AI, with the crew lead checking every output. Starts with one sheet and one crew.
+- Spec-to-app builds: internal tools, portals and AI features built with AI agents from a spec he writes and the client approves; open to subcontracting for agencies and studios. Starts with one feature.
+- Playable training and business games: training a crew will finish and trade-show games people line up for. Starts with a short design doc and one playable loop.
+- Production audits: where a crew's hours go and where handoffs break, the SOPs that fix it, and which steps AI can take over. Starts with a walk-through of one job.
+- How a project runs: show him the paper, a written spec you approve, a pilot on a real job, handoff with docs.
 - Contact: nathantoddcox@gmail.com
 
 ## Construction work (2021 to 2026)
