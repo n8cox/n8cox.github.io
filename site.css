@@ -623,3 +623,30 @@ nav a { padding-block: 8px; display: inline-block; }
 .jb .u-row img { height: 300px; width: auto; max-width: none; flex: 0 1 auto; min-width: 0; object-fit: cover; border: 3px solid var(--ink); border-radius: 8px; background: #111; }
 @media (max-width: 700px) { .jb .screens .s-pair { grid-template-columns: 1fr; } .jb .u-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .jb .u-row img { height: 260px; scroll-snap-align: start; flex: 0 0 auto; } }
 .hero-shot { max-width: 560px; }
+
+/* JBJ: why it leads */
+.jb .why { font-family: var(--mono); font-size: 0.85rem; line-height: 1.5; background: #FFF8EC; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 14px; margin: 0 0 18px; max-width: 46em; }
+
+/* More AI at work: the two real-world deployments lead wide, the three tools share the row below */
+.more { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.more > li { grid-column: span 2; }
+.more > li:nth-child(-n+2) { grid-column: span 3; }
+.more > li:nth-child(-n+2) img { aspect-ratio: 16 / 8; }
+.more > li:nth-child(-n+2) strong { font-size: 1.22rem; }
+@media (max-width: 620px) { .more { grid-template-columns: 1fr; } .more > li, .more > li:nth-child(-n+2) { grid-column: auto; } }
+/* Upright strip fills the column edge to edge on desktop */
+@media (min-width: 701px) { .jb .u-row img { flex: var(--g) 1 0; width: 0; height: auto; aspect-ratio: var(--r); } }
+
+/* How I work: principles */
+.principles { list-style: none; counter-reset: pr; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.principles li { counter-increment: pr; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 16px; }
+.principles h3 { font-family: var(--display); font-size: 1.15rem; line-height: 1.25; margin: 0 0 8px; }
+.principles h3::before { content: "0" counter(pr); display: block; font: 600 0.72rem var(--mono); letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; }
+.principles p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+.principles .proof { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--line); font: 0.74rem var(--mono); letter-spacing: 0.04em; color: var(--fg); }
+@media (max-width: 900px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .principles { grid-template-columns: 1fr; } }
+/* Services: the big build leads full width */
+.docs.four .doc.whole { grid-column: 1 / -1; border-top-width: 4px; }
+.docs.four .doc.whole h3 { font-size: 1.5rem; }
+.docs.four .doc.whole p:not(.for):not(.names) { max-width: 78ch; }
