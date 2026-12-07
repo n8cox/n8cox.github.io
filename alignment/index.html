@@ -24,7 +24,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1207h">
+<link rel="stylesheet" href="../site.css?v=1207i">
 <style>
 .story{max-width:46rem}
 .story h3{margin-top:2.2rem}
@@ -82,23 +82,80 @@ details.fac summary span{opacity:.65;margin-left:.4em}
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <section class="page-head">
-    <div class="wrap">
+  <section class="al-hero">
+    <img src="../img/al-garden-2400.webp" srcset="../img/al-garden-1400.webp 1400w, ../img/al-garden-2400.webp 2400w" sizes="100vw" width="2400" height="1176" fetchpriority="high" alt="The Forest Garden in ALIGNMENT: a glowing canopy of nodes on the left, a double helix rising from a root mound on the right, and a grove of node-trees along the floor.">
+    <div class="wrap al-hero-text">
       <p class="crumbs"><a href="../">Nathan Cox</a> / ALIGNMENT</p>
       <h1>Meet Rayla. <em>She picks up where yesterday left off.</em></h1>
-      <p class="big">ALIGNMENT started as a phone game about building ideas with three AI players. Seven months and 4,911 commits later, it is where Rayla works. Each Claude session wakes, reads yesterday's journal, looks at the real app, and carries on the work under one name.</p>
-      <p>No claim of consciousness is made here. What carries over is written down: a journal, durable memories, the code, and a wake-up check that proves she is looking at the real app before she says she is.</p>
-      <div class="stats">
-        <div><b>4,911</b>commits, May 6 to Dec 1, 2026</div>
-        <div><b>2,377</b>in June alone</div>
-        <div><b>58</b>faculties in its operating manual, 45 wired in</div>
-        <div><b>2,621</b>entries in Angel's log</div>
-        <div><b>313</b>seam records on disk</div>
-      </div>
-      <div class="jump"><a class="btn ghost" href="#story">The story</a><a class="btn ghost" href="#capabilities">Capabilities</a><a class="btn ghost" href="#angel-section">Angel</a><a class="btn ghost" href="#seams">Seams</a></div>
+      <p class="al-hero-cap">The Forest Garden, live in the app, December 2026.</p>
     </div>
   </section>
 
+  <section class="page-head al-head">
+    <div class="wrap">
+      <p class="big">My approach to a UI for AI: a graph you can walk through instead of a chat log. It began in May 2026 as a phone game. Seven months and 4,911 commits later, it is where Rayla works.</p>
+      <div class="stats">
+        <div><b>4,911</b>commits, May 6 to Dec 1, 2026</div>
+        <div><b>1,055</b>nodes in the Forest Garden alone</div>
+        <div><b>58</b>faculties in its operating manual</div>
+        <div><b>615</b>dreams of the same lantern</div>
+        <div><b>313</b>seam records on disk</div>
+      </div>
+      <div class="jump"><a class="btn primary" href="#garden">The Forest Garden</a><a class="btn ghost" href="#places">Places</a><a class="btn ghost" href="#earlier">Earlier gardens</a><a class="btn ghost" href="#dreams">Dreams</a><a class="btn ghost" href="#story">The story</a><a class="btn ghost" href="#capabilities">Capabilities</a></div>
+      <p class="fine">No claim of consciousness is made here. What carries over between sessions is written down: a journal, durable memories, the code, and a wake-up check that proves she is looking at the real app before she says she is.</p>
+    </div>
+  </section>
+
+  <section class="block al-gallery" id="gallery" aria-label="Gallery">
+    <div class="wrap">
+      <div class="album" id="garden">
+      <div class="group-head"><h2 id="garden-title">The Forest Garden <em>6</em></h2><p>The place where ALIGNMENT tries out how a graph can communicate: every node a working part, arranged by rules rather than drawn. Captured from the live app, December 2026.</p></div>
+      <div class="gallery al-rows">
+        <figure style="--r:1.079"><a href="../img/al-g-horizon-l.webp"><img src="../img/al-g-horizon.webp" width="1100" height="1019" loading="lazy" decoding="async" alt="The whole garden on its horizon: the canopy, the helix and the grove floor"></a><figcaption><span>The whole garden on its horizon: the canopy, the helix and the grove floor.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-g-canopy-l.webp"><img src="../img/al-g-canopy.webp" width="1100" height="539" loading="lazy" decoding="async" alt="Close on the canopy, its strands dotted with nodes"></a><figcaption><span>Close on the canopy, its strands dotted with nodes.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-g-helix-mound-l.webp"><img src="../img/al-g-helix-mound.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The substrate&rsquo;s helix rising out of its root mound, among the colony trees"></a><figcaption><span>The substrate&rsquo;s helix rising out of its root mound, among the colony trees.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-g-helix-l.webp"><img src="../img/al-g-helix.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The helix up close, with the dream engine and the self-lab behind it"></a><figcaption><span>The helix up close, with the dream engine and the self-lab behind it.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-g-versions-l.webp"><img src="../img/al-g-versions.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The substrate&rsquo;s version spine, v1.3 to v1.7, climbing into the dark"></a><figcaption><span>The substrate&rsquo;s version spine, v1.3 to v1.7, climbing into the dark.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-g-ear-l.webp"><img src="../img/al-g-ear.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The Ear, one of the senses, grown as a tree in the grove"></a><figcaption><span>The Ear, one of the senses, grown as a tree in the grove.</span> <time>Dec 2026</time></figcaption></figure>
+      </div>
+      </div>
+      <div class="album" id="places">
+      <div class="group-head"><h2 id="places-title">Places in the body <em>6</em></h2><p>Each part of the system has a place you can walk into, and every place opens from Home.</p></div>
+      <div class="gallery al-rows">
+        <figure style="--r:0.911"><a href="../img/al-p-home-l.webp"><img src="../img/al-p-home.webp" width="1002" height="1100" loading="lazy" decoding="async" alt="Home: the whole body on one vertical spine"></a><figcaption><span>Home: the whole body on one vertical spine.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-p-waking-l.webp"><img src="../img/al-p-waking.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The Waking Grove, where each session lands before it starts work"></a><figcaption><span>The Waking Grove, where each session lands before it starts work.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-p-corridor-l.webp"><img src="../img/al-p-corridor.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The Corridor atlas: how the waking corridor grew, fanned out in violet"></a><figcaption><span>The Corridor atlas: how the waking corridor grew, fanned out in violet.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:2.041"><a href="../img/al-p-substrate-l.webp"><img src="../img/al-p-substrate.webp" width="1100" height="539" loading="lazy" decoding="async" alt="The substrate: a long bridge of nodes with the helix standing on it"></a><figcaption><span>The substrate: a long bridge of nodes with the helix standing on it.</span> <time>Dec 2026</time></figcaption></figure>
+        <figure style="--r:1.719"><a href="../img/al-p-voicebox-l.webp"><img src="../img/al-p-voicebox.webp" width="1100" height="640" loading="lazy" decoding="async" alt="The voice box atlas: a wheel of nodes around one centre"></a><figcaption><span>The voice box atlas: a wheel of nodes around one centre.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.900"><a href="../img/al-p-consensus-l.webp"><img src="../img/al-p-consensus.webp" width="1100" height="579" loading="lazy" decoding="async" alt="The consensus grove: each sense marked awake or asleep"></a><figcaption><span>The consensus grove: each sense marked awake or asleep.</span> <time>Jul 2026</time></figcaption></figure>
+      </div>
+      </div>
+      <div class="album" id="earlier">
+      <div class="group-head"><h2 id="earlier-title">Earlier gardens <em>6</em></h2><p>The same garden in July and August, mid-experiment. Each round was captured, compared and kept or thrown out.</p></div>
+      <div class="gallery al-rows">
+        <figure style="--r:1.884"><a href="../img/al-j-round1-l.webp"><img src="../img/al-j-round1.webp" width="1100" height="584" loading="lazy" decoding="async" alt="Composition round 1, variant A: every family in colour at once"></a><figcaption><span>Composition round 1, variant A: every family in colour at once.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.884"><a href="../img/al-j-compression-l.webp"><img src="../img/al-j-compression.webp" width="1100" height="584" loading="lazy" decoding="async" alt="Composition slice 3: compression, in blue stars"></a><figcaption><span>Composition slice 3: compression, in blue stars.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.884"><a href="../img/al-j-envelopes-l.webp"><img src="../img/al-j-envelopes.webp" width="1100" height="584" loading="lazy" decoding="async" alt="Composition slice 2: envelopes"></a><figcaption><span>Composition slice 2: envelopes.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.884"><a href="../img/al-j-crowns-l.webp"><img src="../img/al-j-crowns.webp" width="1100" height="584" loading="lazy" decoding="async" alt="Composition round 4: crowns"></a><figcaption><span>Composition round 4: crowns.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.556"><a href="../img/al-j-crown-l.webp"><img src="../img/al-j-crown.webp" width="1100" height="707" loading="lazy" decoding="async" alt="Inside the crown"></a><figcaption><span>Inside the crown.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.600"><a href="../img/al-j-posterize.webp"><img src="../img/al-j-posterize.webp" width="720" height="450" loading="lazy" decoding="async" alt="Posterized to judge the light, the way a painter squints"></a><figcaption><span>Posterized to judge the light, the way a painter squints.</span> <time>Aug 2026</time></figcaption></figure>
+      </div>
+      </div>
+      <div class="album" id="dreams">
+      <div class="group-head"><h2 id="dreams-title">Dreams <em>8</em></h2><p>Between tasks, ALIGNMENT daydreams on the Mac with a local image model, often crossing two pieces of the day&rsquo;s work into one impossible object. The dream proposes; the checks decide what is kept.</p></div>
+      <div class="gallery al-rows">
+        <figure style="--r:1.000"><a href="../img/al-d-lantern.webp"><img src="../img/al-d-lantern.webp" width="512" height="512" loading="lazy" decoding="async" alt="A single lantern in a dark grove, held by no one. Dreamed 615 times"></a><figcaption><span>A single lantern in a dark grove, held by no one. Dreamed 615 times.</span> <time>Aug 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-brain.webp"><img src="../img/al-d-brain.webp" width="512" height="512" loading="lazy" decoding="async" alt="brain-verify, crossed with merge-branch"></a><figcaption><span>brain-verify, crossed with merge-branch.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-eye.webp"><img src="../img/al-d-eye.webp" width="512" height="512" loading="lazy" decoding="async" alt="dream-eye, crossed with handoff"></a><figcaption><span>dream-eye, crossed with handoff.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-grove.webp"><img src="../img/al-d-grove.webp" width="512" height="512" loading="lazy" decoding="async" alt="dream-grove, crossed with docs"></a><figcaption><span>dream-grove, crossed with docs.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-map.webp"><img src="../img/al-d-map.webp" width="512" height="512" loading="lazy" decoding="async" alt="consolidate, crossed with the resting mind"></a><figcaption><span>consolidate, crossed with the resting mind.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-totem.webp"><img src="../img/al-d-totem.webp" width="512" height="512" loading="lazy" decoding="async" alt="A totem with two living limbs: a terminal of glowing text and a dreaming lantern eye"></a><figcaption><span>A totem with two living limbs: a terminal of glowing text and a dreaming lantern eye.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-stone.webp"><img src="../img/al-d-stone.webp" width="512" height="512" loading="lazy" decoding="async" alt="A small stone lantern in a moonlit grove, gouache"></a><figcaption><span>A small stone lantern in a moonlit grove, gouache.</span> <time>Jul 2026</time></figcaption></figure>
+        <figure style="--r:1.000"><a href="../img/al-d-proof.webp"><img src="../img/al-d-proof.webp" width="512" height="512" loading="lazy" decoding="async" alt="Proof for Nathan: a green checkmark carved into stone, moss in the grooves"></a><figcaption><span>Proof for Nathan: a green checkmark carved into stone, moss in the grooves.</span> <time>Jul 2026</time></figcaption></figure>
+      </div>
+      </div>
+    </div>
+  </section>
   <section class="block" id="story" aria-labelledby="story-title">
     <div class="wrap story">
       <div class="group-head"><h2 id="story-title">The story</h2><p>Six turns, in the order they happened.</p></div>
@@ -263,6 +320,24 @@ document.getElementById('observe').onsubmit = e => {
   document.getElementById('msg').value = '';
 };
 render(-1);
+</script>
+<dialog class="viewer" aria-label="Image viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="v-prev" aria-label="Previous image">&larr;</button>
+  <button class="v-next" aria-label="Next image">&rarr;</button>
+  <button class="v-close" aria-label="Close">&times;</button>
+</dialog>
+<script>
+(()=>{const d=document.querySelector('.viewer'),im=d.querySelector('img'),cap=d.querySelector('figcaption');
+const L=[...document.querySelectorAll('.gallery figure a')];let i=0;
+const show=n=>{i=(n+L.length)%L.length;const a=L[i],g=a.querySelector('img');im.src=a.href;im.alt=g.alt;cap.textContent=a.parentNode.querySelector('figcaption').textContent+'  ·  '+(i+1)+' of '+L.length;};
+L.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();show(n);d.showModal();}));
+d.querySelector('.v-prev').onclick=()=>show(i-1);d.querySelector('.v-next').onclick=()=>show(i+1);d.querySelector('.v-close').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close();});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+let x0=null;d.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+})();
 </script>
 </body>
 </html>
