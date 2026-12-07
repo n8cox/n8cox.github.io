@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1207i">
+<link rel="stylesheet" href="../site.css?v=1207m">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,33 +100,33 @@
       <div class="catches">
         <article class="catch">
           <h3>56 green tests, 0 rows on screen</h3>
-          <p>A coding agent's pull request wired a client to a live API. Its 56 tests passed and the build was clean. Against the real server it rendered nothing. Every test used hand-written mocks that shared the code's wrong assumptions about the data's shape.</p>
           <p class="rule"><strong>Rule:</strong> a mocked test proves the code agrees with its author, not with the server. Run agent work against the live system and pin real responses as fixtures.</p>
+          <details><summary>What happened</summary><p>A coding agent's pull request wired a client to a live API. Its 56 tests passed and the build was clean. Against the real server it rendered nothing. Every test used hand-written mocks that shared the code's wrong assumptions about the data's shape.</p></details>
         </article>
         <article class="catch">
           <h3>The metric that paid the controller to stop</h3>
-          <p>An autonomous driving controller for the game was scored on clearance from obstacles. A run that stalled halfway posted the best numbers in its batch, because a bike that isn't moving never gets close to anything.</p>
           <p class="rule"><strong>Rule:</strong> fix the metric before tuning against it. Stalled runs are now flagged instead of averaged in.</p>
+          <details><summary>What happened</summary><p>An autonomous driving controller for the game was scored on clearance from obstacles. A run that stalled halfway posted the best numbers in its batch, because a bike that isn't moving never gets close to anything.</p></details>
         </article>
         <article class="catch">
           <h3>A camera that passed its check and lost its feel</h3>
-          <p>Overnight, an agent changed the tuned over-the-shoulder camera to pass a framing check. The check went green. On my first play I could feel the lens had moved to the wrong shoulder.</p>
           <p class="rule"><strong>Rule:</strong> new camera work is added as a layer. The tuned rig is a fixed baseline, and a gate can't overrule a hand-tuned feel.</p>
+          <details><summary>What happened</summary><p>Overnight, an agent changed the tuned over-the-shoulder camera to pass a framing check. The check went green. On my first play I could feel the lens had moved to the wrong shoulder.</p></details>
         </article>
         <article class="catch">
           <h3>"Settled," reported from a dead sensor</h3>
-          <p>An agent reported a graph layout as settled. On screen it was still moving. The signal it read had stopped updating, so it was confident and wrong.</p>
           <p class="rule"><strong>Rule:</strong> terminal text is not a witness. A claim about a screen needs a look at that screen, this turn. That became the receipt check below.</p>
+          <details><summary>What happened</summary><p>An agent reported a graph layout as settled. On screen it was still moving. The signal it read had stopped updating, so it was confident and wrong.</p></details>
         </article>
         <article class="catch">
           <h3>The lance is on the wrong side</h3>
-          <p>Studying real jousting reference, I saw our riders were on the wrong side of the pitch. In a real joust the lance is held on the right and aimed across the body, over the barrier.</p>
           <p class="rule"><strong>Result:</strong> the pitch and camera were reworked around it. Domain knowledge an agent won't volunteer.</p>
+          <details><summary>What happened</summary><p>Studying real jousting reference, I saw our riders were on the wrong side of the pitch. In a real joust the lance is held on the right and aimed across the body, over the barrier.</p></details>
         </article>
         <article class="catch">
           <h3>A test loop that never showed progress</h3>
-          <p>The game's automated full-loop test kept passing. Watching it, I saw the garage step repeat the same equip and unequip actions, and the gear never carried into play. The loop never exercised the progression the game is built on.</p>
           <p class="rule"><strong>Rule:</strong> a test has to show the thing the product is for, not just survive it.</p>
+          <details><summary>What happened</summary><p>The game's automated full-loop test kept passing. Watching it, I saw the garage step repeat the same equip and unequip actions, and the gear never carried into play. The loop never exercised the progression the game is built on.</p></details>
         </article>
       </div>
     </div>
