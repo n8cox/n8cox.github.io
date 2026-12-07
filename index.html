@@ -23,7 +23,7 @@
 <meta property="profile:first_name" content="Nathan">
 <meta property="profile:last_name" content="Cox">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/jb-hero-still.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/jb-ctl-hero.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +105,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1207d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,8 +142,8 @@
         </div>
       </div>
       <figure class="hero-shot">
-        <div class="frame"><img src="img/jb-hero-still.webp" width="768" height="432" fetchpriority="high" alt="JetBike Jousting gameplay: a rider in armour charges down the lane, lance couched, with the BRACE meter reading GOOD at 106 mph."></div>
-        <figcaption>Now building: JetBike Jousting. <a href="https://n8cox.github.io/jetbike-play/">Play it in your browser</a>.</figcaption>
+        <div class="frame"><img src="img/jb-ctl-hero.webp" width="1280" height="720" fetchpriority="high" alt="JetBike Jousting, widescreen with a controller: the lance lands on the rival in a burst of sparks, with the ZL couch and ZR boost prompts of a Switch Pro Controller on screen."></div>
+        <figcaption>Now building: JetBike Jousting, played with a controller. <a href="https://n8cox.github.io/jetbike-play/">Play it in your browser</a>.</figcaption>
       </figure>
     </div>
   </section>
@@ -164,19 +164,19 @@
     <div class="wrap">
       <div class="show-head">
         <h2 id="jb-title">JetBike <span>Jousting</span></h2>
-        <span class="status"><i></i>In development · playable in your browser, on iPad and on Steam Deck</span>
+        <span class="status"><i></i>In development · plays in a browser with a controller, and on Steam Deck</span>
       </div>
       <div class="show-grid">
         <div>
           <p class="lead">Jousting on jet bikes. Two riders charge, lances couched, and physics decides who stays in the saddle. It has the feel of an arcade racer and the look of an inked comic book. I designed it in 2012 at Nihilistic Software and drew the screens in 2019. In 2026 I wrote it up as a spec, and AI agents built it from that spec.</p>
           <dl class="facts">
-            <div><dt>The game</dt><dd>Three passes per joust. Land the lance on a scoring zone, or unhorse the other rider outright. Win money and spend it in the garage on armour, engines and lances. It is built for a phone browser and plays at a desk, on an iPad from the home screen, and on a Steam Deck, with touch or a Bluetooth controller (PlayStation, Switch Pro, Xbox).</dd></div>
+            <div><dt>The game</dt><dd>Three passes per joust. Land the lance on a scoring zone, or unhorse the other rider outright. Win money and spend it in the garage on armour, engines and lances. Pick up a controller and play it in a desktop browser or on a Steam Deck: I play on a Switch Pro Controller, and Xbox and PlayStation pads work too, and the on-screen prompts change to match the pad in your hands. It also plays upright on a phone or iPad, by touch.</dd></div>
             <div><dt>What I built</dt><dd>
               <ul>
                 <li>Every blow is decided by physics: the momentum along the lance against the rider&rsquo;s hold. Nothing is scripted.</li>
                 <li>The joust is a parent class. The open modes, Infinite 8 and Journey, inherit its physics, launch and camera and change only what they need to.</li>
                 <li>An autoplay director that plays full laps. It doubles as the QA harness and the camera for the footage on this page.</li>
-                <li>A QA build for outside testers: controller support across the joust, the modes and every menu, checked headless at iPad and Steam Deck sizes, with opt-in play telemetry and in-game notes.</li>
+                <li>A QA build for outside testers: controller support across the joust, the modes and every menu, with remappable buttons, checked headless at desktop, Steam Deck and iPad sizes, with opt-in play telemetry and in-game notes.</li>
               </ul></dd></div>
             <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
           </dl>
@@ -184,23 +184,37 @@
             <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
             <a class="play guide" href="https://github.com/n8cox/jetbike-play#readme">Tester guide</a>
           </div>
-          <p class="fine">Built for phones; works on desktop, iPad and Steam Deck. A build ships only after the automated joust-and-modes test gate passes. The tester guide covers installing on iPad, pairing a controller, Steam Deck setup and sending notes.</p>
+          <p class="fine">Best with a controller in a desktop browser or on a Steam Deck. A build ships only after the automated joust-and-modes test gate passes. The tester guide covers pairing a controller, Steam Deck setup and sending notes.</p>
         </div>
         <div class="shots">
-          <figure class="wide"><div class="frame"><video src="img/jb-hero.mp4" poster="img/jb-poster.webp" width="960" height="540" controls muted playsinline preload="none" aria-label="About 40 seconds of JetBike Jousting gameplay: the garage, a launch, blows landing, the result screen, Infinite 8 and Journey."></video></div><figcaption>Gameplay, captured December 2026 from the public build. About 40 seconds.</figcaption></figure>
-          <figure class="phone"><div class="frame"><img src="img/jb-charge.webp" width="432" height="768" loading="lazy" alt="Rider charging down the lane at 106 mph with the BRACE meter reading GOOD."></div><figcaption>The charge.</figcaption></figure>
-          <figure class="phone"><div class="frame"><img src="img/jb-contact.webp" width="432" height="768" loading="lazy" alt="Lance contact: TORSO +2, you're out of the saddle."></div><figcaption>Contact: a torso hit.</figcaption></figure>
-          <figure class="phone"><div class="frame"><img src="img/jb-garage.webp" width="432" height="768" loading="lazy" alt="The Armourer: a rider on the stand with gear slots and armour for sale."></div><figcaption>The garage.</figcaption></figure>
+          <figure class="wide"><div class="frame"><video src="img/jb-ctl.mp4" poster="img/jb-ctl-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="JetBike Jousting played with a controller, widescreen: a launch, blows landing, Infinite 8 and Journey."></video></div><figcaption>Widescreen with a controller, captured December 2026 from the public build.</figcaption></figure>
+          <div class="pad-card">
+            <h3>On a Switch Pro Controller</h3>
+            <dl>
+              <div><dt>Joust</dt><dd>Right stick aims the lance. Hold ZL to couch it. ZR boosts and launches. Left stick leans to brace or dodge.</dd></div>
+              <div><dt>Modes</dt><dd>Left stick steers, hard over to roll. Right stick aims. ZR boosts.</dd></div>
+              <div><dt>Menus</dt><dd>D-pad moves, B selects, A backs out, + returns to the garage. Every button can be remapped.</dd></div>
+            </dl>
+            <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: LT and RT on Xbox, L2 and R2 on PlayStation.</p>
+          </div>
         </div>
       </div>
       <figure class="screens">
-        <figure class="s-lead"><img src="img/jb-wide-contact.webp" width="2400" height="1276" loading="lazy" decoding="async" alt="Widescreen JetBike Jousting: the lance lands on the rival in a burst of sparks at 104 mph, with couch and boost prompts reading LT and RT for a controller."><figcaption>Widescreen, the moment of contact. The prompts read LT and RT because a controller is connected.</figcaption></figure>
-        <div class="s-row">
-          <figure class="s-wide"><img src="img/jb-wide-charge.webp" width="2400" height="1276" loading="lazy" decoding="async" alt="Widescreen charge down the lane toward the rival, with the couch, boost and tilt timing bar across the screen."><figcaption>Widescreen, the charge.</figcaption></figure>
-          <figure class="s-tall"><img src="img/jb-ipad.webp" width="914" height="1316" loading="lazy" decoding="async" alt="The same bout on an iPad held upright, with touch buttons for couch and boost."><figcaption>iPad, upright.</figcaption></figure>
-          <figure class="s-tall"><img src="img/jb-phone.webp" width="718" height="1554" loading="lazy" decoding="async" alt="The same bout on a phone held upright, with large couch and boost buttons under the thumbs."><figcaption>Phone, upright.</figcaption></figure>
+        <figure class="s-lead"><img src="img/jb-ctl-contact.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Widescreen JetBike Jousting played with a controller: the lance lands on the rival in a burst of sparks, with the couch and boost prompts reading ZL and ZR."><figcaption>The moment of contact. The prompts read ZL and ZR because a Switch Pro Controller is driving.</figcaption></figure>
+        <div class="s-pair">
+          <figure><img src="img/jb-ctl-charge.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Widescreen charge down the lane toward the rival, with the couch, boost and tilt timing bar across the screen."><figcaption>The charge.</figcaption></figure>
+          <figure><img src="img/jb-ctl-mode.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Journey, an open mode, played widescreen with a controller: the lance lands on a rider out on open ground."><figcaption>Journey, one of the open modes.</figcaption></figure>
         </div>
-        <figcaption class="s-cap">Captured from the live browser build, December 2026: one game, laid out for a big screen with a controller and for a phone or iPad held upright.</figcaption>
+        <figcaption class="s-cap">Captured from the live browser build, December 2026, with a Switch Pro Controller connected.</figcaption>
+      </figure>
+      <figure class="upright">
+        <figcaption><b>Also plays upright, by touch</b> The same game on a phone or iPad held upright, with the couch and boost buttons under the thumbs.</figcaption>
+        <div class="u-row">
+          <img src="img/jb-phone.webp" width="718" height="1554" loading="lazy" decoding="async" alt="The same bout on a phone held upright, with large couch and boost buttons under the thumbs.">
+          <img src="img/jb-ipad.webp" width="914" height="1316" loading="lazy" decoding="async" alt="The same bout on an iPad held upright, with touch buttons for couch and boost.">
+          <img src="img/jb-contact.webp" width="432" height="768" loading="lazy" decoding="async" alt="Phone, upright: lance contact, TORSO +2, you're out of the saddle.">
+          <img src="img/jb-garage.webp" width="432" height="768" loading="lazy" decoding="async" alt="Phone, upright: the Armourer, a rider on the stand with gear slots and armour for sale.">
+        </div>
       </figure>
     </div>
   </section>
@@ -244,14 +258,14 @@
         </ul>
       </div>
       <div class="build-grid teaser">
-        <figure><img src="img/wk-p63.webp" width="603" height="804" loading="lazy" alt="Dark-finish pool reflecting a modern gabled house, Virginia, 2025"><figcaption><b>Pool</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-k60.webp" width="603" height="804" loading="lazy" alt="Open kitchen with a navy island and oak floors, Virginia, 2025"><figcaption><b>Kitchen</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-b122.webp" width="603" height="804" loading="lazy" alt="Glass shower enclosure with black tile, Virginia, 2025"><figcaption><b>Bathroom</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-d230.webp" width="605" height="804" loading="lazy" alt="Composite deck stairs with black rails, Virginia, 2024"><figcaption><b>Deck</b>2024.</figcaption></figure>
-        <figure><img src="img/wk-s581.webp" width="603" height="804" loading="lazy" alt="Excavator flying a fiberglass shell on a spreader bar, Virginia, 2025"><figcaption><b>Pool install</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-e50.webp" width="603" height="804" loading="lazy" alt="Heat pump and pool equipment on a concrete pad, Virginia, 2025"><figcaption><b>Equipment</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-p77.webp" width="603" height="804" loading="lazy" alt="Blue pool filling with open hills beyond, Virginia, 2025"><figcaption><b>Pool</b>2025.</figcaption></figure>
-        <figure><img src="img/wk-w19.webp" width="603" height="804" loading="lazy" alt="Pool task tree on a whiteboard, the goal at the top, Virginia, 2023"><figcaption><b>Plan</b>2023.</figcaption></figure>
+        <figure><a href="builds/photos/#pools"><img src="img/wk-p63.webp" width="603" height="804" loading="lazy" alt="Dark-finish pool reflecting a modern gabled house, Virginia, 2025"></a><figcaption><b>Pool</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#kitchens"><img src="img/wk-k60.webp" width="603" height="804" loading="lazy" alt="Open kitchen with a navy island and oak floors, Virginia, 2025"></a><figcaption><b>Kitchen</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#baths"><img src="img/wk-b122.webp" width="603" height="804" loading="lazy" alt="Glass shower enclosure with black tile, Virginia, 2025"></a><figcaption><b>Bathroom</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#decks"><img src="img/wk-d230.webp" width="605" height="804" loading="lazy" alt="Composite deck stairs with black rails, Virginia, 2024"></a><figcaption><b>Deck</b>2024.</figcaption></figure>
+        <figure><a href="builds/photos/#installs"><img src="img/wk-s581.webp" width="603" height="804" loading="lazy" alt="Excavator flying a fiberglass shell on a spreader bar, Virginia, 2025"></a><figcaption><b>Pool install</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#equipment"><img src="img/wk-e50.webp" width="603" height="804" loading="lazy" alt="Heat pump and pool equipment on a concrete pad, Virginia, 2025"></a><figcaption><b>Equipment</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#pools"><img src="img/wk-p77.webp" width="603" height="804" loading="lazy" alt="Blue pool filling with open hills beyond, Virginia, 2025"></a><figcaption><b>Pool</b>2025.</figcaption></figure>
+        <figure><a href="builds/photos/#plans"><img src="img/wk-w19.webp" width="603" height="804" loading="lazy" alt="Pool task tree on a whiteboard, the goal at the top, Virginia, 2023"></a><figcaption><b>Plan</b>2023.</figcaption></figure>
       </div>
       <div class="cta-row more-link"><a class="btn primary" href="builds/photos/">See all 60 job photos &rarr;</a><a class="btn ghost" href="builds/">14 jobs in detail</a><span class="fine">Pools, installs, decks, kitchens, bathrooms, framing and the plans behind them.</span></div>
     </div>

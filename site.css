@@ -576,3 +576,50 @@ nav a { padding-block: 8px; display: inline-block; }
 .jb .screens figcaption { color: #5C5248; margin-top: 6px; }
 .jb .screens .s-cap { margin-top: 12px; }
 @media (max-width: 700px) { .jb .screens .s-row { grid-template-columns: 1fr 1fr; } .jb .screens .s-wide { grid-column: span 2; } }
+
+/* Job photo gallery: justified rows, every photo in a row shares one height */
+.gallery { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.gallery::after { content: ""; flex: 10 0 0; }
+.gallery figure { flex: var(--r) 1 calc(var(--r) * 240px); margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.gallery a { display: block; aspect-ratio: var(--r); cursor: zoom-in; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--accent-soft); transition: opacity .15s; }
+.gallery a:hover img, .gallery a:focus-visible img { opacity: .88; }
+.gallery figcaption { margin: 0; padding: 8px 10px; font: 0.85rem/1.35 var(--body); color: var(--muted); opacity: 1; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.gallery figcaption time { font: 500 max(0.72rem, 12px) var(--mono); color: var(--accent); white-space: nowrap; }
+.group-head h2 em { font: 500 0.95rem var(--mono); margin-left: 6px; vertical-align: middle; }
+@media (max-width: 600px) { .gallery figure { flex-basis: calc(var(--r) * 150px); } .gallery figcaption { flex-direction: column; gap: 2px; } }
+.viewer { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.viewer::backdrop { background: rgba(6, 10, 14, 0.92); }
+.viewer figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 48px 64px; box-sizing: border-box; }
+.viewer img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 6px; }
+.viewer figcaption { color: #E5ECF1; font: 0.9rem var(--body); text-align: center; opacity: 1; margin: 0; }
+.viewer button { position: fixed; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; width: 44px; height: 44px; font-size: 1.3rem; cursor: pointer; }
+.viewer button:hover, .viewer button:focus-visible { background: rgba(255,255,255,0.22); }
+.viewer .v-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.viewer .v-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.viewer .v-close { right: 12px; top: 12px; }
+@media (max-width: 600px) { .viewer figure { padding: 56px 8px 72px; } .viewer .v-prev, .viewer .v-next { top: auto; bottom: 12px; transform: none; } }
+
+.build-grid.teaser a { display: block; cursor: pointer; }
+.build-grid.teaser a img { transition: opacity .15s, transform .3s; }
+.build-grid.teaser a:hover img, .build-grid.teaser a:focus-visible img { opacity: .9; transform: scale(1.02); }
+.build-grid.teaser figure { overflow: hidden; }
+
+.block[id] { scroll-margin-top: 64px; }
+
+/* JBJ, controller-first (12-07) */
+.jb .shots .pad-card { grid-column: span 6; border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 16px 18px; box-shadow: 4px 4px 0 var(--ink); }
+.jb .pad-card h3 { font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; margin: 0 0 10px; }
+.jb .pad-card dl { display: grid; gap: 8px; margin: 0 0 10px; }
+.jb .pad-card dl div { display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; }
+.jb .pad-card dt { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); padding-top: 2px; }
+.jb .pad-card dd { margin: 0; }
+.jb .pad-card p { margin: 0; font-size: 0.9rem; color: #5C5248; }
+.jb .screens .s-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.jb .upright { margin: 28px 0 0; }
+.jb .upright figcaption { color: #5C5248; margin: 0 0 10px; font-size: 0.9rem; }
+.jb .upright figcaption b { display: block; font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 2px; }
+.jb .u-row { display: flex; gap: 10px; align-items: flex-start; }
+.jb .u-row img { height: 300px; width: auto; max-width: none; flex: 0 1 auto; min-width: 0; object-fit: cover; border: 3px solid var(--ink); border-radius: 8px; background: #111; }
+@media (max-width: 700px) { .jb .screens .s-pair { grid-template-columns: 1fr; } .jb .u-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .jb .u-row img { height: 260px; scroll-snap-align: start; flex: 0 0 auto; } }
+.hero-shot { max-width: 560px; }
