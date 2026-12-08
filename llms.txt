@@ -70,7 +70,7 @@ Full write-up with real catches, methods and prompts: https://n8cox.github.io/ai
 - Data Specialist / Operations Supervisor, UPS, Richmond VA, 2018 to 2020: SOPs, queries and reports for a new package operation; lowest misload frequency and fewest excess hours
 - UX Designer, SecurityMetrics, Orem UT, 2014 to 2017: scope, feature design and style guides; products helped secure clients including a $20 million deal
 - Design Lead, PlayFirst, San Francisco, 2013: live updates planned from telemetry across millions of players, including Diner Dash Rush
-- Project Lead / Senior Designer, Nihilistic Software, Novato CA, 2007 to 2012: projects for Activision, Sony, Disney and THQ, including Call of Duty: Black Ops Declassified, Resistance: Burning Skies, PlayStation Move Heroes, Zombie Apocalypse and Conan; led the team that delivered on unproven prototype hardware for Sony
+- Project Lead / Senior Designer, Nihilistic Software, Novato CA, 2007 to 2012: third-party development for Activision, Sony, Konami, Disney and THQ, including Call of Duty: Black Ops Declassified, Resistance: Burning Skies, PlayStation Move Heroes, Zombie Apocalypse and Conan; led the team that delivered on unproven prototype hardware for Sony
 - Designer, Electronic Arts Los Angeles, 2006 to 2007: level buildout, scripting and systems design on Medal of Honor: Airborne and Medal of Honor: Vanguard
 - Art Asset Manager, Tulga Games, 2006
 
