@@ -72,7 +72,7 @@ Full write-up with real catches, methods and prompts: https://n8cox.github.io/ai
 - Design Lead, PlayFirst, San Francisco, 2013: live updates planned from telemetry across millions of players, including Diner Dash Rush
 - Project Lead / Senior Designer, Nihilistic Software, Novato CA, 2007 to 2012: third-party development for Activision, Sony, Konami, Disney and THQ, including Call of Duty: Black Ops Declassified, Resistance: Burning Skies, PlayStation Move Heroes, Zombie Apocalypse and Conan; led the team that delivered on unproven prototype hardware for Sony
 - Designer, Electronic Arts Los Angeles, 2006 to 2007: level buildout, scripting and systems design on Medal of Honor: Airborne and Medal of Honor: Vanguard
-- Art Asset Manager, Tulga Games, 2006
+- Art Asset Manager, Tulga Games, 2006: Horizons: Empire of Istaria, a fantasy MMORPG; added its giant tree
 
 ## Skills
 
@@ -84,4 +84,4 @@ Full write-up with real catches, methods and prompts: https://n8cox.github.io/ai
 
 ## Education
 
-- BA in Design, University of Advancing Technology, Phoenix AZ, 2003 to 2006. Magna cum laude, University Innovation Award, 3D design internship at Rainbow Studios.
+- BA in Design, University of Advancing Technology, Phoenix AZ, 2003 to 2006. Magna cum laude, University Innovation Award, 3D design internship at Rainbow Studios on MX vs. ATV Unleashed: a dirt bike, Xbox 360 controller renders and key art for production and marketing.
