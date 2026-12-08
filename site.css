@@ -799,3 +799,4 @@ nav a { padding-block: 8px; display: inline-block; }
 .games > .gm.half { height: clamp(260px, 26vw, 340px); }
 .gm.half img[src*="istaria"] { object-position: 75% 40%; }
 @media (max-width: 700px) { .games > .gm.half { height: auto; min-height: 240px; } }
+.gm.half img[src*="mx-vs-atv"] { object-position: 40% 30%; }
