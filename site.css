@@ -800,3 +800,11 @@ nav a { padding-block: 8px; display: inline-block; }
 .gm.half img[src*="istaria"] { object-position: 75% 40%; }
 @media (max-width: 700px) { .games > .gm.half { height: auto; min-height: 240px; } }
 .gm.half img[src*="mx-vs-atv"] { object-position: 40% 30%; }
+/* JetBike: the key art and its icon, shown as a set */
+.jb .keyart { margin: 0 0 32px; }
+.jb .keyart a { display: block; }
+.jb .keyart .k-wide { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 8px; }
+.jb .k-set { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.jb .k-set img { width: var(--s); height: var(--s); border-radius: 22.5%; flex: none; }
+.jb .k-set figcaption { color: #5C5248; margin: 0; }
+@media (max-width: 600px) { .jb .k-set { flex-wrap: wrap; } .jb .k-set figcaption { flex-basis: 100%; } }
