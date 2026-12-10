@@ -808,3 +808,14 @@ nav a { padding-block: 8px; display: inline-block; }
 .jb .k-set img { width: var(--s); height: var(--s); border-radius: 22.5%; flex: none; }
 .jb .k-set figcaption { color: #5C5248; margin: 0; }
 @media (max-width: 600px) { .jb .k-set { flex-wrap: wrap; } .jb .k-set figcaption { flex-basis: 100%; } }
+/* Home hero: text on top, the key art across the full width below it, at every size */
+.hero-stack .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.hero-stack .hero-shot { max-width: none; justify-self: stretch; }
+@media (min-width: 900px) {
+  .hero-stack .wrap { padding-block: 44px; }
+  .hero-stack .hero-text { display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 48px; align-items: start; }
+  .hero-stack .hero-text > * { grid-column: 1; }
+  .hero-stack .hero-text > .lede { grid-column: 2; grid-row: 2; margin-top: 10px; }
+  .hero-stack .hero-text > .seeking { grid-column: 2; grid-row: 3; }
+  .hero-stack .hero-text > .cta-row { grid-column: 1 / -1; }
+}
