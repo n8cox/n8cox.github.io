@@ -800,13 +800,13 @@ nav a { padding-block: 8px; display: inline-block; }
 .gm.half img[src*="istaria"] { object-position: 75% 40%; }
 @media (max-width: 700px) { .games > .gm.half { height: auto; min-height: 240px; } }
 .gm.half img[src*="mx-vs-atv"] { object-position: 40% 30%; }
-/* JetBike: the key art and its icons, shown as a set in the body */
-.jb .keyart { margin: 40px 0; }
-.jb .keyart a { display: block; }
-.jb .keyart .k-wide { display: block; width: 100%; height: auto; border-radius: 10px; }
-.jb .k-set { display: flex; align-items: end; gap: 22px; margin-top: 24px; }
-.jb .k-set img { width: var(--s); height: var(--s); border-radius: 22.5%; flex: 0 1 var(--s); min-width: 0; }
-@media (max-width: 600px) { .jb .k-set { gap: 14px; margin-top: 14px; } .jb .k-set img { width: calc(var(--s) * .62); height: calc(var(--s) * .62); flex: none; } }
+/* JetBike: the key art, exactly as wide as its three icons in a row (180 + 120 + 60, gaps 22) */
+.jb .show-grid > .facts { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.jb .keyart dd { width: 404px; max-width: 100%; margin-top: 10px; }
+.jb .keyart a, .jb .keyart .k-wide { display: block; width: 100%; height: auto; }
+.jb .keyart .k-wide { border-radius: 10px; }
+.jb .k-set { display: flex; align-items: end; justify-content: space-between; margin-top: 22px; }
+.jb .k-set img { width: calc(var(--w) / 404 * 100%); height: auto; aspect-ratio: 1; border-radius: 22.5%; }
 /* Home hero: text on top, the key art across the full width below it, at every size */
 .hero-stack .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .hero-stack .wrap { padding-bottom: 36px; }
