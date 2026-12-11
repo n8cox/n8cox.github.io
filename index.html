@@ -23,7 +23,7 @@
 <meta property="profile:first_name" content="Nathan">
 <meta property="profile:last_name" content="Cox">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/jb-keyart-1280.webp" imagesrcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" imagesizes="(max-width: 1120px) 94vw, 1080px" fetchpriority="high">
+<link rel="preload" as="image" href="img/jb-keyart-1280.webp" imagesrcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w, img/jb-keyart-5120.webp 5120w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,7 +106,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=1210b">
+<link rel="stylesheet" href="site.css?v=1210d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,11 +142,11 @@
           <a class="btn ghost" href="resume.pdf">Resume (PDF)</a>
         </div>
       </div>
-      <figure class="hero-shot">
-        <div class="frame"><img src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="(max-width: 1120px) 94vw, 1080px" width="1280" height="540" fetchpriority="high" alt="JetBike Jousting key art: the title over a banded orange sunset, with a rider on a jet-engine bike racing toward the low sun."></div>
-        <figcaption>JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="#jetbike">See how</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
-      </figure>
     </div>
+    <figure class="hero-bleed">
+      <img src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w, img/jb-keyart-5120.webp 5120w" sizes="100vw" width="1280" height="540" fetchpriority="high" alt="JetBike Jousting key art: the title over a banded orange sunset, with a rider on a jet-engine bike racing toward the low sun.">
+      <figcaption class="wrap">JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="#jetbike">See how</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
+    </figure>
   </section>
 
   <section class="glance" aria-label="At a glance">
@@ -166,31 +166,12 @@
         <h2 id="jb-title">JetBike <span>Jousting</span></h2>
         <span class="status"><i></i>In development · plays in a browser with a controller, and on Steam Deck</span>
       </div>
-      <figure class="keyart">
-        <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="(max-width: 1120px) 94vw, 1080px" width="1280" height="540" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
-        <div class="k-set">
-          <img src="img/jb-icon.webp" style="--s:96px" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
-          <img src="img/jb-icon.webp" style="--s:64px" width="360" height="360" loading="lazy" decoding="async" alt="">
-          <img src="img/jb-icon-sm.webp" style="--s:36px" width="128" height="128" loading="lazy" decoding="async" alt="">
-          <figcaption>Key art and app icon. The smallest icon gets its own drawing, with a bigger afterburner.</figcaption>
-        </div>
-      </figure>
       <div class="show-grid">
         <div>
           <p class="why">My most complete AI build: a 2012 design turned into a spec, built by AI agents, played by outside testers, and released only when a test gate passes.</p>
           <p class="lead">Jousting on jet bikes: two riders charge, and physics decides who stays in the saddle. Arcade-racer feel, inked-comic look.</p>
           <dl class="facts">
             <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage. Plays with a controller in a browser or on Steam Deck, and upright by touch.</dd></div>
-            <div><dt>What I built</dt><dd>
-              <ul>
-                <li>Physics decides every blow. Nothing is scripted.</li>
-                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
-                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
-                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
-                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
-                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
-              </ul></dd></div>
-            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
           </dl>
           <div class="play-row">
             <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
@@ -210,6 +191,30 @@
             <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: LT and RT on Xbox, L2 and R2 on PlayStation.</p>
           </details>
         </div>
+      </div>
+      <figure class="keyart">
+        <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="(max-width: 1120px) 94vw, 1080px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
+        <div class="k-set">
+          <img src="img/jb-icon.webp" style="--s:180px" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
+          <img src="img/jb-icon.webp" style="--s:120px" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <img src="img/jb-icon-sm.webp" style="--s:60px" width="128" height="128" loading="lazy" decoding="async" alt="">
+        </div>
+      </figure>
+      <div class="show-grid">
+        <dl class="facts">
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>Physics decides every blow. Nothing is scripted.</li>
+                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
+                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
+                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
+                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
+                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
+              </ul></dd></div>
+        </dl>
+        <dl class="facts">
+            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+        </dl>
       </div>
       <figure class="screens">
         <figure class="s-lead"><img src="img/jb-ctl-contact.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Widescreen JetBike Jousting played with a controller: the lance lands on the rival in a burst of sparks, with the couch and boost prompts reading ZL and ZR."><figcaption>The moment of contact.</figcaption></figure>
