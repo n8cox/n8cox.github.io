@@ -265,6 +265,7 @@ figcaption { font-family: var(--mono); font-size: 0.72rem; margin-top: 8px; opac
 .jb .play-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px; }
 .jb .play-row .play { margin-top: 0; }
 .jb .play.guide { background: #FFF8EC; }
+.jb .play.app { background: #FFD34D; }
 .jb .play[aria-disabled="true"] { background: #E8DDCB; color: #5C5248; box-shadow: none; cursor: default; }
 
 /* Node Driver: the app's own dark tool UI */
