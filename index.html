@@ -23,7 +23,7 @@
 <meta property="profile:first_name" content="Nathan">
 <meta property="profile:last_name" content="Cox">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/jb-ctl-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/jb-keyart-1280.webp" imagesrcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w, img/jb-keyart-5120.webp 5120w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +92,7 @@
       "@type": "ItemList",
       "name": "Selected work",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": ["Web browser", "iPad", "Steam Deck"], "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
+        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "image": "https://n8cox.github.io/img/jb-keyart-2560.webp", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": ["Web browser", "iPad", "Steam Deck"], "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
         { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "Node Driver", "url": "https://n8cox.github.io/#node-driver", "codeRepository": "https://github.com/n8cox/node-driver", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source outliner where you and several AI models work in the same document: ask a bullet and every installed model answers, agreed down to one plain sentence with each answer folded underneath." } },
         { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "H-Space", "url": "https://n8cox.github.io/h-space/", "codeRepository": "https://github.com/n8cox/h-space", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "TypeScript", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source browser tool where models of any type judge claims in one shared hypergraph; Wolfram-style rewriting shows exactly where they disagree." } },
         { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "Supply Chain Intelligence (fictional scenario)", "url": "https://n8cox.github.io/rva-demo/", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "dateCreated": "2026-07", "description": "An interactive deep dive showing Nathan Cox's method at the scale of a whole operation: an ALIGNMENT canvas running a fictional supply chain, built from publicly available information, with visible AI roles, pinned dissent and a human approval. Built for conversations after AI Ready RVA's supply chain cohort launch, and influenced by it; not affiliated with any company named." } },
@@ -106,7 +106,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=1208k">
+<link rel="stylesheet" href="site.css?v=1210f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -128,9 +128,9 @@
 </header>
 
 <main id="top">
-  <section class="hero" id="main" tabindex="-1">
+  <section class="hero hero-stack" id="main" tabindex="-1">
     <div class="wrap">
-      <div>
+      <div class="hero-text">
         <p class="eyebrow">Nathan Cox · Design, systems &amp; AI · Virginia</p>
         <h1>Solved, but <em>Unimplemented.</em></h1>
         <p class="subhead">I bring AI into real work, wherever plans meet people, and I stay with it until it runs.</p>
@@ -142,11 +142,11 @@
           <a class="btn ghost" href="resume.pdf">Resume (PDF)</a>
         </div>
       </div>
-      <figure class="hero-shot">
-        <div class="frame"><img src="img/jb-ctl-hero.webp" width="1280" height="720" fetchpriority="high" alt="JetBike Jousting, widescreen with a controller: the lance lands on the rival in a burst of sparks, with the ZL couch and ZR boost prompts of a Switch Pro Controller on screen."></div>
-        <figcaption>JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="#jetbike">See how</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
-      </figure>
     </div>
+    <figure class="hero-bleed">
+      <img src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w, img/jb-keyart-5120.webp 5120w" sizes="100vw" width="1280" height="540" fetchpriority="high" alt="JetBike Jousting key art: the title over a banded orange sunset, with a rider on a jet-engine bike racing toward the low sun.">
+      <figcaption class="wrap">JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="#jetbike">See how</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
+    </figure>
   </section>
 
   <section class="glance" aria-label="At a glance">
@@ -172,16 +172,6 @@
           <p class="lead">Jousting on jet bikes: two riders charge, and physics decides who stays in the saddle. Arcade-racer feel, inked-comic look.</p>
           <dl class="facts">
             <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage. Plays with a controller in a browser or on Steam Deck, and upright by touch.</dd></div>
-            <div><dt>What I built</dt><dd>
-              <ul>
-                <li>Physics decides every blow. Nothing is scripted.</li>
-                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
-                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
-                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
-                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
-                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
-              </ul></dd></div>
-            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
           </dl>
           <div class="play-row">
             <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
@@ -201,6 +191,30 @@
             <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: LT and RT on Xbox, L2 and R2 on PlayStation.</p>
           </details>
         </div>
+      </div>
+      <div class="show-grid">
+        <dl class="facts">
+            <div><dt>What I built</dt><dd>
+              <ul>
+                <li>Physics decides every blow. Nothing is scripted.</li>
+                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
+                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
+                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
+                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
+                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
+              </ul></dd></div>
+        </dl>
+        <dl class="facts">
+            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+          <div class="keyart"><dt>Key art</dt><dd>
+        <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="404px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
+        <div class="k-set">
+          <img src="img/jb-icon.webp" style="--w:180" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
+          <img src="img/jb-icon.webp" style="--w:120" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <img src="img/jb-icon-sm.webp" style="--w:60" width="128" height="128" loading="lazy" decoding="async" alt="">
+        </div>
+          </dd></div>
+        </dl>
       </div>
       <figure class="screens">
         <figure class="s-lead"><img src="img/jb-ctl-contact.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Widescreen JetBike Jousting played with a controller: the lance lands on the rival in a burst of sparks, with the couch and boost prompts reading ZL and ZR."><figcaption>The moment of contact.</figcaption></figure>
