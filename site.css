@@ -832,3 +832,8 @@ nav a { padding-block: 8px; display: inline-block; }
 .io-label { font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; opacity:.6; margin: 14px 0 6px; }
 .io-out { margin:0; padding:12px 14px; border-radius:8px; background:rgba(0,0,0,.35); border:1px solid rgba(127,127,127,.25); font: 500 .82rem/1.55 "IBM Plex Mono", monospace; white-space:pre-wrap; }
 @media (max-width: 760px) { .io { grid-template-columns:1fr; } .io-split { grid-template-columns:1fr; gap:2px; } .io-split dd { margin-bottom:8px; } }
+.io-hops { margin-top: 26px; }
+.io-hops-row { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.io-hops figure { margin:0; }
+.io-hops figcaption { font-size:.85rem; margin-top:6px; }
+@media (max-width: 760px) { .io-hops-row { grid-template-columns:1fr; } }
