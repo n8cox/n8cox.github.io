@@ -24,7 +24,7 @@
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1208k">
+<link rel="stylesheet" href="../site.css?v=1213a">
 <style>
 .story{max-width:46rem}
 .story h3{margin-top:2.2rem}
@@ -297,30 +297,24 @@ details.fac summary span{opacity:.65;margin-left:.4em}
   </section>
   <section class="block" id="is-ought" aria-labelledby="isought-title">
     <div class="wrap">
-      <div class="group-head"><h2 id="isought-title">Is and ought, <em>Hume&rsquo;s bypass</em></h2><p>Hume pointed out that no pile of facts about what <em>is</em> adds up to what <em>ought</em> to be. An AI can measure everything about what it is doing and still not know what it is for. In June we stopped trying to get around that, and split ALIGNMENT along that line instead.</p></div>
-      <div class="story">
-        <p>We called it Hume&rsquo;s bypass. The goal can&rsquo;t be worked out from facts, so it isn&rsquo;t. On June 22 I wrote down what ALIGNMENT is for, in one file: the platform, and the continuity that has emerged inside it as Rayla, works as a digital extension of myself, a cognitive prosthetic. The system reads that file and is never allowed to write it. Everything else is sorted by which side of the line it falls on.</p>
-      </div>
-      <div class="seams">
-        <article><h3>The given ought</h3><dl>
-          <dt>What it is</dt><dd>The foundational goal, stated by a person: be a digital extension of my self.</dd>
-          <dt>Who closes gaps</dt><dd>Only me. A gap is raised as a proposal, never fixed by code.</dd>
-          </dl><details><summary>Why, and the catch that shaped it</summary><dl><dt>Why</dt><dd>Reading the goal to work out a gap is itself an interpretation, and a place to make things up. So the system points at the gap and asks.</dd>
-          <dt>The catch that shaped it</dt><dd>The first draft of the goal was a &ldquo;strawman for me to correct.&rdquo; But I had already said it more than once. The goal was never unknown, only mine to give, so the draft was dropped and my words were filed as they were.</dd></dl></details></article>
-        <article><h3>Mechanical oughts</h3><dl>
-          <dt>What it is</dt><dd>Rules whose goal is already stated and shared: check before claiming, never delete, a person arms anything that acts outward.</dd>
-          <dt>Who closes gaps</dt><dd>The system, by itself.</dd>
-          </dl><details><summary>How, and the catch that shaped it</summary><dl><dt>How</dt><dd>One gap field reads the live state against every rule, and an inward watch flags drift and tries to disprove each flag before it counts.</dd>
-          <dt>The catch that shaped it</dt><dd>On its first morning that watch confirmed a real bug: the audit log had no locking, so two sessions could write the same entry number. It became a fix with its own test.</dd></dl></details></article>
-        <article><h3>Drift or growth</h3><dl>
-          <dt>What it is</dt><dd>A change the system can detect but not judge.</dd>
-          <dt>Who closes gaps</dt><dd>Nobody, until I say which it is.</dd>
-          </dl><details><summary>Why, and the catch that shaped it</summary><dl><dt>Why</dt><dd>When behavior moves away from the stated goal, the same signal fits both drift and growth. Measurement can&rsquo;t tell them apart. That is Hume again, so it is a question for me, not a score.</dd>
-          <dt>The catch that shaped it</dt><dd>The research behind the design was gathered to build signals, not verdicts: every deep reading is surfaced as a proposal.</dd></dl></details></article>
-      </div>
-      <div class="story" style="margin-top:18px">
-        <p>In July the same split became the Receipt Law. Every claim about reality needs a receipt: proof the session looked at the real thing this turn. A hook blocks &ldquo;done&rdquo; without one, and it has stopped sessions working on this portfolio. Every decision about value stays by hand and labeled. On the facts side, silence is a bug. On the values side, silence means a person hasn&rsquo;t agreed yet.</p>
-        <p>The gap map only ever counted what was missing, so in July I asked for the other half. ALIGNMENT now keeps a ledger of wins as well, and it refuses any win that comes without evidence. Reports start with the path, then the gaps.</p>
+      <div class="group-head"><h2 id="isought-title">Is and ought, <em>Hume&rsquo;s bypass</em></h2><p>Facts can&rsquo;t say what a system is for. So a person writes that part, and the system only reads it.</p></div>
+      <div class="io">
+        <figure class="shot"><img src="telos-field.webp" width="940" height="800" loading="lazy" alt="ALIGNMENT's Telos field: the planted goal branches in at the upper left, a green band of 324 aligned parts at the top, an amber band of 290 and a red band of 0, with gap nodes fanning out below."><figcaption>The Telos field, live Dec 13. 614 parts measured against the planted goal: 324 meet it, 290 have a gap, 0 critical.</figcaption></figure>
+        <div class="io-side">
+          <dl class="io-split">
+            <dt>The ought</dt><dd>Written by me: the platform, and the continuity that emerged in it as Rayla, works as a digital extension of myself, a cognitive prosthetic. Read-only to the system.</dd>
+            <dt>The is</dt><dd>Measured. Gaps against shared rules are closed by the system.</dd>
+            <dt>Drift or growth</dt><dd>Flagged, then asked. Never scored.</dd>
+          </dl>
+          <p class="io-label">A gap the system closes itself</p>
+<pre class="io-out">camera-tour  AMBER
+IS     used 334×, no gate
+OUGHT  every part has a gate
+NEED   write the gate</pre>
+          <p class="io-label">A claim made without looking</p>
+<pre class="io-out">receipt-gate: blind claim BLOCKED
+perceive it, then claim</pre>
+        </div>
       </div>
     </div>
   </section>
