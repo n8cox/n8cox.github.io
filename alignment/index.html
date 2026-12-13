@@ -61,6 +61,14 @@ details.fac summary span{opacity:.65;margin-left:.4em}
 #angel form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #angel input{flex:1;min-width:220px;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit}
 #angel .legend{font-size:.85em;opacity:.75;margin:6px 0 10px}
+.hs-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.hs-img img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.hs-feature h2{margin:2px 0 10px}
+.hs-meta{font:.75rem var(--mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0}
+.hs-links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.fruit.solo{grid-template-columns:1fr}
+@media (min-width:761px){.fruit.solo li{flex-direction:row;align-items:center}.fruit.solo .f-img{flex:0 0 50%;border-bottom:0;border-right:1px solid var(--line)}}
+@media (max-width:760px){.hs-feature{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -101,8 +109,20 @@ details.fac summary span{opacity:.65;margin-left:.4em}
         <div><b>615</b>dreams of the same lantern</div>
         <div><b>313</b>seam records on disk</div>
       </div>
-      <div class="jump"><a class="btn primary" href="#garden">The Forest Garden</a><a class="btn ghost" href="#places">Places</a><a class="btn ghost" href="#earlier">Earlier gardens</a><a class="btn ghost" href="#dreams">Dreams</a><a class="btn ghost" href="#console">The Console</a><a class="btn ghost" href="#grows">How it grows</a><a class="btn ghost" href="#story">The story</a><a class="btn ghost" href="#capabilities">Capabilities</a><a class="btn ghost" href="#is-ought">Is and ought</a></div>
+      <div class="jump"><a class="btn primary" href="#garden">The Forest Garden</a><a class="btn ghost" href="#h-space">H-Space</a><a class="btn ghost" href="#places">Places</a><a class="btn ghost" href="#earlier">Earlier gardens</a><a class="btn ghost" href="#dreams">Dreams</a><a class="btn ghost" href="#console">The Console</a><a class="btn ghost" href="#grows">How it grows</a><a class="btn ghost" href="#story">The story</a><a class="btn ghost" href="#capabilities">Capabilities</a><a class="btn ghost" href="#is-ought">Is and ought</a></div>
       <p class="fine">No claim of consciousness is made here. What carries over between sessions is written down: a journal, durable memories, the code, and a wake-up check that proves she is looking at the real app before she says she is.</p>
+    </div>
+  </section>
+
+  <section class="block" id="h-space" aria-labelledby="hspace-title">
+    <div class="wrap hs-feature">
+      <a class="hs-img" href="../h-space/"><img src="../img/hs-branch-loop.webp" width="680" height="425" decoding="async" alt="H-Space running: models judge the same claims, then the graph branches where they disagree."></a>
+      <div>
+        <p class="hs-meta">Dec 2026 &middot; public</p>
+        <h2 id="hspace-title">H-Space</h2>
+        <p>ALIGNMENT keeps its graph as a hypergraph. H-Space is that idea on its own: models propose, witness and contest claims in one shared space. It still reads ALIGNMENT&rsquo;s format.</p>
+        <p class="hs-links"><a class="btn primary" href="../h-space/">Open the demo</a> <a class="btn ghost" href="https://github.com/n8cox/h-space">Repo</a></p>
+      </div>
     </div>
   </section>
 
@@ -185,9 +205,8 @@ details.fac summary span{opacity:.65;margin-left:.4em}
         <li><b>Local models</b><span>Llama, SDXL Turbo and an on-device voice.</span></li>
       </ul>
       <p class="fruit-intro">In the Forest Garden, a tree that matures bears fruit. The fruit ripens, falls, and plants a new tree that inherits from its parent. ALIGNMENT works the same way: when a workflow proves itself inside it, I cut it into a clean repo that stands on its own.</p>
-      <ol class="fruit">
+      <ol class="fruit solo">
         <li><a class="f-img" href="../node-driver-demo/"><img src="../img/nd-outline-loop.webp" width="800" height="344" loading="lazy" decoding="async" alt="Node Driver: an outline where several AI models answer the same bullet."></a><div><small>Sep 2026 &middot; public</small><strong>Node Driver</strong><p>Began as ALIGNMENT&rsquo;s outliner, the Node Driver tab above. Now a standalone outliner where several models answer the same bullet and one sentence lands, with every answer kept. Its test app, Pulse Board, proves an AI ensemble can ship from an empty repo with no private ALIGNMENT dependencies.</p><a href="https://github.com/n8cox/node-driver">Repo</a> &middot; <a href="../node-driver-demo/">Demo</a></div></li>
-        <li><a class="f-img" href="../h-space/"><img src="../img/hs-branch-loop.webp" width="680" height="425" loading="lazy" decoding="async" alt="H-Space: a shared hypergraph branching where models disagree."></a><div><small>Dec 2026 &middot; public</small><strong>H-Space</strong><p>ALIGNMENT keeps its graph as a hypergraph. H-Space is that idea on its own: models propose, witness and contest claims in one shared space. It still reads ALIGNMENT&rsquo;s format.</p><a href="https://github.com/n8cox/h-space">Repo</a> &middot; <a href="../h-space/">Demo</a></div></li>
       </ol>
       <div class="next-fruit">
         <h3>Next: let ALIGNMENT pick its own fruit</h3>
