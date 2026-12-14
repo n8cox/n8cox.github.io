@@ -811,6 +811,7 @@ nav a { padding-block: 8px; display: inline-block; }
 /* Home hero: text, then the at-a-glance band, then the key art across the full width, at every size */
 .hero-stack .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .hero-stack .wrap { padding-bottom: 36px; }
+.keyart-head.sec-head { margin-block: 0; padding-block: 40px 22px; }
 .hero-bleed { margin: 0; }
 .hero-bleed img { display: block; width: 100%; height: auto; }
 .hero-bleed figcaption { display: block; color: var(--muted); margin-block: 0; padding-block: 10px 14px; }
