@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How I Build with AI: Evals, Agents and Specs · Nathan Cox</title>
-<meta name="description" content="How Nathan Cox builds with AI agents: evaluation gates that can fail, agent teams run from written specs, failure modes caught in real projects, and the prompts behind them.">
+<title>AI Agent Evals &amp; Spec-Driven Development · Nathan Cox</title>
+<meta name="description" content="How I build with AI coding agents like Claude Code: spec-driven development, evals seeded to fail, human review, and the real failures that became rules.">
 <meta name="author" content="Nathan Cox">
 <link rel="canonical" href="https://n8cox.github.io/ai/">
 <meta name="theme-color" content="#F2F5F7" media="(prefers-color-scheme: light)">
@@ -28,10 +28,10 @@
    "url": "https://n8cox.github.io/ai/",
    "headline": "How I build with AI: evals, agents and specs",
    "inLanguage": "en",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-12-14",
    "author": {"@id": "https://n8cox.github.io/#nathan"},
    "isPartOf": {"@id": "https://n8cox.github.io/#site"},
-   "about": ["LLM evaluation", "AI agents", "Agent orchestration", "Prompt engineering", "Game design"]
+   "about": ["AI agent evals", "Spec-driven development", "Human-in-the-loop AI", "Claude Code", "LLM evaluation", "AI agents", "Agent orchestration", "Prompt engineering", "Game design"]
   },
   {
    "@type": "BreadcrumbList",
@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1213a">
+<link rel="stylesheet" href="../site.css?v=1214a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
     <div class="wrap">
       <p class="crumbs"><a href="../">Nathan Cox</a> / How I build with AI</p>
       <h1>A claim isn't done <em>until it has a receipt.</em></h1>
-      <p class="big">I build games and tools with AI agents. Most of the work isn't the prompting. It's designing the checks that tell me when an agent's "done" is true.</p>
+      <p class="big">I build games and tools with AI coding agents like Claude Code, using spec-driven development: I write the spec, the agents build from it. Most of the work isn't the prompting. It's designing the checks that tell me when an agent's "done" is true.</p>
       <p>The long version, from one project: <a href="../alignment/">meet Rayla, the AI in ALIGNMENT that picks up where yesterday left off</a>.</p>
       <p>Below: what AI teams are hiring for, and where my work shows it. The catches are real, from 2026 projects. The prompts are mine, trimmed for length.</p>
       <div class="jump"><a class="btn ghost" href="#fit">The fit</a><a class="btn ghost" href="#catches">Catches</a><a class="btn ghost" href="#methods">Methods</a><a class="btn ghost" href="#prompts">Prompts</a><a class="btn primary" href="../#contact">Talk to me</a></div>
@@ -96,7 +96,7 @@
 
   <section class="block" id="catches" aria-labelledby="catches-title">
     <div class="wrap">
-      <div class="group-head"><h2 id="catches-title">Catches <em>that became rules</em></h2><p>What went wrong, how it was found, and what changed.</p></div>
+      <div class="group-head"><h2 id="catches-title">Catches <em>that became rules</em></h2><p>AI agent failures from real projects: what went wrong, how it was found, and what changed.</p></div>
       <div class="catches">
         <article class="catch">
           <h3>56 green tests, 0 rows on screen</h3>
@@ -134,7 +134,7 @@
 
   <section class="block" id="methods" aria-labelledby="methods-title">
     <div class="wrap">
-      <div class="group-head"><h2 id="methods-title">Methods</h2><p>The structures I put around agents so their work holds up.</p></div>
+      <div class="group-head"><h2 id="methods-title">Methods</h2><p>Evals, guardrails and human review: the structures I put around agents so their work holds up.</p></div>
       <div class="methods">
         <div><h3>Receipts, not reports</h3><p>A completion claim needs proof that the agent looked at the real surface this turn. A new module needs a live caller, and that caller has to have run. The proof is written by the system, never typed by the agent. A hook blocks the "done" message until it exists.</p></div>
         <div><h3>Gates can fail, or they aren't gates</h3><p>Each check has seeded failures it must catch. One project's census runs 872 checks, 21 of them seeded to fail on purpose. A checker that answers "fine" to everything would score 100% without them.</p></div>

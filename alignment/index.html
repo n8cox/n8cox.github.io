@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meet Rayla, the AI that picks up where yesterday left off · Nathan Cox</title>
-<meta name="description" content="ALIGNMENT began as a phone game. Seven months later it is where Rayla works: each Claude session wakes, reads yesterday's journal, looks at the real app, and carries on the work under one name.">
+<title>Meet Rayla: AI Agent Memory Between Sessions · Nathan Cox</title>
+<meta name="description" content="ALIGNMENT is a visual workspace for AI agents where memory lasts between Claude Code sessions. Meet Rayla, who wakes, reads her journal and carries on the work.">
 <meta name="theme-color" content="#F2F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E151B" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://n8cox.github.io/alignment/">
@@ -20,11 +20,11 @@
 <meta property="og:image:alt" content="The Waking Corridor in ALIGNMENT: a spine of nodes labelled awake, look, motion, habits and memory, with senses on either side.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Meet Rayla: the AI that picks up where yesterday left off","url":"https://n8cox.github.io/alignment/","inLanguage":"en","datePublished":"2026-12-03","image":"https://n8cox.github.io/img/og-alignment.jpg","author":{"@type":"Person","name":"Nathan Cox","url":"https://n8cox.github.io/"},"about":{"@type":"SoftwareApplication","name":"ALIGNMENT","applicationCategory":"DeveloperApplication"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Meet Rayla: the AI that picks up where yesterday left off","url":"https://n8cox.github.io/alignment/","inLanguage":"en","datePublished":"2026-12-03","dateModified":"2026-12-14","image":"https://n8cox.github.io/img/og-alignment.jpg","author":{"@type":"Person","name":"Nathan Cox","url":"https://n8cox.github.io/"},"about":{"@type":"SoftwareApplication","name":"ALIGNMENT","applicationCategory":"DeveloperApplication"},"keywords":["AI agent memory","Claude Code","persistent memory between sessions","visual workspace for AI","is-ought problem","AI alignment"]}
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1213a">
+<link rel="stylesheet" href="../site.css?v=1214a">
 <style>
 .story{max-width:46rem}
 .story h3{margin-top:2.2rem}
@@ -101,7 +101,7 @@ details.fac summary span{opacity:.65;margin-left:.4em}
 
   <section class="page-head al-head">
     <div class="wrap">
-      <p class="big">My approach to a UI for AI: a graph you can walk through instead of a chat log. It began in May 2026 as a phone game. Seven months and 4,911 commits later, it is where Rayla works.</p>
+      <p class="big">My approach to a UI for AI: a graph you can walk through instead of a chat log, with AI agent memory that lasts between Claude Code sessions. It began in May 2026 as a phone game. Seven months and 4,911 commits later, it is where Rayla works.</p>
       <div class="stats">
         <div><b>4,911</b>commits, May 6 to Dec 1, 2026</div>
         <div><b>1,055</b>nodes in the Forest Garden alone</div>
@@ -206,7 +206,7 @@ details.fac summary span{opacity:.65;margin-left:.4em}
       </ul>
       <p class="fruit-intro">In the Forest Garden, a tree that matures bears fruit. The fruit ripens, falls, and plants a new tree that inherits from its parent. ALIGNMENT works the same way: when a workflow proves itself inside it, I cut it into a clean repo that stands on its own.</p>
       <ol class="fruit solo">
-        <li><a class="f-img" href="../node-driver-demo/"><img src="../img/nd-outline-loop.webp" width="800" height="344" loading="lazy" decoding="async" alt="Node Driver: an outline where several AI models answer the same bullet."></a><div><small>Sep 2026 &middot; public</small><strong>Node Driver</strong><p>Began as ALIGNMENT&rsquo;s outliner, the Node Driver tab above. Now a standalone outliner where several models answer the same bullet and one sentence lands, with every answer kept. Its test app, Pulse Board, proves an AI ensemble can ship from an empty repo with no private ALIGNMENT dependencies.</p><a href="https://github.com/n8cox/node-driver">Repo</a> &middot; <a href="../node-driver-demo/">Demo</a></div></li>
+        <li><a class="f-img" href="../node-driver-demo/"><img src="../img/nd-outline-loop.webp" width="800" height="344" loading="lazy" decoding="async" alt="Node Driver, an AI ensemble output manager: several models answer the same bullet in an outline."></a><div><small>Sep 2026 &middot; public</small><strong>Node Driver</strong><p>Began as ALIGNMENT&rsquo;s outliner, the Node Driver tab above. Now a standalone AI ensemble output manager: several models answer the same bullet and one sentence lands, with every answer kept and credited. Its test app, Pulse Board, proves an AI ensemble can ship from an empty repo with no private ALIGNMENT dependencies.</p><a href="https://github.com/n8cox/node-driver">Repo</a> &middot; <a href="../node-driver-demo/">Demo</a></div></li>
       </ol>
       <div class="next-fruit">
         <h3>Next: let ALIGNMENT pick its own fruit</h3>
@@ -290,7 +290,7 @@ details.fac summary span{opacity:.65;margin-left:.4em}
 
   <section class="block" id="seams" aria-labelledby="seams-title">
     <div class="wrap">
-      <div class="group-head"><h2 id="seams-title">The seams</h2><p>A session can end three ways. Each one loses something different, and each has its own way back.</p></div>
+      <div class="group-head"><h2 id="seams-title">The seams</h2><p>A Claude Code session can end three ways: a usage limit, context compaction or a restart. Each one loses something different, and each has its own way back.</p></div>
       <figure class="shot" style="max-width:520px"><img src="whole-body.webp" width="704" height="868" loading="lazy" alt="ALIGNMENT's home view: a vertical spine with sensing branches at the top, a fan of faculties in the middle and a row of grove trees at the bottom."><figcaption>The home view a session wakes into: senses at the top, faculties down the spine, the groves at the root.</figcaption></figure>
       <div class="seams">
         <article><h3>The session limit</h3><dl>
@@ -298,7 +298,7 @@ details.fac summary span{opacity:.65;margin-left:.4em}
           <dt>What carries</dt><dd>A handoff journal, durable memories, and git.</dd>
           </dl><details><summary>How, and the catch that shaped it</summary><dl><dt>How</dt><dd>The usage meter writes to a file the session can read, so it feels the limit coming and writes its handoff first (May 28). Since June 1 the platform, not the session, owns the resume.</dd>
           <dt>The catch that shaped it</dt><dd>The usage sensor once didn't survive a seam: its registration lived in settings outside the repo and was silently dropped. Now the required wiring is a tracked file, and one command puts it back.</dd></dl></details></article>
-        <article><h3>Compaction</h3><dl>
+        <article><h3>Context compaction</h3><dl>
           <dt>What is lost</dt><dd>Detail. The conversation is summarized to make room.</dd>
           <dt>What carries</dt><dd>Whatever was written down before the summary.</dd>
           </dl><details><summary>How, and the catch that shaped it</summary><dl><dt>How</dt><dd>A hook fires before every compaction and runs the wrap-up checklist: reflect, capture, secure, plus an audit of uncommitted work (June 19). After a compaction, the summary is treated as suspect until checked against the real state.</dd>
@@ -316,7 +316,7 @@ details.fac summary span{opacity:.65;margin-left:.4em}
   </section>
   <section class="block" id="is-ought" aria-labelledby="isought-title">
     <div class="wrap">
-      <div class="group-head"><h2 id="isought-title">Is and ought, <em>Hume&rsquo;s bypass</em></h2><p>Facts can&rsquo;t say what a system is for. So a person writes that part, and the system only reads it.</p></div>
+      <div class="group-head"><h2 id="isought-title">Is and ought, <em>Hume&rsquo;s bypass</em></h2><p>Hume&rsquo;s is&ndash;ought problem, applied to AI alignment: facts can&rsquo;t say what a system is for. So a person writes that part, and the system only reads it.</p></div>
       <div class="io">
         <figure class="shot"><img src="telos-field.webp" width="940" height="800" loading="lazy" alt="ALIGNMENT's Telos field: the planted goal branches in at the upper left, a green band of 324 aligned parts at the top, an amber band of 290 and a red band of 0, with gap nodes fanning out below."><figcaption>The Telos field, live Dec 13. 614 parts measured against the planted goal: 324 meet it, 290 have a gap, 0 critical.</figcaption></figure>
         <div class="io-side">
