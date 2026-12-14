@@ -2,14 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Node Driver: Multi-Model AI Outliner Demo · Nathan Cox</title>
-<meta name="description" content="Try Node Driver, an open-source AI outliner: ask a bullet, several models answer, and they agree on one plain sentence with every answer kept underneath.">
+<title>Node Driver: AI Ensemble Output Manager · Nathan Cox</title>
+<meta name="description" content="Node Driver is an open-source AI ensemble output manager. Ask several AI models one question, get one agreed sentence, and keep every answer. Try the demo.">
 <link rel="canonical" href="https://n8cox.github.io/node-driver-demo/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nathan Cox">
-<meta property="og:title" content="Node Driver demo · Nathan Cox">
-<meta property="og:description" content="An outliner where you and several AI models work in the same document. Ask a bullet and the ensemble agrees on one plain sentence, with each model's answer folded underneath.">
+<meta property="og:title" content="Node Driver: AI ensemble output manager">
+<meta property="og:description" content="Ask several AI models one question. The ensemble agrees on one plain sentence, with each model's answer kept, credited and folded underneath.">
 <meta property="og:url" content="https://n8cox.github.io/node-driver-demo/">
 <meta property="og:image" content="https://n8cox.github.io/img/og-node-driver.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Node Driver: a question in an outline, answered by the ensemble with one sentence and each model's answer folded underneath.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Node Driver","url":"https://n8cox.github.io/node-driver-demo/","codeRepository":"https://github.com/n8cox/node-driver","programmingLanguage":["TypeScript","JavaScript"],"license":"https://opensource.org/licenses/MIT","creator":{"@type":"Person","name":"Nathan Cox","url":"https://n8cox.github.io/"},"description":"Open-source outliner where you and several AI models work in the same document: ask a bullet and every installed model answers, agreed down to one plain sentence with each answer folded underneath."}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Node Driver","url":"https://n8cox.github.io/node-driver-demo/","codeRepository":"https://github.com/n8cox/node-driver","programmingLanguage":["TypeScript","JavaScript"],"license":"https://opensource.org/licenses/MIT","creator":{"@type":"Person","name":"Nathan Cox","url":"https://n8cox.github.io/"},"description":"Open-source AI ensemble output manager: ask one question and every installed model answers, agreed down to one plain sentence with each model's answer kept, credited and folded underneath."}
 </script>
 <style>
 /* Layout: one-screen tool. Identity strip on top, tab bar, then the working surface
@@ -315,7 +315,7 @@ function linearize(name, text) {
 /* ---------- Sample project file (Node Driver's own plan, as Markdown) ---------- */
 const SAMPLE_NAME = 'node-driver/ROADMAP.md';
 const SAMPLE = `# Node Driver
-An outliner where you and several AI models work in the same document.
+An AI ensemble output manager: several models answer, one sentence lands, every answer is kept.
 ## Try it: ask the ensemble
 - What should a team check before announcing a launch date?
 ## In the app
@@ -430,7 +430,7 @@ function renderSide() {
         <kbd>Backspace</kbd><span>On an empty bullet, remove it</span>
         <kbd>⌘ Enter</kbd><span>Ask the ensemble</span></div></section>
       <section class="soon"><h2>Ask the ensemble</h2>
-        <p>In the Node Driver app, ⌘Enter on a bullet asks every model installed on your Mac. One drafts a plain sentence from all the answers, the others approve it or offer better wording, and each model's own answer is folded underneath.</p>
+        <p>Node Driver manages what an AI ensemble gives back. In the app, ⌘Enter on a bullet asks every model installed on your Mac. One drafts a plain sentence from all the answers, the others approve it or offer better wording, and each model's own answer is folded underneath.</p>
         <p style="margin-top:6px">No model runs on this page. The first bullet has a pre-written answer to show the shape: put the cursor on it and press ⌘Enter.</p></section>
       <p>Your edits stay in this browser only. Nothing is uploaded.</p>`;
   } else {
