@@ -844,4 +844,3 @@ nav a { padding-block: 8px; display: inline-block; }
 .qa details { border-bottom: 1px solid var(--line); }
 .qa summary { cursor: pointer; padding: 14px 0; font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
 .qa p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
-.jb .screens .s-pair:has(> figure:only-child) { grid-template-columns: minmax(0, 518px); justify-content: center; }
