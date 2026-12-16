@@ -869,3 +869,6 @@ nav a { padding-block: 8px; display: inline-block; }
   .jsteps, .jsteps.n3 { max-width: none; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; overscroll-behavior-x: contain; }
   .jsteps li { scroll-snap-align: start; }
 }
+
+/* Coaching card: land below the sticky header */
+#coaching { scroll-margin-top: 84px; }
