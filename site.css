@@ -872,3 +872,30 @@ nav a { padding-block: 8px; display: inline-block; }
 
 /* Coaching card: land below the sticky header */
 #coaching { scroll-margin-top: 84px; }
+
+/* "Solo" crossed out, with the correction written above it */
+.not-solo { position: relative; padding-top: 1.15em; }
+.not-solo s { text-decoration: none; position: relative; white-space: nowrap; color: var(--muted); }
+.not-solo s::after { content: ""; position: absolute; left: -6%; right: -6%; top: 52%; height: 0.11em; background: var(--jb-orange); border-radius: 2px; transform: rotate(-5deg); }
+.friends-note { position: absolute; left: -4px; top: -6px; min-height: 44px; padding: 4px 6px; border: 0; background: none; font: 700 max(0.62em, 19px)/1.2 var(--display); letter-spacing: 0; color: #B5500F; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; transform: rotate(-3deg); transform-origin: left bottom; }
+.friends-note:hover { color: var(--fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .friends-note { color: #F0935A; } }
+:root[data-theme="dark"] .friends-note { color: #F0935A; }
+
+.friends { width: min(680px, calc(100vw - 24px)); max-height: min(86vh, 860px); overflow: auto; overscroll-behavior: contain; padding: 0 24px 24px; border: 3px solid var(--ink); border-radius: 10px; background: var(--jb-paper); color: var(--ink); box-shadow: 8px 8px 0 var(--jb-orange); }
+.friends::backdrop { background: rgba(20, 17, 15, 0.72); }
+.friends-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -24px; padding: 14px 16px 10px 24px; background: var(--jb-paper); }
+.friends-head h2 { margin: 0; font-size: 1.7rem; line-height: 1.1; color: var(--ink); }
+.friends-close { width: 44px; height: 44px; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--ink); cursor: pointer; }
+.friends-lead { margin: 0 0 18px; }
+.friends ul { list-style: none; margin: 0; padding: 0; }
+.friend { padding: 16px 0; border-top: 1px solid #CDBFA8; }
+.friend.lead { padding: 0; margin-bottom: 8px; border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #FFF8EC; }
+.friend.lead > div { padding: 14px 18px 16px; }
+.friend.lead img { display: block; width: 100%; height: auto; padding-top: 14px; background: linear-gradient(#F3B04A, var(--jb-orange)); border-bottom: 3px solid var(--ink); }
+.friend.lead + .friend { border-top: 0; }
+.friend h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--ink); }
+.friend p { margin: 0 0 4px; }
+.friend time { font: 0.8rem var(--mono); color: #5C5248; }
+.friends a { color: #0B6670; }
+.friends-foot { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #CDBFA8; }
