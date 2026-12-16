@@ -899,3 +899,13 @@ nav a { padding-block: 8px; display: inline-block; }
 .friend time { font: 0.8rem var(--mono); color: #5C5248; }
 .friends a { color: #0B6670; }
 .friends-foot { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #CDBFA8; }
+
+/* Short fiction: three covers, premise, a passage */
+.fiction-h { font: 600 1.35rem var(--display); margin: 40px 0 14px; scroll-margin-top: 80px; }
+.fiction { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fiction li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; padding-bottom: 18px; }
+.fiction img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.fiction h4 { font: 600 1.3rem Georgia, "Times New Roman", serif; margin: 16px 18px 6px; }
+.fiction p { margin: 0 18px; color: var(--muted); }
+.fiction blockquote { margin: 14px 18px 0; padding: 0 0 0 14px; border-left: 2px solid var(--accent); font: italic 1.02rem/1.55 Georgia, "Times New Roman", serif; }
+@media (max-width: 820px) { .fiction { grid-template-columns: 1fr; } }
