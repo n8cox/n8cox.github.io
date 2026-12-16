@@ -261,6 +261,9 @@ figcaption { font-family: var(--mono); font-size: 0.72rem; margin-top: 8px; opac
 .jb .chips span { font-family: var(--mono); font-size: 0.72rem; border: 2px solid var(--ink); border-radius: 4px; padding: 1px 8px; background: #fff; }
 .jb .later { margin-top: 22px; }
 .jb .play { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 18px; border: 3px solid var(--ink); border-radius: 6px; background: var(--jb-orange); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); }
+.jb .join { background: #FFF8EC; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 var(--ink); padding: 14px 18px; margin: 20px 0 0; max-width: 46em; }
+.jb .join h3 { font-family: var(--display); font-size: 1.25rem; line-height: 1.2; color: var(--ink); margin: 0 0 6px; }
+.jb .join p { margin: 0 0 8px; } .jb .join p:last-child { margin: 0; }
 .jb .play-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px; }
 .jb .play-row .play { margin-top: 0; }
 .jb .play.guide { background: #FFF8EC; }
