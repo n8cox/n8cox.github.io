@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JetBike Jousting build tracker | Nathan Cox</title>
+  <meta name="description" content="Every public release of JetBike Jousting: how often the game ships, the updates, the show-stopper bugs that went live and how long each took to fix.">
+  <link rel="canonical" href="https://n8cox.github.io/jetbike-tracker/">
+  <meta property="og:title" content="JetBike Jousting build tracker">
+  <meta property="og:description" content="How often the game ships, what it added, what it broke and how fast it was fixed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n8cox.github.io/jetbike-tracker/">
+  <meta property="og:image" content="https://n8cox.github.io/img/jb-keyart-1280.webp">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="root"><noscript><p>This board needs JavaScript. Every release is also listed at <a href="https://github.com/n8cox/jetbike-play/commits/main">github.com/n8cox/jetbike-play</a>.</p></noscript></div>
+  <footer class="notes">
+    <section>
+      <h2>Why Pulse Board</h2>
+      <p>This page is a modified <a href="https://github.com/n8cox/pulse-board">Pulse Board</a>, a small status board I picked as the test case for <a href="../node-driver-demo/">Node Driver</a>, my AI ensemble output manager. It was small enough for AI agents to build from an empty folder, over and over, from the same brief.</p>
+      <p>On September 22 and 23, Claude and Grok built it together five times that way. The board was never the point. Each run showed me where Node Driver was clumsy or missing something, and I used that to improve what it does and how it feels to use.</p>
+      <p>The method is auto-research, sourced from Andrej Karpathy&rsquo;s <a href="https://github.com/karpathy/autoresearch">autoresearch</a>: agents try a change, test it, keep what works, throw out what doesn&rsquo;t and go again.</p>
+      <p>Now Pulse Board has a real job: plotting JetBike Jousting&rsquo;s production.</p>
+    </section>
+    <section>
+      <h2>How to read it</h2>
+      <p><b>Show-stopper:</b> the live game wouldn&rsquo;t start, or couldn&rsquo;t be played, for somebody. <b>Bug:</b> serious, but the game still ran.</p>
+      <p><b>Estimated uptime:</b> no monitor was running, so this comes from the outages I logged. It counts each one at its longest, and only when the game was down for everyone. Trouble on a single device is logged but doesn&rsquo;t lower the number.</p>
+      <p><b>Site is up:</b> your browser asks the game&rsquo;s site once a minute while this page is open. It proves the page is being served, not that every bout runs.</p>
+      <p>New releases show up by themselves. I add the bugs and highlights by hand. Times are US Eastern.</p>
+    </section>
+  </footer>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
