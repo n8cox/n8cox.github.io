@@ -849,7 +849,7 @@ nav a { padding-block: 8px; display: inline-block; }
 .qa p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
 
 /* Job stories: one job per row, told in a few numbered frames */
-.job { padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
+.job { scroll-margin-top: 64px; padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
 .job:last-child { border-bottom: 0; }
 .job header { max-width: 720px; margin-bottom: 14px; }
 .job header h3 { font-family: var(--display); font-size: 1.25rem; margin: 6px 0 6px; }
