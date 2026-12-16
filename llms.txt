@@ -27,6 +27,7 @@ Freelance, consulting or a long engagement, in any field and at any size; he wou
 - Spec-to-app builds: internal tools, portals and AI features built with AI agents from a spec he writes and the client approves; open to subcontracting for agencies and studios. Starts with one feature.
 - Playable training and business games: training people will finish and games people line up for. Starts with a short design doc and one playable loop.
 - Production audits: where an operation's hours go and where handoffs break, the SOPs that fix it, and which steps AI can take over. Starts with a walk-through of one job.
+- Coaching: one-on-one, make your own game with AI or get any AI setup working on a real task; the client drives and he coaches. First session, 90 minutes, $200; four weeks, an hour a week plus short questions in between, $600. The first three people get the four weeks for $300 in exchange for an honest review. https://n8cox.github.io/#coaching
 - How a project runs: show him the paper, a written spec you approve, a pilot on a real job, handoff with docs.
 - Contact: nathantoddcox@gmail.com
 
