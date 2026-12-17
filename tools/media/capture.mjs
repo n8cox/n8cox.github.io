@@ -24,7 +24,8 @@ const OUT = path.resolve(opt("--out", "media-frames"));
 const FPS = +opt("--fps", 60), DT = 1000 / FPS;
 const ONLY = opt("--shots", "");
 const QUALITY = +opt("--quality", 92);
-const MAXF = +opt("--max-frames", 0);   // a quick look: stop a shot after this many recorded frames
+const MAXF = +opt("--max-frames", 0);
+const BUDGET = +opt("--minutes", 0) * 60000;   // wall-clock cap: stop and keep what's recorded rather than lose it all to a job timeout   // a quick look: stop a shot after this many recorded frames
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ── the views ──
@@ -101,6 +102,9 @@ const SHIM = (pad, save) => `(() => {
       result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
       score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, tti: b && b.tti ? Math.min(99, b.tti()) : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
   };
+  // the tiny version stamp in the corner is for testers; the site's caption dates the footage instead
+  addEventListener("DOMContentLoaded", () => { const st = document.createElement("style");
+    st.textContent = 'div[style*="left: 6px; bottom: 2px"]{visibility:hidden!important}'; document.head.appendChild(st); });
   // scripted runs: no telemetry, no tester prompts, no cold open (the game's own rules for a driven browser)
   try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => true, configurable: true }); } catch (e) {}
   try { if (!localStorage.getItem("jbj.save.v1")) localStorage.setItem("jbj.save.v1", ${JSON.stringify(JSON.stringify(save))}); } catch (e) {}
@@ -211,6 +215,7 @@ async function shoot(name, shot) {
     }
     if (Date.now() - lastNote > 30000) { lastNote = Date.now(); log(name, `game ${(k.now / 1000).toFixed(1)} s · ${frames} frames · ${full ? "full" : "small"} · ${st ? `${st.inBout ? "bout " + st.phase : st.mode ?? (st.step || "menu")}` : "loading"}`); }
     if (st && readyAt !== null && (shot.done(st, k.now - readyAt, k) || (MAXF && frames >= MAXF))) break;
+    if (BUDGET && Date.now() - wall0 > BUDGET) { log(name, "out of time, keeping what's recorded"); break; }
     if (readyAt === null && Date.now() - wall0 > 240000) { log(name, "never became ready"); break; }
   }
   const wall = (Date.now() - (wallReady ?? wall0)) / 1000;

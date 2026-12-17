@@ -43,7 +43,8 @@ jobs:
           go=false
           if [ "${{ inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then go=true
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
-          shots='${{ inputs.shots }}'; [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage"
+          shots='${{ inputs.shots }}'; [ "${{ github.event_name }}" = "push" ] && shots=$(tr -d ' \n' < tools/media/go)
+          [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
           echo "recapture: $go"
@@ -68,7 +69,7 @@ jobs:
           # Ubuntu 24 blocks the user namespaces Chrome's sandbox needs; allow them on this throwaway runner
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Record ${{ matrix.shot }}
-        run: node tools/media/capture.mjs --chrome "$CHROME" --base "$PLAY" --out "$RUNNER_TEMP/f" --shots ${{ matrix.shot }}
+        run: node tools/media/capture.mjs --chrome "$CHROME" --base "$PLAY" --out "$RUNNER_TEMP/f" --shots ${{ matrix.shot }} --minutes 215
       - name: Cut
         run: |
           mkdir -p "$RUNNER_TEMP/site/img" "$RUNNER_TEMP/site/reel"
