@@ -17,6 +17,7 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] :
 const FR = path.resolve(opt("--frames", "media-frames"));
 const SITE = path.resolve(opt("--site", "."));
 const ONLY = opt("--only", "");
+const PARTS = opt("--reel-parts", ""), JOIN = opt("--reel-join", "");
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 const shots = {};
@@ -104,7 +105,6 @@ for (const c of CLIPS) {
 
 // The reel is built in two steps so each shot can be recorded on its own machine:
 // --reel-parts DIR encodes this machine's parts near-losslessly; --reel-join DIR dissolves all of them into one film.
-const PARTS = opt("--reel-parts", ""), JOIN = opt("--reel-join", "");
 const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" }).status === 0;
 if (PARTS && want("reel")) {
   fs.mkdirSync(PARTS, { recursive: true });
