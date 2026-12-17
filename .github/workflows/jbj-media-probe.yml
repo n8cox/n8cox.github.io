@@ -20,6 +20,8 @@ jobs:
           echo "CHROME=$(tail -1 chs.txt | awk '{print $2}')" >> "$GITHUB_ENV"
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           nproc; free -g
+          # Ubuntu 24 blocks the user namespaces Chrome's sandbox needs; allow them for this runner
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Record a little of each view
         run: |
           node tools/media/capture.mjs --chrome "$CHROME" --out "$RUNNER_TEMP/f" --shots wide-joust,phone-joust --max-frames 420 2>&1 | tee probe.log || true
