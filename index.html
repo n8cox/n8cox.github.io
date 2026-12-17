@@ -110,7 +110,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=1217">
+<link rel="stylesheet" href="site.css?v=1217b">
 <style>
 .fold{border-top:1px solid var(--line)}.fold>summary{cursor:pointer;list-style:none;padding-block:20px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 1.2rem var(--mono);color:var(--accent)}.fold[open]>summary::before{content:"\2212"}
@@ -216,6 +216,17 @@
             </dl>
             <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: LT and RT on Xbox, L2 and R2 on PlayStation.</p>
           </details>
+          <dl class="facts built">
+            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+          <div class="keyart"><dt>Key art</dt><dd>
+        <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="404px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
+        <div class="k-set">
+          <img src="img/jb-icon.webp" style="--w:180" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
+          <img src="img/jb-icon.webp" style="--w:120" width="360" height="360" loading="lazy" decoding="async" alt="">
+          <img src="img/jb-icon-sm.webp" style="--w:60" width="128" height="128" loading="lazy" decoding="async" alt="">
+        </div>
+          </dd></div>
+        </dl>
         </div>
       </div>
       <figure class="screens">
@@ -226,8 +237,7 @@
         </div>
         
       </figure>
-      <details class="fold"><summary><b>How it&rsquo;s built</b><span>The systems, the tools, key art and phone play</span></summary>
-      <div class="show-grid">
+      <div class="made">
         <dl class="facts">
             <div><dt>What I built</dt><dd>
               <ul>
@@ -239,17 +249,6 @@
                 <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
               </ul></dd></div>
         </dl>
-        <dl class="facts">
-            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
-          <div class="keyart"><dt>Key art</dt><dd>
-        <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="404px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
-        <div class="k-set">
-          <img src="img/jb-icon.webp" style="--w:180" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
-          <img src="img/jb-icon.webp" style="--w:120" width="360" height="360" loading="lazy" decoding="async" alt="">
-          <img src="img/jb-icon-sm.webp" style="--w:60" width="128" height="128" loading="lazy" decoding="async" alt="">
-        </div>
-          </dd></div>
-        </dl>
       </div>
       <figure class="upright">
         <figcaption><b>Also plays upright, by touch</b></figcaption>
@@ -260,7 +259,6 @@
           <img style="--r:432/768;--g:0.5625" src="img/jb-garage-loop.webp" width="360" height="640" loading="lazy" decoding="async" alt="Phone, upright: the Armourer, a rider on the stand with gear slots and armour for sale.">
         </div>
       </figure>
-      </details>
     </div>
   </section>
 
