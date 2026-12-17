@@ -927,3 +927,11 @@ nav a { padding-block: 8px; display: inline-block; }
 @media (max-width: 700px) { .jb .screens { margin-top: 24px; } }
 /* JetBike: the "Come build it with me" card sits in the right column under How it's built */
 .jb .shots .join { grid-column: span 6; margin-top: 8px; max-width: none; }
+/* JetBike: "Help Build JBJ" folds like the Controls card */
+.jb .join summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; }
+.jb .join summary::-webkit-details-marker { display: none; }
+.jb .join summary::before { content: "+"; font: 700 1.1rem var(--mono); }
+.jb .join[open] summary::before { content: "\2212"; }
+.jb .join summary h3 { margin: 0; font-size: 1.05rem; text-transform: uppercase; }
+.jb .join[open] summary { margin-bottom: 8px; }
+.jb .join summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
