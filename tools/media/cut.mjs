@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // cut.mjs — turns capture.mjs's frames into the portfolio's clips.
 //
-//   node tools/media/cut.mjs --frames <capture out dir> [--site .] [--only name,name]
+//   node tools/media/cut.mjs --frames <capture out dir> [--site .] [--only name,name] [--reel-parts DIR] [--report file]
+//   node tools/media/cut.mjs --reel-join DIR [--site .]
 //
 // Each clip below names a recorded shot and a moment in it (from the game's own events: the launch, each blow
 // landing, the result, the shop opening), so the cut follows the action even when a bout plays out differently.
@@ -30,18 +31,23 @@ const ev = (L, kind, where) => L.events.filter((e) => e.kind === kind && (!where
 
 // pick a window [a, b] (ms of game time) around the chosen moment, kept inside the recording
 function windowOf(L, c) {
-  const first = L.states[0].t, last = L.states[L.states.length - 1].t;
   let at;
-  if (c.at === "start") at = first;
+  if (c.at === "start") at = L.states[0].t;
   else {
     const list = ev(L, c.at, c.where);
     if (!list.length) return null;
     at = (c.pick === "last" ? list[list.length - 1] : list[Math.min(c.pick || 0, list.length - 1)]).t;
   }
+  // frames are only recorded around the moments that matter, so keep the window inside the run of frames holding `at`
+  const gap = 1.5 * 1000 / L.fps, i = frameAt(L, at), S = L.states;
+  let lo = i, hi = i;
+  while (lo > 0 && S[lo].t - S[lo - 1].t <= gap) lo--;
+  while (hi < S.length - 1 && S[hi + 1].t - S[hi].t <= gap) hi++;
+  const first = S[lo].t, last = S[hi].t;
   let a = at + c.from * 1000, b = at + c.to * 1000;
   if (a < first) { b += first - a; a = first; }
   if (b > last) { a -= b - last; b = last; }
-  return a < first ? null : [a, b];
+  return a < first || b - a < 0.6 * (c.to - c.from) * 1000 ? null : [a, b];
 }
 
 // The site's clips. size = output width; posters reuse the old animated-WebP names so every page link stays valid.
@@ -87,7 +93,7 @@ function framesFor(c) {
 const made = [], missing = [];
 const want = (n) => !ONLY || ONLY.split(",").includes(n);
 for (const c of CLIPS) {
-  if (!want(c.name)) continue;
+  if (!want(c.name) || JOIN || !shot(c.shot)) continue;
   const f = framesFor(c);
   if (!f || f.n < 30) { missing.push(c.name); log(c.name, "skipped: no such moment in", c.shot); continue; }
   const r = loop({ in: path.join(FR, c.shot, "%06d.jpg"), rate: f.L.fps, startNumber: f.start, dur: f.dur, speed: 1,
@@ -96,13 +102,29 @@ for (const c of CLIPS) {
   log(c.name, `${c.out}: ${(r.bytes / 1e6).toFixed(2)} MB, ${f.dur.toFixed(1)} s`);
 }
 
-if (want("reel")) {
-  const segs = REEL.parts.map(framesFor).filter(Boolean);
+// The reel is built in two steps so each shot can be recorded on its own machine:
+// --reel-parts DIR encodes this machine's parts near-losslessly; --reel-join DIR dissolves all of them into one film.
+const PARTS = opt("--reel-parts", ""), JOIN = opt("--reel-join", "");
+const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" }).status === 0;
+if (PARTS && want("reel")) {
+  fs.mkdirSync(PARTS, { recursive: true });
+  REEL.parts.forEach((p, i) => {
+    const f = framesFor(p); if (!f || f.n < 30) return;
+    const out = path.join(PARTS, `part-${i}.mp4`);
+    if (ff(["-framerate", String(f.L.fps), "-start_number", String(f.start), "-t", String(f.dur), "-i", path.join(FR, f.L.shot, "%06d.jpg"),
+      "-vf", `fps=${REEL.fps},scale=${REEL.width}:-2:flags=lanczos,format=yuv420p`, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", out])) {
+      fs.writeFileSync(out.replace(/\.mp4$/, ".json"), JSON.stringify({ i, dur: f.dur, shot: p.shot, at: p.at }));
+      log("reel part", i, p.shot, p.at, f.dur.toFixed(1) + " s");
+    }
+  });
+}
+if (JOIN) {
+  const segs = fs.readdirSync(JOIN).filter((f) => /^part-\d+\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(JOIN, f), "utf8"))).sort((a, b) => a.i - b.i);
   if (segs.length >= 3) {
-    const args = [], X = REEL.xf;
-    segs.forEach((f, i) => args.push("-framerate", String(f.L.fps), "-start_number", String(f.start), "-t", String(f.dur), "-i", path.join(FR, f.L.shot, "%06d.jpg")));
-    const pre = segs.map((f, i) => `[${i}:v]fps=${REEL.fps},scale=${REEL.width}:-2:flags=lanczos,format=yuv420p,setpts=PTS-STARTPTS[s${i}]`);
-    let chain = [], acc = "s0", t = segs[0].dur;
+    const X = REEL.xf, args = [];
+    segs.forEach((g) => args.push("-i", path.join(JOIN, `part-${g.i}.mp4`)));
+    const pre = segs.map((g, i) => `[${i}:v]setpts=PTS-STARTPTS[s${i}]`);
+    const chain = []; let acc = "s0", t = segs[0].dur;
     for (let i = 1; i < segs.length; i++) {
       const o = i === segs.length - 1 ? "x" : `x${i}`;
       chain.push(`[${acc}][s${i}]xfade=transition=fade:duration=${X}:offset=${(t - X).toFixed(4)}[${o}]`);
@@ -111,20 +133,17 @@ if (want("reel")) {
     // fade in from black and out to black so the reel starts and ends cleanly
     const g = [...pre, ...chain, `[x]fade=t=in:st=0:d=0.4,fade=t=out:st=${(t - 0.6).toFixed(3)}:d=0.6,format=yuv420p[v]`].join(";");
     const out = path.join(SITE, REEL.out);
-    const r = spawnSync("ffmpeg", ["-v", "error", "-y", ...args, "-filter_complex", g, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "slow",
-      "-crf", String(REEL.crf), "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", String(REEL.fps * 2), "-movflags", "+faststart", out], { stdio: "inherit" });
-    if (r.status === 0) {
+    if (ff([...args, "-filter_complex", g, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(REEL.crf), "-profile:v", "high",
+      "-pix_fmt", "yuv420p", "-g", String(REEL.fps * 2), "-movflags", "+faststart", out])) {
       // the poster is a moment of contact, not the black first frame
-      const b = segs[2] || segs[1];
-      spawnSync("ffmpeg", ["-v", "error", "-y", "-start_number", String(b.start + Math.round(b.L.fps * 2.6)), "-i", path.join(FR, b.L.shot, "%06d.jpg"),
-        "-frames:v", "1", "-vf", `scale=${REEL.width}:-2:flags=lanczos`, "-c:v", "libwebp", "-quality", "84", path.join(SITE, REEL.poster)], { stdio: "inherit" });
-      made.push({ clip: "reel", file: REEL.out, poster: REEL.poster, bytes: fs.statSync(out).size, seconds: +t.toFixed(1) });
+      const b = segs.find((g) => g.at === "blow") || segs[1];
+      ff(["-ss", "2.6", "-i", path.join(JOIN, `part-${b.i}.mp4`), "-frames:v", "1", "-c:v", "libwebp", "-quality", "84", path.join(SITE, REEL.poster)]);
+      made.push({ clip: "reel", file: REEL.out, poster: REEL.poster, bytes: fs.statSync(out).size, seconds: +t.toFixed(1), cuts: segs.length });
       log("reel", `${REEL.out}: ${(fs.statSync(out).size / 1e6).toFixed(2)} MB, ${t.toFixed(1)} s, ${segs.length} cuts`);
     } else missing.push("reel");
   } else missing.push("reel");
 }
 
-const meta = { cut: new Date().toISOString(), build: opt("--build", null), made, missing };
-fs.writeFileSync(path.join(FR, "cut.json"), JSON.stringify(meta, null, 1));
+const meta = { made, missing };
+fs.writeFileSync(opt("--report", path.join(FR, "cut.json")), JSON.stringify(meta, null, 1));
 console.log(JSON.stringify(meta, null, 1));
-process.exit(made.length ? 0 : 1);

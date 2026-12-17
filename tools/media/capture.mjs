@@ -34,12 +34,17 @@ const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false 
 
 // ── the shots: where to start, what to record, when to stop (all in game time) ──
 // rec(s): record this frame?  done(s, t): enough?  t = ms of game time since the page was ready
+// hot(s, k): draw this frame at full size. A software renderer takes seconds a frame at 1080p, so between the moments
+// the cut can use (the launch, the run-in to each blow, the result) the game plays on in a small window, and grows back
+// to full size half a second before it matters. Only full-size frames are recorded.
+const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
+  || s.phase === "RESOLVED" || s.momT < 2.6 || (k.resultAt !== undefined && k.sinceReady - k.resultAt < 4200);
 export const SHOTS = {
-  "wide-joust":   { view: WIDE,  q: "capture&demo", rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 5000) || t > 240000 },
-  "wide-inf8":    { view: WIDE,  q: "capture&demo&mode=inf8", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 45000) || t > 150000 },
-  "wide-journey": { view: WIDE,  q: "capture&demo&mode=journey", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 45000) || t > 150000 },
-  "phone-joust":  { view: PHONE, q: "capture&demo", rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 3000) || t > 240000 },
-  "phone-garage": { view: PHONE, q: "capture&autoplay=new", rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 16000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 16000) || t > 180000 },
+  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 4500) || t > 300000 },
+  "wide-inf8":    { view: WIDE,  q: "capture&demo&q=high&mode=inf8", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
+  "wide-journey": { view: WIDE,  q: "capture&demo&q=high&mode=journey", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
+  "phone-joust":  { view: PHONE, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 2 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY", rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 2 && k.now - k.lastBlow > 2500) || t > 300000 },
+  "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way
   "rva": { view: DEMO, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30,
     act: [{ at: 1500, js: "document.getElementById('goBtn').click()" }], rec: (s, k) => k.sinceReady > 1000, done: (s, t) => t > 135000 },
@@ -94,7 +99,7 @@ const SHIM = (pad, save) => `(() => {
     return { ready: !!J && (!boot || boot.classList.contains("gone")), inBout: !!b, phase: (b && b.phase) || null,
       mode: m ? (m.racers ? "inf8" : "journey") : null, momT: mom ? mom.t : 99, went: !!(launch && launch.went), grade: (launch && launch.grade) || null,
       result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
-      score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
+      score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, tti: b && b.tti ? Math.min(99, b.tti()) : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
   };
   // scripted runs: no telemetry, no tester prompts, no cold open (the game's own rules for a driven browser)
   try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => true, configurable: true }); } catch (e) {}
@@ -157,8 +162,14 @@ async function shoot(name, shot) {
   log(name, "→", url);
   await send("Page.navigate", { url });
 
-  let ticks = 1000, n = 0, frames = 0, readyAt = null, last = null, prev = {};
-  const k = { now: 0, recFor: 0 }, events = [], states = [];
+  let ticks = 1000, n = 0, frames = 0, readyAt = null, last = null, prev = {}, full = true, hotFor = 0;
+  const k = { now: 0, recFor: 0, blows: 0, lastBlow: 0 }, events = [], states = [];
+  const WARM = Math.round(500 / DT);   // frames at full size before recording: the page re-lays itself out
+  const size = async (big) => {
+    if (big === full) return; full = big;
+    const c = big ? v : { ...v, w: Math.round(v.w / 4), h: Math.round(v.h / 4) };
+    await send("Emulation.setDeviceMetricsOverride", { width: c.w, height: c.h, deviceScaleFactor: v.dpr, mobile: v.mobile, screenWidth: c.w, screenHeight: c.h });
+  };
   const wall0 = Date.now(); let wallReady = null, lastNote = 0;
   for (;;) {
     let st = null;
@@ -166,20 +177,24 @@ async function shoot(name, shot) {
       const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify(__vt.probe())) : null`, returnByValue: true }, 60000);
       st = r.result?.value ? JSON.parse(r.result.value) : null;
     } catch (e) { /* navigating */ }
+    // a plain page is ready once it has loaded and its web fonts have had a moment
+    if (st && shot.page) st.ready = st.doc === "complete" && n * DT > 1500;
     k.now = n * DT; k.sinceReady = readyAt === null ? -1 : k.now - readyAt;
     while (st && readyAt !== null && acts.length && k.sinceReady >= acts[0].at) {
       const a = acts.shift(); await send("Runtime.evaluate", { expression: a.js }).catch((e) => consoleErr.push("act: " + e.message));
       events.push({ t: Math.round(k.now), kind: "act", js: a.js.slice(0, 60) });
     }
-    const rec = !!(st && st.ready && readyAt !== null && shot.rec(st, k));
+    const hot = !shot.hot || !st || readyAt === null || shot.hot(st, k);
+    if (st && readyAt !== null) await size(hot);
+    hotFor = hot ? hotFor + 1 : 0;
+    const rec = !!(st && st.ready && readyAt !== null && hotFor > WARM && shot.rec(st, k));
     if (st) {
-      if (shot.page) st.ready = st.doc === "complete";
       if (st.ready && readyAt === null) { readyAt = k.now; wallReady = Date.now(); log(name, `ready after ${((Date.now() - wall0) / 1000).toFixed(0)} s`); }
       const t = Math.round(k.now);
       if (st.shop && !prev.shop) { k.shopAt = k.now; events.push({ t, kind: "shop" }); }
-      if (st.went && !prev.went) events.push({ t, kind: "go", where: st.inBout ? "joust" : st.mode });
+      if (st.went && !prev.went) { k.goAt = k.now; events.push({ t, kind: "go", where: st.inBout ? "joust" : st.mode }); }
       if (st.grade && st.grade !== prev.grade) events.push({ t, kind: "launch", grade: st.grade });
-      if (st.momT < 0.2 && (prev.momT ?? 99) > 0.2) events.push({ t, kind: "blow", where: st.inBout ? "joust" : st.mode, score: st.score });
+      if (st.momT < 0.2 && (prev.momT ?? 99) > 0.2) { k.blows++; k.lastBlow = k.now; events.push({ t, kind: "blow", where: st.inBout ? "joust" : st.mode, score: st.score }); }
       if (st.result && !prev.result) { k.resultAt = k.now - (readyAt ?? 0); events.push({ t, kind: "result", score: st.score }); }
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
@@ -194,7 +209,7 @@ async function shoot(name, shot) {
       if (bf.screenshotData) { last = Buffer.from(bf.screenshotData, "base64"); }
       if (last) { fs.writeFileSync(f, last); states.push({ i: frames, t: Math.round(k.now), phase: st.phase, mode: st.mode, score: st.score }); frames++; k.recFor += DT; }
     }
-    if (Date.now() - lastNote > 30000) { lastNote = Date.now(); log(name, `game ${(k.now / 1000).toFixed(1)} s · ${frames} frames · ${st ? `${st.inBout ? "bout " + st.phase : st.mode ?? (st.step || "menu")}` : "loading"}`); }
+    if (Date.now() - lastNote > 30000) { lastNote = Date.now(); log(name, `game ${(k.now / 1000).toFixed(1)} s · ${frames} frames · ${full ? "full" : "small"} · ${st ? `${st.inBout ? "bout " + st.phase : st.mode ?? (st.step || "menu")}` : "loading"}`); }
     if (st && readyAt !== null && (shot.done(st, k.now - readyAt, k) || (MAXF && frames >= MAXF))) break;
     if (readyAt === null && Date.now() - wall0 > 240000) { log(name, "never became ready"); break; }
   }
