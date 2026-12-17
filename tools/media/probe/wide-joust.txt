@@ -1,0 +1,18 @@
+22:55:21 wide-joust → https://n8cox.github.io/jetbike-play/?capture&demo
+22:55:21 wide-joust game 0.0 s · 0 frames · menu
+22:55:28 wide-joust ready after 7 s
+22:55:51 wide-joust game 1.3 s · 0 frames · menu
+22:56:22 wide-joust game 1.6 s · 0 frames · menu
+22:56:57 wide-joust game 1.8 s · 0 frames · menu
+22:57:29 wide-joust game 2.0 s · 0 frames · menu
+22:58:01 wide-joust game 2.2 s · 0 frames · menu
+22:59:07 wide-joust game 2.4 s · 1 frames · bout READY
+22:59:38 wide-joust game 2.6 s · 11 frames · bout READY
+23:00:09 wide-joust game 2.7 s · 21 frames · bout READY
+23:00:39 wide-joust game 2.9 s · 31 frames · bout READY
+23:01:10 wide-joust game 3.1 s · 41 frames · bout READY
+23:01:41 wide-joust game 3.2 s · 51 frames · bout READY
+23:02:12 wide-joust game 3.4 s · 61 frames · bout READY
+23:02:42 wide-joust game 3.6 s · 71 frames · bout READY
+23:03:12 wide-joust game 3.7 s · 81 frames · bout READY
+23:03:39 wide-joust done: 90 frames, 1 events, 0 page errors, 2.101 s a frame

@@ -1,0 +1,13 @@
+22:54:26 phone-joust → https://n8cox.github.io/jetbike-play/?capture&demo
+22:54:26 phone-joust game 0.0 s · 0 frames · menu
+22:54:32 phone-joust ready after 6 s
+22:54:57 phone-joust game 1.4 s · 0 frames · menu
+22:55:28 phone-joust game 1.8 s · 0 frames · menu
+22:55:59 phone-joust game 2.1 s · 0 frames · menu
+22:56:41 phone-joust game 2.3 s · 1 frames · bout READY
+22:57:11 phone-joust game 2.6 s · 18 frames · bout READY
+22:57:43 phone-joust game 2.9 s · 35 frames · bout READY
+22:58:13 phone-joust game 3.2 s · 52 frames · bout READY
+22:58:43 phone-joust game 3.5 s · 69 frames · bout READY
+22:59:14 phone-joust game 3.7 s · 86 frames · bout READY
+22:59:21 phone-joust done: 90 frames, 1 events, 0 page errors, 1.264 s a frame
