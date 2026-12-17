@@ -10,6 +10,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { shot: wide-joust, max: 90 }
+          - { shot: phone-joust, max: 90 }
+          - { shot: phone-garage, max: 60 }
+          - { shot: wide-inf8, max: 60 }
+          - { shot: rva, max: 0 }
+          - { shot: node-driver, max: 0 }
+          - { shot: h-space, max: 0 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,24 +30,31 @@ jobs:
           npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/chs" | tee chs.txt
           echo "CHROME=$(tail -1 chs.txt | awk '{print $2}')" >> "$GITHUB_ENV"
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          nproc; free -g
           # Ubuntu 24 blocks the user namespaces Chrome's sandbox needs; allow them for this runner
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Record a little of each view
+      - name: Record
         run: |
-          node tools/media/capture.mjs --chrome "$CHROME" --out "$RUNNER_TEMP/f" --shots wide-joust,phone-joust --max-frames 420 2>&1 | tee probe.log || true
-      - name: Contact sheets
+          timeout 45m node tools/media/capture.mjs --chrome "$CHROME" --out "$RUNNER_TEMP/f" --shots ${{ matrix.shot }} --max-frames ${{ matrix.max }} 2>&1 | tee "$RUNNER_TEMP/probe.log" || true
+      - name: Contact sheet
         run: |
-          mkdir -p tools/media/probe
-          cp probe.log tools/media/probe/ || true
-          cp "$RUNNER_TEMP/f/capture.json" tools/media/probe/ 2>/dev/null || true
-          for d in "$RUNNER_TEMP"/f/*/; do n=$(basename "$d"); ls "$d"*.jpg >/dev/null 2>&1 || continue
-            cp "$d/log.json" "tools/media/probe/$n.log.json"
-            ffmpeg -v error -y -framerate 60 -pattern_type glob -i "$d*.jpg" -vf "select='not(mod(n\,30))',scale=480:-2,tile=4x4" -frames:v 1 "tools/media/probe/$n-sheet.jpg"
-            f=$(ls "$d"*.jpg | sed -n '240p'); [ -n "$f" ] && cp "$f" "tools/media/probe/$n-frame.jpg"
-          done
-          ls -la tools/media/probe
-      - name: Save the look
-        run: |
+          o="$RUNNER_TEMP/out"; mkdir -p "$o"; cp "$RUNNER_TEMP/probe.log" "$o/${{ matrix.shot }}.txt"
+          d="$RUNNER_TEMP/f/${{ matrix.shot }}/"
+          if ls "$d"*.jpg >/dev/null 2>&1; then
+            cp "$d/log.json" "$o/${{ matrix.shot }}.log.json"
+            n=$(ls "$d"*.jpg | wc -l); step=$(( n / 16 + 1 ))
+            ffmpeg -v error -y -framerate 30 -pattern_type glob -i "$d*.jpg" -vf "select='not(mod(n\,$step))',scale=480:-2,tile=4x4" -frames:v 1 "$o/${{ matrix.shot }}-sheet.jpg"
+            cp "$(ls "$d"*.jpg | tail -1)" "$o/${{ matrix.shot }}-frame.jpg"
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "probe-${{ matrix.shot }}", path: "${{ runner.temp }}/out", retention-days: 2 }
+  save:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: tools/media/probe, merge-multiple: true }
+      - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add tools/media/probe && git commit -m "probe: footage samples" && git push || echo nothing

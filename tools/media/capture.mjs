@@ -29,6 +29,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ── the views ──
 const WIDE = { w: 1920, h: 1080, dpr: 1, mobile: false, touch: false, pad: true };
+const DEMO = { w: 1280, h: 800, dpr: 1.5, mobile: false, touch: false, pad: false };   // 1920×1200
 const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false };   // 1080×1920, the game's own phone shape
 
 // ── the shots: where to start, what to record, when to stop (all in game time) ──
@@ -39,6 +40,14 @@ export const SHOTS = {
   "wide-journey": { view: WIDE,  q: "capture&demo&mode=journey", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 45000) || t > 150000 },
   "phone-joust":  { view: PHONE, q: "capture&demo", rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 3000) || t > 240000 },
   "phone-garage": { view: PHONE, q: "capture&autoplay=new", rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 16000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 16000) || t > 180000 },
+  // the portfolio's other live demos: plain pages, recorded the same frame-exact way
+  "rva": { view: DEMO, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30,
+    act: [{ at: 1500, js: "document.getElementById('goBtn').click()" }], rec: (s, k) => k.sinceReady > 1000, done: (s, t) => t > 135000 },
+  "node-driver": { view: { w: 1200, h: 516, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/node-driver-demo/", fps: 30,
+    act: [{ at: 2500, js: "document.getElementById('aiBtn').click()" },
+          { at: 6500, js: "(() => { const r = [...document.querySelectorAll('.item')].find(e => /What each member said/.test(e.textContent)); const b = r && r.querySelector('[data-act=fold]'); b && b.click(); })()" }],
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 12500 },
+  "h-space": { view: DEMO, page: true, url: "https://n8cox.github.io/h-space/", fps: 30, rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 40000 },
 };
 
 // a rider partway into a career: the garage is open, the tutorial is behind them, and the gear is past the starter kit
@@ -85,7 +94,7 @@ const SHIM = (pad, save) => `(() => {
     return { ready: !!J && (!boot || boot.classList.contains("gone")), inBout: !!b, phase: (b && b.phase) || null,
       mode: m ? (m.racers ? "inf8" : "journey") : null, momT: mom ? mom.t : 99, went: !!(launch && launch.went), grade: (launch && launch.grade) || null,
       result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
-      score: b && b.score ? b.score.p + "-" + b.score.r : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
+      score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
   };
   // scripted runs: no telemetry, no tester prompts, no cold open (the game's own rules for a driven browser)
   try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => true, configurable: true }); } catch (e) {}
@@ -143,7 +152,8 @@ async function shoot(name, shot) {
   await send("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: v.dpr, mobile: v.mobile, screenWidth: v.w, screenHeight: v.h });
   if (v.touch) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await send("Page.addScriptToEvaluateOnNewDocument", { source: SHIM(v.pad, SAVE) });
-  const url = `${BASE}?${shot.q}`;
+  const url = shot.url || `${BASE}?${shot.q}`;
+  const DT = 1000 / (shot.fps || FPS), acts = [...(shot.act || [])];
   log(name, "→", url);
   await send("Page.navigate", { url });
 
@@ -156,9 +166,14 @@ async function shoot(name, shot) {
       const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify(__vt.probe())) : null`, returnByValue: true }, 60000);
       st = r.result?.value ? JSON.parse(r.result.value) : null;
     } catch (e) { /* navigating */ }
-    k.now = n * DT;
+    k.now = n * DT; k.sinceReady = readyAt === null ? -1 : k.now - readyAt;
+    while (st && readyAt !== null && acts.length && k.sinceReady >= acts[0].at) {
+      const a = acts.shift(); await send("Runtime.evaluate", { expression: a.js }).catch((e) => consoleErr.push("act: " + e.message));
+      events.push({ t: Math.round(k.now), kind: "act", js: a.js.slice(0, 60) });
+    }
     const rec = !!(st && st.ready && readyAt !== null && shot.rec(st, k));
     if (st) {
+      if (shot.page) st.ready = st.doc === "complete";
       if (st.ready && readyAt === null) { readyAt = k.now; wallReady = Date.now(); log(name, `ready after ${((Date.now() - wall0) / 1000).toFixed(0)} s`); }
       const t = Math.round(k.now);
       if (st.shop && !prev.shop) { k.shopAt = k.now; events.push({ t, kind: "shop" }); }
@@ -184,7 +199,7 @@ async function shoot(name, shot) {
     if (readyAt === null && Date.now() - wall0 > 240000) { log(name, "never became ready"); break; }
   }
   const wall = (Date.now() - (wallReady ?? wall0)) / 1000;
-  const report = { shot: name, url, fps: FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };
+  const report = { shot: name, url, fps: shot.fps || FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };
   fs.writeFileSync(path.join(dir, "log.json"), JSON.stringify(report));
   log(name, `done: ${frames} frames, ${events.length} events, ${consoleErr.length} page errors, ${report.secsPerFrame} s a frame`);
   c.close();
