@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// capture.mjs — records JetBike Jousting from its PUBLIC build, frame by frame, for the portfolio's footage.
+//
+// Why frame by frame: the recorder runs on a GitHub runner with no GPU, so the game renders slowly. A plain screen
+// recording would stutter. Instead the page's clock is virtual: every frame advances the game exactly 1/60 s
+// (timers, requestAnimationFrame, performance.now, Date) and Chrome's compositor is driven the same step at a time
+// (HeadlessExperimental.beginFrame), so CSS animations in the HUD keep time too. However slow each frame is to draw,
+// the footage plays back perfectly smooth at the real speed of the game.
+//
+//   node tools/media/capture.mjs --chrome <chrome-headless-shell> --out <dir> [--base URL] [--shots a,b] [--fps 60]
+//
+// Writes <out>/<shot>/NNNNNN.jpg plus <out>/<shot>/log.json (per-frame game state: bout phase, blows, modes, the shop).
+// cut.mjs turns those into the site's clips. Nothing here is specific to a runner: any Linux box with Chrome works.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+const argv = process.argv.slice(2);
+const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const CHROME = opt("--chrome", process.env.CHROME);
+const BASE = opt("--base", "https://n8cox.github.io/jetbike-play/");
+const OUT = path.resolve(opt("--out", "media-frames"));
+const FPS = +opt("--fps", 60), DT = 1000 / FPS;
+const ONLY = opt("--shots", "");
+const QUALITY = +opt("--quality", 92);
+const MAXF = +opt("--max-frames", 0);   // a quick look: stop a shot after this many recorded frames
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+// ── the views ──
+const WIDE = { w: 1920, h: 1080, dpr: 1, mobile: false, touch: false, pad: true };
+const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false };   // 1080×1920, the game's own phone shape
+
+// ── the shots: where to start, what to record, when to stop (all in game time) ──
+// rec(s): record this frame?  done(s, t): enough?  t = ms of game time since the page was ready
+export const SHOTS = {
+  "wide-joust":   { view: WIDE,  q: "capture&demo", rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 5000) || t > 240000 },
+  "wide-inf8":    { view: WIDE,  q: "capture&demo&mode=inf8", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 45000) || t > 150000 },
+  "wide-journey": { view: WIDE,  q: "capture&demo&mode=journey", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 45000) || t > 150000 },
+  "phone-joust":  { view: PHONE, q: "capture&demo", rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 3000) || t > 240000 },
+  "phone-garage": { view: PHONE, q: "capture&autoplay=new", rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 16000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 16000) || t > 180000 },
+};
+
+// a rider partway into a career: the garage is open, the tutorial is behind them, and the gear is past the starter kit
+const SAVE = {
+  credits: 1450, owned: [], bikesOwned: [], chassis: "", bike: "vanguard", unlocked: ["vanguard", "wisp", "surge", "bastion"],
+  equipped: { engine: "engine_3", thruster: "thruster_2", plating: "plating_3", bars: "bars_2", helm: "helm_3", cuirass: "cuirass_3", lance: "lance_3" },
+  wins: 26, losses: 9, rung: 3, openWon: true, drilled: true, looted: true,
+};
+for (const s of ["engine", "thruster", "plating", "bars", "helm", "cuirass", "lance"]) for (let t = 1; t <= 3; t++) SAVE.owned.push(`${s}_${t}`);
+
+// ── the page's clock, made virtual (installed before any of the game's code runs) ──
+const SHIM = (pad, save) => `(() => {
+  if (window.__vt) return;
+  const P = performance, realNow = P.now.bind(P), RealDate = Date;
+  const t0 = realNow(), d0 = RealDate.now();
+  const vt = window.__vt = { now: t0, timers: new Map(), seq: 1, raf: new Map(), rseq: 1, errors: [] };
+  P.now = () => vt.now;
+  function VDate(...a) { if (!new.target) return new RealDate(d0 + (vt.now - t0)).toString(); return a.length ? new RealDate(...a) : new RealDate(d0 + (vt.now - t0)); }
+  VDate.prototype = RealDate.prototype; VDate.now = () => d0 + (vt.now - t0); VDate.parse = RealDate.parse; VDate.UTC = RealDate.UTC;
+  window.Date = VDate;
+  window.setTimeout = (fn, ms, ...a) => { const id = vt.seq++; vt.timers.set(id, { at: vt.now + Math.max(0, +ms || 0), fn, a, every: 0 }); return id; };
+  window.setInterval = (fn, ms, ...a) => { const id = vt.seq++, e = Math.max(4, +ms || 0); vt.timers.set(id, { at: vt.now + e, fn, a, every: e }); return id; };
+  window.clearTimeout = window.clearInterval = (id) => { vt.timers.delete(id); };
+  window.requestAnimationFrame = (fn) => { const id = vt.rseq++; vt.raf.set(id, fn); return id; };
+  window.cancelAnimationFrame = (id) => { vt.raf.delete(id); };
+  addEventListener("error", (e) => vt.errors.push(String(e.message).slice(0, 200)));
+  addEventListener("unhandledrejection", (e) => vt.errors.push(String(e.reason).slice(0, 200)));
+  vt.step = (dt) => {
+    vt.now += dt;
+    for (let guard = 0; guard < 2000; guard++) {
+      let best = null, bid = 0;
+      for (const [id, t] of vt.timers) if (t.at <= vt.now && (!best || t.at < best.at || (t.at === best.at && id < bid))) { best = t; bid = id; }
+      if (!best) break;
+      if (best.every) best.at += best.every; else vt.timers.delete(bid);
+      try { typeof best.fn === "function" ? best.fn(...best.a) : (0, eval)(String(best.fn)); } catch (e) { vt.errors.push(String(e).slice(0, 200)); }
+    }
+    const cbs = [...vt.raf.values()]; vt.raf.clear();
+    for (const cb of cbs) try { cb(vt.now); } catch (e) { vt.errors.push(String(e).slice(0, 200)); }
+  };
+  vt.probe = () => {
+    let J = null, b = null, m = null; try { J = window.__jbj; b = J && J.bout; m = J && J.mode; } catch (e) {}
+    const mom = b ? b.moment : m && m.kit && m.kit.moment, launch = (b && b.launch) || (m && m.launch);
+    const boot = document.getElementById("boot");
+    return { ready: !!J && (!boot || boot.classList.contains("gone")), inBout: !!b, phase: (b && b.phase) || null,
+      mode: m ? (m.racers ? "inf8" : "journey") : null, momT: mom ? mom.t : 99, went: !!(launch && launch.went), grade: (launch && launch.grade) || null,
+      result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
+      score: b && b.score ? b.score.p + "-" + b.score.r : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
+  };
+  // scripted runs: no telemetry, no tester prompts, no cold open (the game's own rules for a driven browser)
+  try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => true, configurable: true }); } catch (e) {}
+  try { if (!localStorage.getItem("jbj.save.v1")) localStorage.setItem("jbj.save.v1", ${JSON.stringify(JSON.stringify(save))}); } catch (e) {}
+  ${pad ? `
+  // a Switch Pro pad, plugged in and at rest, so the HUD shows the controller's prompts (demo play ignores its input)
+  const btn = () => ({ pressed: false, touched: false, value: 0 });
+  const pad = { id: "Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)", index: 0, connected: true, mapping: "standard",
+    timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, btn), vibrationActuator: null };
+  pad.buttons[6].value = 0.06;
+  navigator.getGamepads = () => { pad.timestamp = vt.now; return [pad, null, null, null]; };` : ""}
+})();`;
+
+// ── a bare CDP client ──
+async function launch() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "jbj-cap-"));
+  const args = [
+    "--deterministic-mode", "--enable-begin-frame-control", "--disable-new-content-rendering-timeout", "--run-all-compositor-stages-before-draw",
+    "--disable-threaded-animation", "--disable-threaded-scrolling", "--disable-checker-imaging", "--disable-image-animation-resync", "--enable-surface-synchronization",
+    "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl", "--mute-audio", "--hide-scrollbars",
+    "--no-first-run", "--no-default-browser-check", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows",
+    "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "about:blank",
+  ];
+  const proc = spawn(CHROME, args, { stdio: ["ignore", "ignore", "pipe"] });
+  const url = await new Promise((res, rej) => {
+    let buf = ""; const t = setTimeout(() => rej(new Error("chrome did not start: " + buf.slice(-800))), 30000);
+    proc.stderr.on("data", (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
+    proc.on("exit", (c) => rej(new Error("chrome exited " + c + ": " + buf.slice(-800))));
+  });
+  const ws = new WebSocket(url);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  let id = 0; const pending = new Map(), handlers = new Set();
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id) { const p = pending.get(m.id); if (!p) return; pending.delete(m.id); clearTimeout(p.t); m.error ? p.rej(new Error(`${p.method}: ${m.error.message}`)) : p.res(m.result); }
+    else for (const h of handlers) h(m);
+  };
+  const send = (method, params = {}, sessionId, ms = 180000) => new Promise((res, rej) => {
+    const i = ++id; const t = setTimeout(() => { pending.delete(i); rej(new Error(`${method}: timed out`)); }, ms);
+    pending.set(i, { res, rej, method, t }); ws.send(JSON.stringify({ id: i, method, params, sessionId }));
+  });
+  return { send, on: (h) => handlers.add(h), close: () => { try { ws.close(); } catch {} proc.kill("SIGKILL"); fs.rmSync(dir, { recursive: true, force: true }); } };
+}
+
+async function shoot(name, shot) {
+  const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const v = shot.view, c = await launch();
+  const { targetId } = await c.send("Target.createTarget", { url: "about:blank", width: v.w, height: v.h, enableBeginFrameControl: true });
+  const { sessionId: s } = await c.send("Target.attachToTarget", { targetId, flatten: true });
+  const send = (m, p, ms) => c.send(m, p, s, ms);
+  const consoleErr = [];
+  c.on((m) => { if (m.sessionId === s && m.method === "Runtime.exceptionThrown") consoleErr.push(String(m.params.exceptionDetails?.exception?.description ?? m.params.exceptionDetails?.text).slice(0, 300)); });
+  await send("Page.enable"); await send("Runtime.enable");
+  await send("HeadlessExperimental.enable").catch(() => {});
+  await send("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: v.dpr, mobile: v.mobile, screenWidth: v.w, screenHeight: v.h });
+  if (v.touch) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: SHIM(v.pad, SAVE) });
+  const url = `${BASE}?${shot.q}`;
+  log(name, "→", url);
+  await send("Page.navigate", { url });
+
+  let ticks = 1000, n = 0, frames = 0, readyAt = null, last = null, prev = {};
+  const k = { now: 0, recFor: 0 }, events = [], states = [];
+  const wall0 = Date.now(); let wallReady = null, lastNote = 0;
+  for (;;) {
+    let st = null;
+    try {
+      const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify(__vt.probe())) : null`, returnByValue: true }, 60000);
+      st = r.result?.value ? JSON.parse(r.result.value) : null;
+    } catch (e) { /* navigating */ }
+    k.now = n * DT;
+    const rec = !!(st && st.ready && readyAt !== null && shot.rec(st, k));
+    if (st) {
+      if (st.ready && readyAt === null) { readyAt = k.now; wallReady = Date.now(); log(name, `ready after ${((Date.now() - wall0) / 1000).toFixed(0)} s`); }
+      const t = Math.round(k.now);
+      if (st.shop && !prev.shop) { k.shopAt = k.now; events.push({ t, kind: "shop" }); }
+      if (st.went && !prev.went) events.push({ t, kind: "go", where: st.inBout ? "joust" : st.mode });
+      if (st.grade && st.grade !== prev.grade) events.push({ t, kind: "launch", grade: st.grade });
+      if (st.momT < 0.2 && (prev.momT ?? 99) > 0.2) events.push({ t, kind: "blow", where: st.inBout ? "joust" : st.mode, score: st.score });
+      if (st.result && !prev.result) { k.resultAt = k.now - (readyAt ?? 0); events.push({ t, kind: "result", score: st.score }); }
+      if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
+      if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
+      prev = st;
+    }
+    // before the game is up, keep game time close to real time (assets download in real time)
+    if (readyAt === null) { const ahead = k.now - (Date.now() - wall0); if (ahead > 0) await new Promise((r) => setTimeout(r, ahead)); }
+    const bf = await send("HeadlessExperimental.beginFrame", { frameTimeTicks: ticks, interval: DT, noDisplayUpdates: false, ...(rec ? { screenshot: { format: "jpeg", quality: QUALITY } } : {}) });
+    ticks += DT; n++;
+    if (rec) {
+      const f = path.join(dir, String(frames).padStart(6, "0") + ".jpg");
+      if (bf.screenshotData) { last = Buffer.from(bf.screenshotData, "base64"); }
+      if (last) { fs.writeFileSync(f, last); states.push({ i: frames, t: Math.round(k.now), phase: st.phase, mode: st.mode, score: st.score }); frames++; k.recFor += DT; }
+    }
+    if (Date.now() - lastNote > 30000) { lastNote = Date.now(); log(name, `game ${(k.now / 1000).toFixed(1)} s · ${frames} frames · ${st ? `${st.inBout ? "bout " + st.phase : st.mode ?? (st.step || "menu")}` : "loading"}`); }
+    if (st && readyAt !== null && (shot.done(st, k.now - readyAt, k) || (MAXF && frames >= MAXF))) break;
+    if (readyAt === null && Date.now() - wall0 > 240000) { log(name, "never became ready"); break; }
+  }
+  const wall = (Date.now() - (wallReady ?? wall0)) / 1000;
+  const report = { shot: name, url, fps: FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };
+  fs.writeFileSync(path.join(dir, "log.json"), JSON.stringify(report));
+  log(name, `done: ${frames} frames, ${events.length} events, ${consoleErr.length} page errors, ${report.secsPerFrame} s a frame`);
+  c.close();
+  return report;
+}
+
+if (!CHROME) { console.error("pass --chrome <path to chrome-headless-shell>"); process.exit(2); }
+fs.mkdirSync(OUT, { recursive: true });
+const want = ONLY ? ONLY.split(",") : Object.keys(SHOTS);
+const results = [];
+for (const name of want) {
+  try { results.push(await shoot(name, SHOTS[name])); }
+  catch (e) { log(name, "FAILED", e.message); results.push({ shot: name, failed: e.message }); }
+}
+fs.writeFileSync(path.join(OUT, "capture.json"), JSON.stringify(results.map(({ states, ...r }) => r), null, 1));
+process.exit(results.every((r) => !r.failed) ? 0 : 1);

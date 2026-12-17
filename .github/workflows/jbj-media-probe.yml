@@ -1,0 +1,40 @@
+name: JetBike footage probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-f0c0g7]
+    paths: [tools/media/capture.mjs, .github/workflows/jbj-media-probe.yml]
+permissions:
+  contents: write
+concurrency: jbj-media-probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Chrome (headless shell) and ffmpeg
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/chs" | tee chs.txt
+          echo "CHROME=$(tail -1 chs.txt | awk '{print $2}')" >> "$GITHUB_ENV"
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          nproc; free -g
+      - name: Record a little of each view
+        run: |
+          node tools/media/capture.mjs --chrome "$CHROME" --out "$RUNNER_TEMP/f" --shots wide-joust,phone-joust --max-frames 420 2>&1 | tee probe.log || true
+      - name: Contact sheets
+        run: |
+          mkdir -p tools/media/probe
+          cp probe.log tools/media/probe/ || true
+          cp "$RUNNER_TEMP/f/capture.json" tools/media/probe/ 2>/dev/null || true
+          for d in "$RUNNER_TEMP"/f/*/; do n=$(basename "$d"); ls "$d"*.jpg >/dev/null 2>&1 || continue
+            cp "$d/log.json" "tools/media/probe/$n.log.json"
+            ffmpeg -v error -y -framerate 60 -pattern_type glob -i "$d*.jpg" -vf "select='not(mod(n\,30))',scale=480:-2,tile=4x4" -frames:v 1 "tools/media/probe/$n-sheet.jpg"
+            f=$(ls "$d"*.jpg | sed -n '240p'); [ -n "$f" ] && cp "$f" "tools/media/probe/$n-frame.jpg"
+          done
+          ls -la tools/media/probe
+      - name: Save the look
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tools/media/probe && git commit -m "probe: footage samples" && git push || echo nothing
