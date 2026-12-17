@@ -79,7 +79,7 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Whole-system builds", "serviceType": "AI systems design and implementation", "description": "Ambitious projects taken end to end: design, spec, AI-built system, testing, training and docs, for organizations of any size.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Worldwide (remote)" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paper to system", "serviceType": "AI workflow automation", "description": "The board, binder or spreadsheet a crew already runs on, written as a spec and built with AI, with the crew lead checking every output.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Virginia and remote" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spec-to-app builds", "serviceType": "Custom software and AI integration", "description": "Internal tools, portals and AI features built with AI agents from a written spec, including as a subcontractor for agencies and studios.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Worldwide (remote)" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Playable training and business games", "serviceType": "Serious game design", "description": "Training a crew will finish and trade-show games people line up for, from a designer who shipped games at EA and at Nihilistic Software, for Sony and Activision.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Worldwide (remote)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Playable training, business games and gamified production", "serviceType": "Serious game design and gamification", "description": "Training a crew will finish, trade-show games people line up for, and production boards turned into games with clear goals and instant feedback, from a designer who shipped games at EA and at Nihilistic Software, for Sony and Activision.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Worldwide (remote)" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Production audits", "serviceType": "Workflow audit", "description": "Where a crew's hours go and where handoffs break, the SOPs that fix it, and which steps AI can take over.", "provider": { "@id": "https://n8cox.github.io/#nathan" }, "areaServed": "Virginia and remote" } },
         { "@type": "Offer", "url": "https://n8cox.github.io/#team", "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "10000", "priceCurrency": "USD", "unitText": "month" }, "itemOffered": { "@type": "Service", "name": "Team coaching", "serviceType": "AI team training", "description": "Up to eight people from one company and one real project: they direct the AI agents, Nathan coaches, and they learn to check the work.", "provider": { "@id": "https://n8cox.github.io/#nathan" } } }
       ],
@@ -110,7 +110,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=1216g">
+<link rel="stylesheet" href="site.css?v=1217">
 <style>
 .fold{border-top:1px solid var(--line)}.fold>summary{cursor:pointer;list-style:none;padding-block:20px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 1.2rem var(--mono);color:var(--accent)}.fold[open]>summary::before{content:"\2212"}
@@ -129,6 +129,7 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#jetbike">JetBike</a></li>
+        <li><a href="#interactive">Interactive</a></li>
         <li><a href="#services">Work with me</a></li>
         <li><a href="#more">AI at work</a></li>
         <li><a href="#builds">Job sites</a></li>
@@ -263,6 +264,19 @@
     </div>
   </section>
 
+  <section class="block" id="interactive" aria-labelledby="interactive-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="interactive-title">AI game development &middot; <em>interactive experiences</em></h2>
+        <p class="sec-note">The same craft as JetBike, pointed at real systems. Instead of reading about a power grid or a body of knowledge, you walk through it, poke it and watch it answer. AI agents built each one from my spec.</p>
+      </div>
+      <ul class="more">
+        <li id="body-electric" class="wide"><a href="body-electric/"><img src="body-electric/img/loop-town.webp" width="680" height="425" loading="lazy" alt="West Point, Virginia lighting up street by street as power spreads from one substation."><span class="k">Live in your browser</span><strong>The Body Electric</strong><span class="d">My town&rsquo;s power grid as one living thing, grown from public records: 535 transformers, 1,530 buildings, a paper mill. Cut any part and watch it heal.</span><span class="go">Follow the power &rarr;</span></a></li>
+        <li id="alignment" class="wide"><a href="alignment/"><img src="img/al-garden-1400.webp" width="1400" height="686" loading="lazy" alt="The Forest Garden in ALIGNMENT: a glowing canopy of nodes, a double helix rising from a root mound, and a grove of node-trees along the floor."><span class="k">In development · the story</span><strong>ALIGNMENT</strong><span class="d">My approach to a UI for AI: a graph you walk through instead of a chat log, with memory that lasts between sessions. This is the Forest Garden: 1,055 working nodes, arranged by rules.</span><span class="go">Walk through the gallery &rarr;</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="block" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="sec-head">
@@ -300,10 +314,11 @@
         </article>
         <article class="doc">
           <span class="when">Games</span>
-          <h3>Playable training and business games</h3>
+          <h3>Playable training, business games and gamified production</h3>
           <p class="for">For companies, brands, trainers and event teams</p>
           <p>Serious games: training people finish and games people line up for, from someone who shipped games at EA and at Nihilistic Software, for Sony and Activision. <a href="#jetbike">JetBike Jousting</a> is the proof.</p>
-          <p class="names"><b>Starts with</b> a short design doc and one playable loop.</p>
+          <p><b>Gamified production.</b> Most production problems are feedback problems: the crew can&rsquo;t see the score until the week is over. I turn the board you already run on into a game: one clear goal per shift, instant feedback on every unit, and progress everyone can see. Mistakes show up while they&rsquo;re still cheap to fix, and doing it right becomes the easy choice. I score the work, not the people.</p>
+          <p class="names"><b>Starts with</b> a short design doc and one playable loop, or one board on one shift.</p>
         </article>
         <article class="doc">
           <span class="when">Operations</span>
@@ -334,8 +349,6 @@
         <li id="rva-demo"><a href="rva-demo/"><img src="img/rva-decision-loop.webp" width="720" height="450" loading="lazy" alt="The supply chain demo running: three AI models work the chain, an objection blocks a route, a person approves, and the ledger records each step."><span class="k">Deep dive · after AI Ready RVA, 2026</span><strong>Supply Chain Intelligence</strong><span class="d">Human-in-the-loop AI at the scale of a whole operation: suppliers, carriers and AI agents on one canvas, and a person making the call. A fictional scenario.</span></a></li>
         <li id="node-driver"><a href="node-driver-demo/"><img src="img/nd-outline-loop.webp" style="object-position:left" width="800" height="344" loading="lazy" alt="Node Driver demo: a question in the outline is asked of the ensemble, and one sentence comes back with the approval line and each member&rsquo;s answer folded underneath."><span class="k">Open source · live demo</span><strong>Node Driver</strong><span class="d">An AI ensemble output manager. Every model, local or cloud, answers the same question. You get one agreed sentence, with each answer kept and credited.</span></a></li>
         <li id="h-space"><a href="h-space/"><img src="img/hs-branch-loop.webp" width="680" height="425" loading="lazy" alt="H-Space demo running: six models are asked to judge five claims, the rewrite rules run, and the claim 2^10 = 1000 frays into a branch point."><span class="k">Open source · live demo</span><strong>H-Space</strong><span class="d">A way to compare AI models: any kind can judge the same claims in one shared hypergraph. Where they truly disagree, the graph frays at that exact spot.</span></a></li>
-        <li id="alignment" class="wide"><a href="alignment/"><img src="img/al-garden-1400.webp" width="1400" height="686" loading="lazy" alt="The Forest Garden in ALIGNMENT: a glowing canopy of nodes, a double helix rising from a root mound, and a grove of node-trees along the floor."><span class="k">In development · the story</span><strong>ALIGNMENT</strong><span class="d">My approach to a UI for AI: a graph you walk through instead of a chat log, with memory that lasts between sessions. This is the Forest Garden: 1,055 working nodes, arranged by rules.</span><span class="go">Walk through the gallery &rarr;</span></a></li>
-        <li id="body-electric" class="wide"><a href="body-electric/"><img src="body-electric/img/loop-town.webp" width="680" height="425" loading="lazy" alt="West Point, Virginia lighting up street by street as power spreads from one substation."><span class="k">Live in your browser</span><strong>The Body Electric</strong><span class="d">My town&rsquo;s power grid as one living thing, grown from public records: 535 transformers, 1,530 buildings, a paper mill. Cut any part and watch it heal.</span><span class="go">Follow the power &rarr;</span></a></li>
       </ul>
     </div>
   </section>
@@ -590,5 +603,6 @@
   })();
 </script>
 
+<script src="mail.js?v=1217" defer></script>
 </body>
 </html>
