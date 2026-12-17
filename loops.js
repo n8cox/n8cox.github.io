@@ -31,6 +31,7 @@
     if (link) host = link.parentElement;
     else if (v.parentElement.classList.contains("u-row")) {
       host = document.createElement("span"); host.className = "loop-item";
+      if (v.getAttribute("style")) host.setAttribute("style", v.getAttribute("style"));   // the row sizes items by their --r/--g
       v.parentNode.insertBefore(host, v); host.appendChild(v);
     } else host = v.parentElement;
     if (getComputedStyle(host).position === "static") host.style.position = "relative";

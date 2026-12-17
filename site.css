@@ -636,7 +636,7 @@ nav a { padding-block: 8px; display: inline-block; }
 .more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .more > li.wide { grid-column: 1 / -1; }
 .more > li.wide a { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto auto 1fr; gap: 6px 0; }
-.more > li.wide img { grid-row: 1 / -1; grid-column: 1; height: 340px; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+.more > li.wide img, .more > li.wide video { grid-row: 1 / -1; grid-column: 1; height: 340px; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
 .more > li.wide .k { grid-column: 2; grid-row: 2; padding: 0 22px; }
 .more > li.wide strong { grid-column: 2; grid-row: 3; padding: 0 22px; font-size: 1.5rem; }
 .more > li.wide span.d { grid-column: 2; grid-row: 4; padding: 0 22px; font-size: 0.98rem; }
@@ -646,12 +646,13 @@ nav a { padding-block: 8px; display: inline-block; }
 @media (max-width: 700px) {
   .more { grid-template-columns: 1fr; } .more > li#rva-demo { grid-column: auto; }
   .more > li.wide a { display: flex; flex-direction: column; }
-  .more > li.wide img { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
+  .more > li.wide img, .more > li.wide video { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
   .more > li.wide .k, .more > li.wide strong, .more > li.wide span.d, .more > li.wide .go { padding-inline: 14px; }
   .more > li.wide .go { padding-bottom: 14px; }
 }
 /* Upright strip fills the column edge to edge on desktop */
-@media (min-width: 701px) { .jb .u-row img { flex: var(--g) 1 0; width: 0; height: auto; aspect-ratio: var(--r); } }
+@media (min-width: 701px) { .jb .u-row img, .jb .u-row .loop-item { flex: var(--g) 1 0; width: 0; height: auto; aspect-ratio: var(--r); }
+  .jb .u-row .loop-item video { width: 100%; height: auto; aspect-ratio: var(--r); display: block; } }
 
 /* How I work: principles */
 .principles { list-style: none; counter-reset: pr; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -715,8 +716,8 @@ nav a { padding-block: 8px; display: inline-block; }
 .fruit { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .fruit li { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
 .fruit .f-img { display: block; border-bottom: 1px solid var(--line); }
-.fruit .f-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
-.fruit li:nth-child(2) .f-img img { object-position: 50% 45%; }
+.fruit .f-img img, .fruit .f-img video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+.fruit li:nth-child(2) .f-img img, .fruit li:nth-child(2) .f-img video { object-position: 50% 45%; }
 .fruit li > div { padding: 14px 16px 16px; }
 .fruit small { font: .75rem var(--mono); letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
 .fruit strong { display: block; font-family: var(--display); font-size: 1.3rem; margin: 2px 0 6px; }
@@ -943,7 +944,8 @@ nav a { padding-block: 8px; display: inline-block; }
 
 /* Looping clips (loops.js): video[data-loop] with a still poster and a pause button */
 video[data-loop] { object-fit: cover; }
-.jb .u-row .loop-item { position: relative; flex: 0 0 auto; display: block; scroll-snap-align: start; }
+.jb .u-row .loop-item { position: relative; display: block; }
+@media (max-width: 700px) { .jb .u-row .loop-item { flex: 0 0 auto; scroll-snap-align: start; } }
 .loop-btn { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(12,12,12,0.55); color: #fff; cursor: pointer; opacity: 0.75; transition: opacity 0.15s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .loop-btn:hover, .loop-btn:focus-visible { opacity: 1; }
 .loop-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
