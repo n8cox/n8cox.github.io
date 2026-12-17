@@ -925,3 +925,5 @@ nav a { padding-block: 8px; display: inline-block; }
 .jb .shots .fold .k-set { margin-top: 14px; }
 .jb .shots .fold .upright { margin-top: 20px; }
 @media (max-width: 700px) { .jb .screens { margin-top: 24px; } }
+/* JetBike: the "Come build it with me" card sits in the right column under How it's built */
+.jb .shots .join { grid-column: span 6; margin-top: 8px; max-width: none; }
