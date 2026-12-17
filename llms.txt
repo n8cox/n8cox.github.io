@@ -40,6 +40,8 @@ Game studios, software, a package hub, job sites, and now AI: the titles changed
 - Write it down first: twenty years of design docs, specs and SOPs, clear enough that a crew, a studio or an AI agent can build without him in the room.
 - A person makes the call: AI does the work, a person checks it before it counts (The West Point Star, the supply chain deep dive).
 - Prove it where it has to hold up: a tape measure, an inspector, an outside tester; checks seeded to fail on purpose (JetBike's release gate).
+- Systems design is the core competency: games, AI tools, operations and construction are all rules, flows and feedback, which is why his approach carries to any category of problem.
+- Construction teaches systems where physics sets the constraints: on a fiberglass pool install he measured a $70,000+ shell, cut holes in it, glued in the plumbing, and ran it to the equipment pad with the lighting and the skimmer, all buried under a concrete patio where it has to work or repairs eat the margin. His crews rarely had go-back calls.
 - Make it worth using: a decade designing games; when checks and feel disagree, the person is right.
 - Stay with it: works without letup on projects he believes in. JetBike Jousting went from a 2012 design to a playable 2026 build; ALIGNMENT passed 4,900 commits in its first months.
 
