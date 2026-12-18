@@ -80,7 +80,7 @@ const CLIPS = [
   { name: "node-driver", shot: "node-driver", at: "start", from: 0.3, to: 13.4, width: 1600, fps: 30, crf: 26, demo: true,
     out: "img/nd-outline-loop.mp4", poster: "img/nd-outline-loop.webp" },
   // H-Space: ask, the branch point, the multiway tree, stepping events, then the run settling it (graph and tree, cropped)
-  { name: "h-space", shot: "h-space", at: "start", from: 0.6, to: 15.4, width: 1360, fps: 30, crf: 26, demo: true, crop: "2064:1290:752:192",
+  { name: "h-space", shot: "h-space", at: "start", from: 0.6, to: 15.4, width: 1360, fps: 30, crf: 26, demo: true, crop: "iw*1032/1424:ih*645/760:iw*376/1424:ih*96/760",
     out: "img/hs-branch-loop.mp4", poster: "img/hs-branch-loop.webp" },
 ];
 
@@ -142,6 +142,8 @@ for (const c of CLIPS) {
   } else {
     const f = framesFor(c);
     if (!f || f.n < 30) { missing.push(c.name); log(c.name, "skipped: no such moment in", c.shot); continue; }
+    const px = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", path.join(FR, c.shot, String(f.start).padStart(6, "0") + ".jpg")]);
+    log(c.name, "frames are", String(px.stdout).trim());
     r = loop({ in: path.join(FR, c.shot, "%06d.jpg"), rate: f.L.fps, startNumber: f.start, dur: f.dur, speed: 1, crop: c.crop,
       fade: c.fade ?? 0.45, width: c.width, fps: c.fps, crf: c.crf, out: path.join(SITE, c.out), poster: path.join(SITE, c.poster) });
     dur = f.dur;

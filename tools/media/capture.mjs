@@ -166,7 +166,9 @@ async function launch() {
     const i = ++id; const t = setTimeout(() => { pending.delete(i); rej(new Error(`${method}: timed out`)); }, ms);
     pending.set(i, { res, rej, method, t }); ws.send(JSON.stringify({ id: i, method, params, sessionId }));
   });
-  return { send, on: (h) => handlers.add(h), close: () => { try { ws.close(); } catch {} proc.kill("SIGKILL"); fs.rmSync(dir, { recursive: true, force: true }); } };
+  return { send, on: (h) => handlers.add(h), close: () => { try { ws.close(); } catch {} proc.kill("SIGKILL");
+    // Chrome can still be writing its profile for a moment after the kill; a leftover temp folder is harmless
+    try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} } };
 }
 
 async function shoot(name, shot) {
