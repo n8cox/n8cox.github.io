@@ -141,7 +141,12 @@ for (const c of CLIPS) {
     dur = m.dur; fs.rmSync(m.tmp, { recursive: true, force: true });
   } else {
     const f = framesFor(c);
-    if (!f || f.n < 30) { missing.push(c.name); log(c.name, "skipped: no such moment in", c.shot); continue; }
+    if (!f || f.n < 30) {
+      missing.push(c.name); const L = shot(c.shot), S = L.states, runs = [];
+      for (let i = 0; i < S.length; i++) if (!i || S[i].t - S[i - 1].t > 1.5 * 1000 / L.fps) runs.push([S[i].t, S[i].t]); else runs[runs.length - 1][1] = S[i].t;
+      log(c.name, "skipped: no such moment in", c.shot, "· events", JSON.stringify(L.events.map((e) => [e.kind, e.t, e.where ?? e.v ?? ""])), "· recorded", JSON.stringify(runs));
+      continue;
+    }
     const px = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", path.join(FR, c.shot, String(f.start).padStart(6, "0") + ".jpg")]);
     log(c.name, "frames are", String(px.stdout).trim());
     r = loop({ in: path.join(FR, c.shot, "%06d.jpg"), rate: f.L.fps, startNumber: f.start, dur: f.dur, speed: 1, crop: c.crop,

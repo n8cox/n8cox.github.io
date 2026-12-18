@@ -53,7 +53,7 @@ export const SHOTS = {
   "phone-joust":  { view: PHONE, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 2 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY", rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 2 && k.now - k.lastBlow > 2500) || t > 300000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the same bout on real device shapes: the launch on an iPhone, a blow landing on an iPad
-  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", hot: (s, k) => joustHot(s, k) && !(k.goAt && k.now - k.goAt > 4200),
+  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", hot: (s, k) => (s.phase === "READY" || s.phase === "CHARGE") && !(k.goAt && k.now - k.goAt > 4200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.goAt && k.now - k.goAt > 4000) || t > 300000 },
   "ipad-joust": { view: IPAD, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 1 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY",
     rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 300000 },
@@ -248,6 +248,7 @@ async function shoot(name, shot) {
   const report = { shot: name, url, fps: shot.fps || FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };
   fs.writeFileSync(path.join(dir, "log.json"), JSON.stringify(report));
   log(name, `done: ${frames} frames, ${events.length} events, ${consoleErr.length} page errors, ${report.secsPerFrame} s a frame`);
+  log(name, "events:", JSON.stringify(events.map(({ js, ...e }) => e)), "recorded:", states.length ? `${states[0].t}–${states[states.length - 1].t} ms` : "none");
   c.close();
   return report;
 }
