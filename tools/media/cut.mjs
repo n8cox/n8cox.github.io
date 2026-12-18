@@ -80,7 +80,7 @@ const CLIPS = [
   { name: "node-driver", shot: "node-driver", at: "start", from: 0.3, to: 13.4, width: 1600, fps: 30, crf: 26, demo: true,
     out: "img/nd-outline-loop.mp4", poster: "img/nd-outline-loop.webp" },
   // H-Space: ask, the branch point, the multiway tree, stepping events, then the run settling it (graph and tree, cropped)
-  { name: "h-space", shot: "h-space", at: "start", from: 0.6, to: 15.4, width: 1360, fps: 30, crf: 26, demo: true, crop: "iw*1032/1424:ih*645/760:iw*376/1424:ih*96/760",
+  { name: "h-space", shot: "h-space", at: "start", from: 0.6, to: 15.6, width: 1360, fps: 30, crf: 26, demo: true, crop: "iw*1280/1424:ih:iw*144/1424:0",
     out: "img/hs-branch-loop.mp4", poster: "img/hs-branch-loop.webp" },
 ];
 

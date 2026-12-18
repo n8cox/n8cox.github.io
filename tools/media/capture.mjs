@@ -44,6 +44,7 @@ const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.no
 // click a control inside the Node Driver outline row whose text starts with `text` (rows re-render after each click)
 const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll('.item')].find((e) => (e.querySelector('.txt')?.textContent || '').startsWith(${JSON.stringify(text)})); r?.querySelector('[data-act=${act}]')?.click(); })()`;
 // press the H-Space button whose label starts with `label`
+const HS_PICK = (title) => `(() => { const t = [...document.querySelectorAll('title,[aria-label]')].find((e) => (e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || '').includes(${JSON.stringify(title)})); const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); g?.dispatchEvent(new MouseEvent('click', { bubbles: true })); })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
@@ -69,10 +70,11 @@ export const SHOTS = {
           ...[7000, 7600, 8200, 8800, 9400].map((at) => ({ at, js: ND_ROW("What should a team check", "phase") })),
           { at: 10800, js: "document.querySelector('[data-view=linear]').click()" }],
     rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 14500 },
-  "h-space": { view: { w: 1424, h: 760, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/h-space/", fps: 30,
-    act: [{ at: 1500, js: HS_BTN("ask the ensemble") }, { at: 4500, js: HS_BTN("multiway") },
-          ...[7000, 7600, 8200, 8800, 9400, 10000].map((at) => ({ at, js: HS_BTN("step") })), { at: 11500, js: HS_BTN("run") }],
-    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 16500 },
+  "h-space": { view: { w: 1424, h: 800, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/h-space/", fps: 30,
+    // ask the ensemble (pending tokens, c2 frays) -> multiway lattice -> adopt the 2^10 = 1024 history -> admit tokens one by one -> run to the verdicts
+    act: [{ at: 1500, js: HS_BTN("ask the ensemble") }, { at: 4300, js: HS_BTN("multiway") }, { at: 7800, js: HS_PICK("terminal {claim, c2, k6}") },
+          ...[9400, 9900, 10400, 10900].map((at) => ({ at, js: HS_BTN("step") })), { at: 11800, js: HS_BTN("run") }],
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 16200 },
 };
 
 // a rider partway into a career: the garage is open, the tutorial is behind them, and the gear is past the starter kit
