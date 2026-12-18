@@ -1,6 +1,6 @@
 {
  "captured": "2026-12-18",
- "build": "fd896ddec52353fa",
+ "build": "007a04b0b9a8f136",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -89,6 +89,15 @@
    "file": "img/jb-ipad-loop.mp4",
    "poster": "img/jb-ipad-loop.webp",
    "bytes": 2276879,
+   "seconds": 4.15,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "iphone": {
+   "clip": "iphone",
+   "file": "img/jb-iphone-loop.mp4",
+   "poster": "img/jb-iphone-loop.webp",
+   "bytes": 1459699,
    "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-18"
