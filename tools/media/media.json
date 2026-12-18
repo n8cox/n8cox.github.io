@@ -1,0 +1,88 @@
+{
+ "captured": "2026-12-18",
+ "build": "c37f5b15475295cf",
+ "from": "https://n8cox.github.io/jetbike-play/",
+ "clips": {
+  "h-space": {
+   "clip": "h-space",
+   "file": "img/hs-branch-loop.mp4",
+   "poster": "img/hs-branch-loop.webp",
+   "bytes": 596953,
+   "seconds": 11.55,
+   "demo": true,
+   "captured": "2026-12-18"
+  },
+  "node-driver": {
+   "clip": "node-driver",
+   "file": "img/nd-outline-loop.mp4",
+   "poster": "img/nd-outline-loop.webp",
+   "bytes": 598409,
+   "seconds": 10.05,
+   "demo": true,
+   "captured": "2026-12-18"
+  },
+  "phone-garage": {
+   "clip": "phone-garage",
+   "file": "img/jb-garage-loop.mp4",
+   "poster": "img/jb-garage-loop.webp",
+   "bytes": 1129750,
+   "seconds": 8.55,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "phone-contact": {
+   "clip": "phone-contact",
+   "file": "img/jb-contact-loop.mp4",
+   "poster": "img/jb-contact-loop.webp",
+   "bytes": 1580096,
+   "seconds": 4.15,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "reel": {
+   "clip": "reel",
+   "file": "img/jb-ctl.mp4",
+   "poster": "img/jb-ctl-poster.webp",
+   "bytes": 25066240,
+   "seconds": 30.3,
+   "cuts": 6,
+   "captured": "2026-12-18"
+  },
+  "rva": {
+   "clip": "rva",
+   "file": "img/rva-decision-loop.mp4",
+   "poster": "img/rva-decision-loop.webp",
+   "bytes": 1012595,
+   "seconds": 11.55,
+   "demo": true,
+   "captured": "2026-12-18"
+  },
+  "inf8": {
+   "clip": "inf8",
+   "file": "img/jb-ctl-inf8-loop.mp4",
+   "poster": "img/jb-ctl-inf8-loop.webp",
+   "bytes": 1925841,
+   "seconds": 5.55,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "journey": {
+   "clip": "journey",
+   "file": "img/jb-ctl-mode-loop.mp4",
+   "poster": "img/jb-ctl-mode-loop.webp",
+   "bytes": 1353933,
+   "seconds": 5.55,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "contact": {
+   "clip": "contact",
+   "file": "img/jb-ctl-contact-loop.mp4",
+   "poster": "img/jb-ctl-contact-loop.webp",
+   "bytes": 3006483,
+   "seconds": 3.75,
+   "demo": false,
+   "captured": "2026-12-18"
+  }
+ }
+}

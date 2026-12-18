@@ -1,0 +1,105 @@
+# Keeps the portfolio's JetBike Jousting footage current.
+#
+# Every Monday it reads the public build's release stamp. When the game has changed since the last capture (and the
+# last capture is at least MIN_DAYS old), it plays the public build on GitHub's free runners, records it frame by frame,
+# cuts the clips the site shows, and commits them to main (the branch it runs on), which republishes the site. Nothing to do by hand.
+#
+# Run it now: Actions → "JetBike footage refresh" → Run workflow (tick "force" to recapture even if nothing changed).
+# This repo is public, so these runs cost nothing. Each refresh adds roughly 35 MB to the repo's history (about 25 MB of it the main video), which is why
+# it waits MIN_DAYS between captures.
+name: JetBike footage refresh
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      force: { description: "Recapture even if the build hasn't changed", type: boolean, default: false }
+      shots: { description: "Shots to record (comma list); blank = all JetBike shots", type: string, default: "" }
+permissions:
+  contents: write
+concurrency: { group: jbj-media, cancel-in-progress: false }
+env:
+  PLAY: https://n8cox.github.io/jetbike-play/
+  MIN_DAYS: 28
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+      build: ${{ steps.c.outputs.build }}
+      shots: ${{ steps.c.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          build=$(curl -fsSL "${PLAY}release.json" | sha256sum | cut -c1-16) || build=""
+          last=$(jq -r '.build // ""' tools/media/media.json 2>/dev/null || echo "")
+          when=$(jq -r '.captured // "2000-01-01"' tools/media/media.json 2>/dev/null || echo 2000-01-01)
+          age=$(( ( $(date +%s) - $(date -d "$when" +%s) ) / 86400 ))
+          echo "build=$build last=$last captured=$when ($age days ago)"
+          go=false
+          if [ "${{ inputs.force }}" = "true" ]; then go=true
+          elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
+          shots='${{ inputs.shots }}'
+          [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage"
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
+          echo "recapture: $go"
+  capture:
+    needs: check
+    if: needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJson(needs.check.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Chrome (headless shell) and ffmpeg
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/chs" | tee chs.txt
+          echo "CHROME=$(tail -1 chs.txt | awk '{print $2}')" >> "$GITHUB_ENV"
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          # Ubuntu 24 blocks the user namespaces Chrome's sandbox needs; allow them on this throwaway runner
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Record ${{ matrix.shot }}
+        run: node tools/media/capture.mjs --chrome "$CHROME" --base "$PLAY" --out "$RUNNER_TEMP/f" --shots ${{ matrix.shot }} --minutes 215
+      - name: Cut
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/img" "$RUNNER_TEMP/site/reel"
+          node tools/media/cut.mjs --frames "$RUNNER_TEMP/f" --site "$RUNNER_TEMP/site" --reel-parts "$RUNNER_TEMP/site/reel" \
+            --report "$RUNNER_TEMP/site/cut-${{ matrix.shot }}.json"
+          cp "$RUNNER_TEMP/f/${{ matrix.shot }}/log.json" "$RUNNER_TEMP/site/log-${{ matrix.shot }}.json" || true
+          ls -laR "$RUNNER_TEMP/site"
+      - uses: actions/upload-artifact@v4
+        with: { name: "media-${{ matrix.shot }}", path: "${{ runner.temp }}/site", retention-days: 3 }
+  publish:
+    needs: [check, capture]
+    if: always() && needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: { path: "${{ runner.temp }}/got", pattern: "media-*", merge-multiple: true }
+      - name: Put the new clips in place
+        run: |
+          g="$RUNNER_TEMP/got"; ls -laR "$g" || exit 0
+          cp -v "$g"/img/* img/ 2>/dev/null || true
+          node tools/media/cut.mjs --reel-join "$g/reel" --site . --report "$g/cut-reel.json" || true
+          reports=$(ls "$g"/cut-*.json 2>/dev/null | paste -sd,)
+          node tools/media/stamp.mjs --build "${{ needs.check.outputs.build }}" --reports "$reports"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add img tools/media/media.json index.html coaching/index.html
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "JetBike footage: recaptured from the public build ($(date -u +%F))"
+          b="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4; do git push origin "HEAD:$b" && exit 0; sleep $((i * 10)); git pull --rebase origin "$b"; done
+          exit 1
