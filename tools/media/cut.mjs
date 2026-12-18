@@ -53,15 +53,15 @@ function windowOf(L, c) {
 
 // The site's clips. size = output width; posters reuse the old animated-WebP names so every page link stays valid.
 const CLIPS = [
-  { name: "contact", shot: "wide-joust", at: "blow", where: "joust", pick: 1, from: -2.6, to: 1.6, width: 1920, fps: 60, crf: 24,
+  { name: "contact", shot: "wide-joust", at: "blow", where: "joust", pick: 1, from: -2.6, to: 1.6, width: 1600, fps: 60, crf: 26,
     out: "img/jb-ctl-contact-loop.mp4", poster: "img/jb-ctl-contact-loop.webp" },
-  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1280, fps: 60, crf: 24,
+  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 27,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
-  { name: "journey", shot: "wide-journey", at: "blow", where: "journey", from: -3.5, to: 2.0, width: 1280, fps: 60, crf: 24,
+  { name: "journey", shot: "wide-journey", at: "blow", where: "journey", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 27,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
-  { name: "phone-contact", shot: "phone-joust", at: "blow", where: "joust", pick: 1, from: -3.0, to: 1.6, width: 720, fps: 60, crf: 25,
+  { name: "phone-contact", shot: "phone-joust", at: "blow", where: "joust", pick: 1, from: -3.0, to: 1.6, width: 540, fps: 60, crf: 27,
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
-  { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 720, fps: 30, crf: 25,
+  { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 540, fps: 30, crf: 26,
     out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
   { name: "rva", shot: "rva", at: "start", from: 52, to: 64, width: 1440, fps: 30, crf: 26, demo: true,
     out: "img/rva-decision-loop.mp4", poster: "img/rva-decision-loop.webp" },
