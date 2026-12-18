@@ -44,7 +44,7 @@ const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.no
 // click a control inside the Node Driver outline row whose text starts with `text` (rows re-render after each click)
 const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll('.item')].find((e) => (e.querySelector('.txt')?.textContent || '').startsWith(${JSON.stringify(text)})); r?.querySelector('[data-act=${act}]')?.click(); })()`;
 // press the H-Space button whose label starts with `label`
-const HS_PICK = (title) => `(() => { const t = [...document.querySelectorAll('title,[aria-label]')].find((e) => (e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || '').includes(${JSON.stringify(title)})); const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); g?.dispatchEvent(new MouseEvent('click', { bubbles: true })); })()`;
+const HS_PICK = (title) => `(() => { const t = [...document.querySelectorAll('title,[aria-label]')].find((e) => (e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || '').includes(${JSON.stringify(title)})); const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + (!!t) + ' ' + (el && el.tagName); })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
@@ -213,7 +213,7 @@ async function shoot(name, shot) {
     if (st && shot.page) st.ready = st.doc === "complete" && n * DT > 1500;
     k.now = n * DT; k.sinceReady = readyAt === null ? -1 : k.now - readyAt;
     while (st && readyAt !== null && acts.length && k.sinceReady >= acts[0].at) {
-      const a = acts.shift(); await send("Runtime.evaluate", { expression: a.js }).catch((e) => consoleErr.push("act: " + e.message));
+      const a = acts.shift(); const r = await send("Runtime.evaluate", { expression: a.js, returnByValue: true }).catch((e) => consoleErr.push("act: " + e.message)); if (typeof r?.result?.value === "string") log(name, "act", a.at, r.result.value);
       events.push({ t: Math.round(k.now), kind: "act", js: a.js.slice(0, 60) });
     }
     const hot = !shot.hot || !st || readyAt === null || shot.hot(st, k);
