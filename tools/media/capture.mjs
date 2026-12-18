@@ -30,7 +30,6 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ── the views ──
 const WIDE = { w: 1920, h: 1080, dpr: 1, mobile: false, touch: false, pad: true };
-const DEMO = { w: 1280, h: 800, dpr: 1.5, mobile: false, touch: false, pad: false };   // 1920×1200
 const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false };   // 1080×1920, the game's own phone shape
 const IPHONE = { w: 390, h: 844, dpr: 2.5, mobile: true, touch: true, pad: false };  // an iPhone held upright
 const IPAD = { w: 820, h: 1180, dpr: 1.5, mobile: true, touch: true, pad: false };   // an iPad held upright
@@ -59,7 +58,7 @@ export const SHOTS = {
     rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 300000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
-  "rva": { view: DEMO, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
+  "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
     act: [{ at: 1500, js: "document.getElementById('goBtn').click()" },
           // the human's signature: approve route B three seconds after the choice appears (beat 5 opens at story 58 s)
           { at: 62500, js: "window.__demo && __demo.state().choiceOpen && document.getElementById('btnB').click()" }],
