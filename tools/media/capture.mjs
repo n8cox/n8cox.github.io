@@ -44,7 +44,7 @@ const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.no
 // click a control inside the Node Driver outline row whose text starts with `text` (rows re-render after each click)
 const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll('.item')].find((e) => (e.querySelector('.txt')?.textContent || '').startsWith(${JSON.stringify(text)})); r?.querySelector('[data-act=${act}]')?.click(); })()`;
 // press the H-Space button whose label starts with `label`
-const HS_PICK = (title) => `(() => { const t = [...document.querySelectorAll('title,[aria-label]')].find((e) => (e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || '').includes(${JSON.stringify(title)})); const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + (!!t) + ' ' + (el && el.tagName); })()`;
+const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('title') || '')).replace(/\\s+/g, ' '); const all = [...document.querySelectorAll('title,[aria-label],[title]')].filter((e) => /terminal/.test(txt(e))); const t = all.find((e) => txt(e).includes(${JSON.stringify(want)})) || all[all.length - 1]; const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + all.length + ' ' + (t ? txt(t) : '-') + ' ' + (el && el.tagName) + ' svgs ' + document.querySelectorAll('aside svg, svg').length; })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
@@ -72,7 +72,7 @@ export const SHOTS = {
     rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 14500 },
   "h-space": { view: { w: 1424, h: 800, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/h-space/", fps: 30,
     // ask the ensemble (pending tokens, c2 frays) -> multiway lattice -> adopt the 2^10 = 1024 history -> admit tokens one by one -> run to the verdicts
-    act: [{ at: 1500, js: HS_BTN("ask the ensemble") }, { at: 4300, js: HS_BTN("multiway") }, { at: 7800, js: HS_PICK("terminal {claim, c2, k6}") },
+    act: [{ at: 1500, js: HS_BTN("ask the ensemble") }, { at: 4300, js: HS_BTN("multiway") }, { at: 7800, js: HS_PICK("k6") },
           ...[9400, 9900, 10400, 10900].map((at) => ({ at, js: HS_BTN("step") })), { at: 11800, js: HS_BTN("run") }],
     rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 16200 },
 };
