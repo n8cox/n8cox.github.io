@@ -1,6 +1,6 @@
 {
  "captured": "2026-12-18",
- "build": "c37f5b15475295cf",
+ "build": "fd896ddec52353fa",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -52,8 +52,8 @@
    "clip": "rva",
    "file": "img/rva-decision-loop.mp4",
    "poster": "img/rva-decision-loop.webp",
-   "bytes": 1012595,
-   "seconds": 11.55,
+   "bytes": 2293941,
+   "seconds": 19.05,
    "demo": true,
    "captured": "2026-12-18"
   },
@@ -81,6 +81,15 @@
    "poster": "img/jb-ctl-contact-loop.webp",
    "bytes": 3006483,
    "seconds": 3.75,
+   "demo": false,
+   "captured": "2026-12-18"
+  },
+  "ipad": {
+   "clip": "ipad",
+   "file": "img/jb-ipad-loop.mp4",
+   "poster": "img/jb-ipad-loop.webp",
+   "bytes": 2276879,
+   "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-18"
   }
