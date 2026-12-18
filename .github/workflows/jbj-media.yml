@@ -11,9 +11,6 @@ name: JetBike footage refresh
 on:
   schedule:
     - cron: "17 9 * * 1"
-  push:   # first capture, from the branch that adds this (remove after merge)
-    branches: [claude/project-thread-f0c0g7]
-    paths: [tools/media/go]
   workflow_dispatch:
     inputs:
       force: { description: "Recapture even if the build hasn't changed", type: boolean, default: false }
@@ -41,9 +38,9 @@ jobs:
           age=$(( ( $(date +%s) - $(date -d "$when" +%s) ) / 86400 ))
           echo "build=$build last=$last captured=$when ($age days ago)"
           go=false
-          if [ "${{ inputs.force }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then go=true
+          if [ "${{ inputs.force }}" = "true" ]; then go=true
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
-          shots='${{ inputs.shots }}'; [ "${{ github.event_name }}" = "push" ] && shots=$(tr -d ' \n' < tools/media/go)
+          shots='${{ inputs.shots }}'
           [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
