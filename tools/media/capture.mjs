@@ -30,8 +30,9 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 // ── the views ──
 const WIDE = { w: 1920, h: 1080, dpr: 1, mobile: false, touch: false, pad: true };
-const DEMO = { w: 1280, h: 800, dpr: 1.5, mobile: false, touch: false, pad: false };   // 1920×1200
 const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false };   // 1080×1920, the game's own phone shape
+const IPHONE = { w: 390, h: 844, dpr: 2.5, mobile: true, touch: true, pad: false };  // an iPhone held upright
+const IPAD = { w: 820, h: 1180, dpr: 1.5, mobile: true, touch: true, pad: false };   // an iPad held upright
 
 // ── the shots: where to start, what to record, when to stop (all in game time) ──
 // rec(s): record this frame?  done(s, t): enough?  t = ms of game time since the page was ready
@@ -40,20 +41,40 @@ const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false 
 // to full size half a second before it matters. Only full-size frames are recorded.
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
   || s.phase === "RESOLVED" || s.momT < 2.6;
+// click a control inside the Node Driver outline row whose text starts with `text` (rows re-render after each click)
+const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll('.item')].find((e) => (e.querySelector('.txt')?.textContent || '').startsWith(${JSON.stringify(text)})); r?.querySelector('[data-act=${act}]')?.click(); })()`;
+// press the H-Space button whose label starts with `label`
+const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('title') || '')).replace(/\\s+/g, ' '); const all = [...document.querySelectorAll('title,[aria-label],[title]')].filter((e) => /terminal/.test(txt(e))); const t = all.find((e) => txt(e).includes(${JSON.stringify(want)})) || all[all.length - 1]; const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + all.length + ' ' + (t ? txt(t) : '-') + ' ' + (el && el.tagName) + ' svgs ' + document.querySelectorAll('aside svg, svg').length; })()`;
+const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "wide-journey": { view: WIDE,  q: "capture&q=high&mode=journey", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "phone-joust":  { view: PHONE, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 2 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY", rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 2 && k.now - k.lastBlow > 2500) || t > 300000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
-  // the portfolio's other live demos: plain pages, recorded the same frame-exact way
-  "rva": { view: DEMO, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30,
-    act: [{ at: 1500, js: "document.getElementById('goBtn').click()" }], rec: (s, k) => k.sinceReady > 1000, done: (s, t) => t > 135000 },
-  "node-driver": { view: { w: 1200, h: 516, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/node-driver-demo/", fps: 30,
-    act: [{ at: 2500, js: "document.getElementById('aiBtn').click()" },
-          { at: 6500, js: "(() => { const r = [...document.querySelectorAll('.item')].find(e => /What each member said/.test(e.textContent)); const b = r && r.querySelector('[data-act=fold]'); b && b.click(); })()" }],
-    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 12500 },
-  "h-space": { view: DEMO, page: true, url: "https://n8cox.github.io/h-space/", fps: 30, rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 40000 },
+  // the same bout on real device shapes: the launch on an iPhone, a blow landing on an iPad
+  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", hot: (s, k) => (s.phase === "READY" || s.phase === "CHARGE") && !(k.goAt && k.now - k.goAt > 4200),
+    rec: (s) => s.inBout, done: (s, t, k) => (k.goAt && k.now - k.goAt > 4000) || t > 300000 },
+  "ipad-joust": { view: IPAD, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 1 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY",
+    rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 300000 },
+  // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
+  // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
+  "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
+    act: [{ at: 1500, js: "document.getElementById('goBtn').click()" },
+          // the human's signature: approve route B three seconds after the choice appears (beat 5 opens at story 58 s)
+          { at: 62500, js: "window.__demo && __demo.state().choiceOpen && document.getElementById('btnB').click()" }],
+    rec: (s, k) => k.sinceReady > 1000, done: (s, t) => t > 126000 },
+  "node-driver": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/node-driver-demo/", fps: 30,
+    act: [{ at: 1200, js: "document.getElementById('aiBtn').click()" },
+          { at: 4200, js: ND_ROW("What each member said", "fold") },
+          ...[7000, 7600, 8200, 8800, 9400].map((at) => ({ at, js: ND_ROW("What should a team check", "phase") })),
+          { at: 10800, js: "document.querySelector('[data-view=linear]').click()" }],
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 14500 },
+  "h-space": { view: { w: 1424, h: 800, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/h-space/", fps: 30,
+    // ask the ensemble (pending tokens, c2 frays) -> multiway lattice -> adopt the 2^10 = 1024 history -> admit tokens one by one -> run to the verdicts
+    act: [{ at: 1500, js: HS_BTN("ask the ensemble") }, { at: 4300, js: HS_BTN("multiway") }, { at: 7800, js: HS_PICK("k6") },
+          ...[9400, 9900, 10400, 10900].map((at) => ({ at, js: HS_BTN("step") })), { at: 11800, js: HS_BTN("run") }],
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 16200 },
 };
 
 // a rider partway into a career: the garage is open, the tutorial is behind them, and the gear is past the starter kit
@@ -119,13 +140,16 @@ const SHIM = (pad, save, ls = {}) => `(() => {
 })();`;
 
 // ── a bare CDP client ──
-async function launch() {
+async function launch(dpr = 0) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "jbj-cap-"));
   const args = [
     "--deterministic-mode", "--enable-begin-frame-control", "--disable-new-content-rendering-timeout", "--run-all-compositor-stages-before-draw",
     "--disable-threaded-animation", "--disable-threaded-scrolling", "--disable-checker-imaging", "--disable-image-animation-resync", "--enable-surface-synchronization",
     "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl", "--mute-audio", "--hide-scrollbars",
     "--no-first-run", "--no-default-browser-check", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows",
+    // screenshots taken through beginFrame come out at the window's own scale, so a page shot that wants its device
+    // pixels (a sharp 2x page) sets the scale for the whole browser. The game shots stay at 1x: SwiftShader pays per pixel.
+    ...(dpr ? [`--force-device-scale-factor=${dpr}`] : []),
     "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "about:blank",
   ];
   const proc = spawn(CHROME, args, { stdio: ["ignore", "ignore", "pipe"] });
@@ -146,12 +170,14 @@ async function launch() {
     const i = ++id; const t = setTimeout(() => { pending.delete(i); rej(new Error(`${method}: timed out`)); }, ms);
     pending.set(i, { res, rej, method, t }); ws.send(JSON.stringify({ id: i, method, params, sessionId }));
   });
-  return { send, on: (h) => handlers.add(h), close: () => { try { ws.close(); } catch {} proc.kill("SIGKILL"); fs.rmSync(dir, { recursive: true, force: true }); } };
+  return { send, on: (h) => handlers.add(h), close: () => { try { ws.close(); } catch {} proc.kill("SIGKILL");
+    // Chrome can still be writing its profile for a moment after the kill; a leftover temp folder is harmless
+    try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} } };
 }
 
 async function shoot(name, shot) {
   const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const v = shot.view, c = await launch();
+  const v = shot.view, c = await launch(shot.page ? v.dpr : 0);
   const { targetId } = await c.send("Target.createTarget", { url: "about:blank", width: v.w, height: v.h, enableBeginFrameControl: true });
   const { sessionId: s } = await c.send("Target.attachToTarget", { targetId, flatten: true });
   const send = (m, p, ms) => c.send(m, p, s, ms);
@@ -179,14 +205,15 @@ async function shoot(name, shot) {
   for (;;) {
     let st = null;
     try {
-      const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify(__vt.probe())) : null`, returnByValue: true }, 60000);
+      const mark = shot.mark ? `, mark: (() => { try { const m = (${shot.mark}); return m == null ? null : String(m); } catch (e) { return null; } })()` : "";
+      const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify({ ...__vt.probe()${mark} })) : null`, returnByValue: true }, 60000);
       st = r.result?.value ? JSON.parse(r.result.value) : null;
     } catch (e) { /* navigating */ }
     // a plain page is ready once it has loaded and its web fonts have had a moment
     if (st && shot.page) st.ready = st.doc === "complete" && n * DT > 1500;
     k.now = n * DT; k.sinceReady = readyAt === null ? -1 : k.now - readyAt;
     while (st && readyAt !== null && acts.length && k.sinceReady >= acts[0].at) {
-      const a = acts.shift(); await send("Runtime.evaluate", { expression: a.js }).catch((e) => consoleErr.push("act: " + e.message));
+      const a = acts.shift(); const r = await send("Runtime.evaluate", { expression: a.js, returnByValue: true }).catch((e) => consoleErr.push("act: " + e.message)); if (typeof r?.result?.value === "string") log(name, "act", a.at, r.result.value);
       events.push({ t: Math.round(k.now), kind: "act", js: a.js.slice(0, 60) });
     }
     const hot = !shot.hot || !st || readyAt === null || shot.hot(st, k);
@@ -202,6 +229,7 @@ async function shoot(name, shot) {
       if (st.momT < 0.2 && (prev.momT ?? 99) > 0.2) { k.blows++; k.lastBlow = k.now; events.push({ t, kind: "blow", where: st.inBout ? "joust" : st.mode, score: st.score }); }
       if (st.result && !prev.result) { k.resultAt = k.now - (readyAt ?? 0); events.push({ t, kind: "result", score: st.score }); }
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
+      if (st.mark != null && st.mark !== prev.mark) events.push({ t, kind: "mark", v: st.mark });
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
       if (st.phase === "OVER" && prev.phase !== "OVER") { k.overAt = k.now; events.push({ t, kind: "over", score: st.score }); }
       prev = st;
@@ -224,6 +252,7 @@ async function shoot(name, shot) {
   const report = { shot: name, url, fps: shot.fps || FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };
   fs.writeFileSync(path.join(dir, "log.json"), JSON.stringify(report));
   log(name, `done: ${frames} frames, ${events.length} events, ${consoleErr.length} page errors, ${report.secsPerFrame} s a frame`);
+  log(name, "events:", JSON.stringify(events.map(({ js, ...e }) => e)), "recorded:", states.length ? `${states[0].t}–${states[states.length - 1].t} ms` : "none");
   c.close();
   return report;
 }

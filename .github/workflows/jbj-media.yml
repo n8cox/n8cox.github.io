@@ -41,7 +41,7 @@ jobs:
           if [ "${{ inputs.force }}" = "true" ]; then go=true
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
           shots='${{ inputs.shots }}'
-          [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage"
+          [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage,iphone-joust,ipad-joust"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
           echo "recapture: $go"
@@ -89,6 +89,8 @@ jobs:
         with: { path: "${{ runner.temp }}/got", pattern: "media-*", merge-multiple: true }
       - name: Put the new clips in place
         run: |
+          # work on the branch as it is now, not as it was when the run started (another run may have published since)
+          git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -B "$GITHUB_REF_NAME" "origin/$GITHUB_REF_NAME"
           g="$RUNNER_TEMP/got"; ls -laR "$g" || exit 0
           cp -v "$g"/img/* img/ 2>/dev/null || true
           node tools/media/cut.mjs --reel-join "$g/reel" --site . --report "$g/cut-reel.json" || true

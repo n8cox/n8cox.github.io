@@ -28,14 +28,14 @@ function shot(name) {
 }
 // frame index at game time t (ms); the recording is contiguous, so states[i].t rises with i
 function frameAt(L, t) { const s = L.states; let lo = 0, hi = s.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (s[m].t < t) lo = m + 1; else hi = m; } return lo; }
-const ev = (L, kind, where) => L.events.filter((e) => e.kind === kind && (!where || e.where === where));
+const ev = (L, kind, where, v) => L.events.filter((e) => e.kind === kind && (!where || e.where === where) && (v === undefined || e.v === v));
 
 // pick a window [a, b] (ms of game time) around the chosen moment, kept inside the recording
 function windowOf(L, c) {
   let at;
   if (c.at === "start") at = L.states[0].t;
   else {
-    const list = ev(L, c.at, c.where);
+    const list = ev(L, c.at, c.where, c.v);
     if (!list.length) return null;
     at = (c.pick === "last" ? list[list.length - 1] : list[Math.min(c.pick || 0, list.length - 1)]).t;
   }
@@ -63,11 +63,24 @@ const CLIPS = [
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
   { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 540, fps: 30, crf: 27,
     out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
-  { name: "rva", shot: "rva", at: "start", from: 52, to: 64, width: 1440, fps: 30, crf: 26, demo: true,
+  // the same bout on device shapes (the "How it's built" row): the launch on an iPhone, a blow landing on an iPad
+  { name: "iphone", shot: "iphone-joust", at: "go", where: "joust", from: -2.0, to: 2.6, width: 540, fps: 60, crf: 28,
+    out: "img/jb-iphone-loop.mp4", poster: "img/jb-iphone-loop.webp" },
+  { name: "ipad", shot: "ipad-joust", at: "blow", where: "joust", pick: 0, from: -3.0, to: 1.6, width: 720, fps: 60, crf: 28,
+    out: "img/jb-ipad-loop.mp4", poster: "img/jb-ipad-loop.webp" },
+  // Supply Chain: a montage of its turning points, each found by the story beat the page reports (mark)
+  { name: "rva", shot: "rva", width: 1440, fps: 30, crf: 26, demo: true, xf: 0.4, parts: [
+      { at: "mark", v: "2", from: -0.2, to: 3.4 },    // fire at the copper supplier: the link dies, risk goes red
+      { at: "mark", v: "4", from: 0.0, to: 4.0 },     // the forecaster objects: the world dims to the exposed lane
+      { at: "mark", v: "5", from: -0.3, to: 5.2 },    // the human approves route B and it goes live
+      { at: "mark", v: "8", from: -0.2, to: 3.8 },    // the cull: four import tiers collapse to one domestic edge
+      { at: "mark", v: "9", from: 0.0, to: 4.0 } ],   // the first robot cell wakes
     out: "img/rva-decision-loop.mp4", poster: "img/rva-decision-loop.webp" },
-  { name: "node-driver", shot: "node-driver", at: "start", from: 1.0, to: 11.5, width: 1600, fps: 30, crf: 26, demo: true,
+  // Node Driver: ask the ensemble, open what each member said, take the question to done, switch to the linear view
+  { name: "node-driver", shot: "node-driver", at: "start", from: 0.3, to: 13.4, width: 1600, fps: 30, crf: 26, demo: true,
     out: "img/nd-outline-loop.mp4", poster: "img/nd-outline-loop.webp" },
-  { name: "h-space", shot: "h-space", at: "start", from: 4, to: 16, width: 1360, fps: 30, crf: 26, demo: true,
+  // H-Space: ask, the branch point, the multiway tree, stepping events, then the run settling it (graph and tree, cropped)
+  { name: "h-space", shot: "h-space", at: "start", from: 0.6, to: 15.6, width: 1360, fps: 30, crf: 26, demo: true, crop: "iw*1280/1424:ih:iw*144/1424:0",
     out: "img/hs-branch-loop.mp4", poster: "img/hs-branch-loop.webp" },
 ];
 
@@ -92,19 +105,60 @@ function framesFor(c) {
 
 const made = [], missing = [];
 const want = (n) => !ONLY || ONLY.split(",").includes(n);
+const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" }).status === 0;
+// a clip with parts: each window encoded near-losslessly, dissolved into one film, then looped like any other clip
+function montage(c) {
+  const tmp = fs.mkdtempSync(path.join(FR, `.montage-${c.name}-`)), segs = [];
+  for (const [i, p] of c.parts.entries()) {
+    const f = framesFor({ shot: c.shot, ...p });
+    if (!f || f.n < 30) { log(c.name, "part", i, "not found"); continue; }
+    const out = path.join(tmp, `p${i}.mp4`);
+    if (ff(["-framerate", String(f.L.fps), "-start_number", String(f.start), "-t", String(f.dur), "-i", path.join(FR, c.shot, "%06d.jpg"),
+      "-vf", `${c.crop ? `crop=${c.crop},` : ""}fps=${c.fps},scale=${c.width}:-2:flags=lanczos,format=yuv420p`, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", out]))
+      segs.push({ out, dur: f.dur });
+  }
+  if (segs.length < Math.ceil(c.parts.length / 2)) return null;
+  const X = c.xf ?? 0.4, args = [], chain = [];
+  segs.forEach((g) => args.push("-i", g.out));
+  let acc = "0:v", t = segs[0].dur;
+  for (let i = 1; i < segs.length; i++) {
+    chain.push(`[${acc}][${i}:v]xfade=transition=fade:duration=${X}:offset=${(t - X).toFixed(4)}[m${i}]`);
+    acc = `m${i}`; t += segs[i].dur - X;
+  }
+  const film = path.join(tmp, "film.mp4");
+  const ok = segs.length === 1 ? (fs.copyFileSync(segs[0].out, film), true)
+    : ff([...args, "-filter_complex", chain.join(";"), "-map", `[${acc}]`, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", film]);
+  return ok ? { film, dur: t, tmp, parts: segs.length } : null;
+}
 for (const c of CLIPS) {
   if (!want(c.name) || JOIN || !shot(c.shot)) continue;
-  const f = framesFor(c);
-  if (!f || f.n < 30) { missing.push(c.name); log(c.name, "skipped: no such moment in", c.shot); continue; }
-  const r = loop({ in: path.join(FR, c.shot, "%06d.jpg"), rate: f.L.fps, startNumber: f.start, dur: f.dur, speed: 1,
-    fade: c.fade ?? 0.45, width: c.width, fps: c.fps, crf: c.crf, out: path.join(SITE, c.out), poster: path.join(SITE, c.poster) });
-  made.push({ clip: c.name, file: c.out, poster: c.poster, bytes: r.bytes, seconds: +(f.dur - (c.fade ?? 0.45)).toFixed(2), demo: !!c.demo });
-  log(c.name, `${c.out}: ${(r.bytes / 1e6).toFixed(2)} MB, ${f.dur.toFixed(1)} s`);
+  let r, dur;
+  if (c.parts) {
+    const m = montage(c);
+    if (!m) { missing.push(c.name); log(c.name, "skipped: too few of its moments in", c.shot); continue; }
+    r = loop({ in: m.film, start: 0, end: m.dur, speed: 1, fade: c.fade ?? 0.45, width: c.width, fps: c.fps, crf: c.crf,
+      out: path.join(SITE, c.out), poster: path.join(SITE, c.poster) });
+    dur = m.dur; fs.rmSync(m.tmp, { recursive: true, force: true });
+  } else {
+    const f = framesFor(c);
+    if (!f || f.n < 30) {
+      missing.push(c.name); const L = shot(c.shot), S = L.states, runs = [];
+      for (let i = 0; i < S.length; i++) if (!i || S[i].t - S[i - 1].t > 1.5 * 1000 / L.fps) runs.push([S[i].t, S[i].t]); else runs[runs.length - 1][1] = S[i].t;
+      log(c.name, "skipped: no such moment in", c.shot, "· events", JSON.stringify(L.events.map((e) => [e.kind, e.t, e.where ?? e.v ?? ""])), "· recorded", JSON.stringify(runs));
+      continue;
+    }
+    const px = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", path.join(FR, c.shot, String(f.start).padStart(6, "0") + ".jpg")]);
+    log(c.name, "frames are", String(px.stdout).trim());
+    r = loop({ in: path.join(FR, c.shot, "%06d.jpg"), rate: f.L.fps, startNumber: f.start, dur: f.dur, speed: 1, crop: c.crop,
+      fade: c.fade ?? 0.45, width: c.width, fps: c.fps, crf: c.crf, out: path.join(SITE, c.out), poster: path.join(SITE, c.poster) });
+    dur = f.dur;
+  }
+  made.push({ clip: c.name, file: c.out, poster: c.poster, bytes: r.bytes, seconds: +(dur - (c.fade ?? 0.45)).toFixed(2), demo: !!c.demo });
+  log(c.name, `${c.out}: ${(r.bytes / 1e6).toFixed(2)} MB, ${dur.toFixed(1)} s`);
 }
 
 // The reel is built in two steps so each shot can be recorded on its own machine:
 // --reel-parts DIR encodes this machine's parts near-losslessly; --reel-join DIR dissolves all of them into one film.
-const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" }).status === 0;
 if (PARTS && want("reel")) {
   fs.mkdirSync(PARTS, { recursive: true });
   REEL.parts.forEach((p, i) => {
