@@ -53,15 +53,15 @@ function windowOf(L, c) {
 
 // The site's clips. size = output width; posters reuse the old animated-WebP names so every page link stays valid.
 const CLIPS = [
-  { name: "contact", shot: "wide-joust", at: "blow", where: "joust", pick: 1, from: -2.6, to: 1.6, width: 1600, fps: 60, crf: 26,
+  { name: "contact", shot: "wide-joust", at: "blow", where: "joust", pick: 1, from: -2.6, to: 1.6, width: 1280, fps: 60, crf: 28,
     out: "img/jb-ctl-contact-loop.mp4", poster: "img/jb-ctl-contact-loop.webp" },
-  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 27,
+  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
-  { name: "journey", shot: "wide-journey", at: "blow", where: "journey", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 27,
+  { name: "journey", shot: "wide-journey", at: "blow", where: "journey", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
-  { name: "phone-contact", shot: "phone-joust", at: "blow", where: "joust", pick: 1, from: -3.0, to: 1.6, width: 540, fps: 60, crf: 27,
+  { name: "phone-contact", shot: "phone-joust", at: "blow", where: "joust", pick: 1, from: -3.0, to: 1.6, width: 540, fps: 60, crf: 28,
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
-  { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 540, fps: 30, crf: 26,
+  { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 540, fps: 30, crf: 27,
     out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
   { name: "rva", shot: "rva", at: "start", from: 52, to: 64, width: 1440, fps: 30, crf: 26, demo: true,
     out: "img/rva-decision-loop.mp4", poster: "img/rva-decision-loop.webp" },
@@ -71,13 +71,12 @@ const CLIPS = [
     out: "img/hs-branch-loop.mp4", poster: "img/hs-branch-loop.webp" },
 ];
 
-// The main widescreen video (controls, click to play): the launch, blows, the result, then the two modes.
-const REEL = { out: "img/jb-ctl.mp4", poster: "img/jb-ctl-poster.webp", width: 1920, fps: 60, crf: 23, xf: 0.35, parts: [
+// The main widescreen video (controls, click to play): the launch, three blows, then the two open modes.
+const REEL = { out: "img/jb-ctl.mp4", poster: "img/jb-ctl-poster.webp", width: 1600, fps: 60, crf: 28, xf: 0.35, parts: [
   { shot: "wide-joust", at: "go", where: "joust", from: -2.4, to: 2.4 },
   { shot: "wide-joust", at: "blow", where: "joust", pick: 0, from: -2.6, to: 1.8 },
   { shot: "wide-joust", at: "blow", where: "joust", pick: 1, from: -2.6, to: 1.8 },
   { shot: "wide-joust", at: "blow", where: "joust", pick: "last", from: -2.6, to: 1.8 },
-  { shot: "wide-joust", at: "result", from: 0.2, to: 3.6 },
   { shot: "wide-inf8", at: "blow", where: "inf8", from: -4.5, to: 2.0, fallback: { at: "start", from: 6, to: 13 } },
   { shot: "wide-journey", at: "blow", where: "journey", from: -4.5, to: 2.0, fallback: { at: "start", from: 6, to: 13 } },
 ] };

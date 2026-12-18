@@ -39,11 +39,11 @@ const PHONE = { w: 432, h: 768, dpr: 2.5, mobile: true, touch: true, pad: false 
 // the cut can use (the launch, the run-in to each blow, the result) the game plays on in a small window, and grows back
 // to full size half a second before it matters. Only full-size frames are recorded.
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
-  || s.phase === "RESOLVED" || s.momT < 2.6 || (k.resultAt !== undefined && k.sinceReady - k.resultAt < 4200);
+  || s.phase === "RESOLVED" || s.momT < 2.6;
 export const SHOTS = {
-  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout || s.result, done: (s, t, k) => (k.resultAt && t - k.resultAt > 4500) || t > 300000 },
-  "wide-inf8":    { view: WIDE,  q: "capture&demo&q=high&mode=inf8", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
-  "wide-journey": { view: WIDE,  q: "capture&demo&q=high&mode=journey", rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
+  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
+  "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
+  "wide-journey": { view: WIDE,  q: "capture&q=high&mode=journey", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "phone-joust":  { view: PHONE, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 2 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY", rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 2 && k.now - k.lastBlow > 2500) || t > 300000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way
@@ -65,7 +65,7 @@ const SAVE = {
 for (const s of ["engine", "thruster", "plating", "bars", "helm", "cuirass", "lance"]) for (let t = 1; t <= 3; t++) SAVE.owned.push(`${s}_${t}`);
 
 // ── the page's clock, made virtual (installed before any of the game's code runs) ──
-const SHIM = (pad, save) => `(() => {
+const SHIM = (pad, save, ls = {}) => `(() => {
   if (window.__vt) return;
   const P = performance, realNow = P.now.bind(P), RealDate = Date;
   const t0 = realNow(), d0 = RealDate.now();
@@ -108,6 +108,7 @@ const SHIM = (pad, save) => `(() => {
   // scripted runs: no telemetry, no tester prompts, no cold open (the game's own rules for a driven browser)
   try { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => true, configurable: true }); } catch (e) {}
   try { if (!localStorage.getItem("jbj.save.v1")) localStorage.setItem("jbj.save.v1", ${JSON.stringify(JSON.stringify(save))}); } catch (e) {}
+  try { const ls = ${JSON.stringify(ls)}; for (const k in ls) localStorage.setItem(k, ls[k]); } catch (e) {}
   ${pad ? `
   // a Switch Pro pad, plugged in and at rest, so the HUD shows the controller's prompts (demo play ignores its input)
   const btn = () => ({ pressed: false, touched: false, value: 0 });
@@ -160,7 +161,7 @@ async function shoot(name, shot) {
   await send("HeadlessExperimental.enable").catch(() => {});
   await send("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: v.dpr, mobile: v.mobile, screenWidth: v.w, screenHeight: v.h });
   if (v.touch) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: SHIM(v.pad, SAVE) });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: SHIM(v.pad, SAVE, shot.ls) });
   const url = shot.url || `${BASE}?${shot.q}`;
   const DT = 1000 / (shot.fps || FPS), acts = [...(shot.act || [])];
   log(name, "→", url);
@@ -202,6 +203,7 @@ async function shoot(name, shot) {
       if (st.result && !prev.result) { k.resultAt = k.now - (readyAt ?? 0); events.push({ t, kind: "result", score: st.score }); }
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
+      if (st.phase === "OVER" && prev.phase !== "OVER") { k.overAt = k.now; events.push({ t, kind: "over", score: st.score }); }
       prev = st;
     }
     // before the game is up, keep game time close to real time (assets download in real time)
