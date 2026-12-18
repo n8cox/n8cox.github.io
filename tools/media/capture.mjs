@@ -138,13 +138,16 @@ const SHIM = (pad, save, ls = {}) => `(() => {
 })();`;
 
 // ── a bare CDP client ──
-async function launch() {
+async function launch(dpr = 0) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "jbj-cap-"));
   const args = [
     "--deterministic-mode", "--enable-begin-frame-control", "--disable-new-content-rendering-timeout", "--run-all-compositor-stages-before-draw",
     "--disable-threaded-animation", "--disable-threaded-scrolling", "--disable-checker-imaging", "--disable-image-animation-resync", "--enable-surface-synchronization",
     "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl", "--mute-audio", "--hide-scrollbars",
     "--no-first-run", "--no-default-browser-check", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows",
+    // screenshots taken through beginFrame come out at the window's own scale, so a page shot that wants its device
+    // pixels (a sharp 2x page) sets the scale for the whole browser. The game shots stay at 1x: SwiftShader pays per pixel.
+    ...(dpr ? [`--force-device-scale-factor=${dpr}`] : []),
     "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "about:blank",
   ];
   const proc = spawn(CHROME, args, { stdio: ["ignore", "ignore", "pipe"] });
@@ -172,7 +175,7 @@ async function launch() {
 
 async function shoot(name, shot) {
   const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const v = shot.view, c = await launch();
+  const v = shot.view, c = await launch(shot.page ? v.dpr : 0);
   const { targetId } = await c.send("Target.createTarget", { url: "about:blank", width: v.w, height: v.h, enableBeginFrameControl: true });
   const { sessionId: s } = await c.send("Target.attachToTarget", { targetId, flatten: true });
   const send = (m, p, ms) => c.send(m, p, s, ms);
