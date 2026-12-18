@@ -5,7 +5,7 @@
 # cuts the clips the site shows, and commits them to main (the branch it runs on), which republishes the site. Nothing to do by hand.
 #
 # Run it now: Actions → "JetBike footage refresh" → Run workflow (tick "force" to recapture even if nothing changed).
-# This repo is public, so these runs cost nothing. Each refresh adds roughly 20 MB to the repo's history, which is why
+# This repo is public, so these runs cost nothing. Each refresh adds roughly 35 MB to the repo's history (about 25 MB of it the main video), which is why
 # it waits MIN_DAYS between captures.
 name: JetBike footage refresh
 on:
@@ -20,7 +20,7 @@ permissions:
 concurrency: { group: jbj-media, cancel-in-progress: false }
 env:
   PLAY: https://n8cox.github.io/jetbike-play/
-  MIN_DAYS: 14
+  MIN_DAYS: 28
 jobs:
   check:
     runs-on: ubuntu-latest
