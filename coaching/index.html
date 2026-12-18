@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1218b">
+<link rel="stylesheet" href="../site.css?v=1218c">
 <style>
 .fold{border-top:1px solid var(--line)}.fold>summary{cursor:pointer;list-style:none;padding-block:20px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 1.2rem var(--mono);color:var(--accent)}.fold[open]>summary::before{content:"\2212"}
@@ -124,12 +124,6 @@
           <dl class="facts">
             <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage. Plays with a controller in a browser or on Steam Deck, and upright by touch.</dd></div>
           </dl>
-          <details class="join">
-            <summary><h3>Help Build JBJ</h3></summary>
-            <p>JetBike Jousting is pre-alpha and built in public. It changes all the time, so what you play today may ride differently tomorrow. Some of it will be rough, and that&rsquo;s the fun of getting in early.</p>
-            <p>Take a few passes in the browser, then tell me what you loved, what broke and what you&rsquo;d try next: <b>Settings &rarr; Feedback &rarr; Send feedback</b>. The feedback system is a work in progress too, so feedback on the feedback counts.</p>
-            <p>The <a href="../jetbike-tracker/">build tracker</a> shows every release, the show-stoppers that went live and how long each took to fix.</p>
-          </details>
           <div class="play-row">
             <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
             <a class="play app" href="https://n8cox.github.io/jetbike-play/?install=1">Install the app</a>
@@ -151,32 +145,11 @@
             </dl>
             <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: RB and RT on Xbox, R1 and R2 on PlayStation.</p>
           </details>
-        </div>
-      </div>
-      <figure class="screens">
-        <figure class="s-lead"><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-contact-loop.webp" width="1280" height="720" role="img" aria-label="Widescreen JetBike Jousting played with a controller: the charge down the lane and the two lances meeting as the rival rushes past, the score and pass count at the top."><source src="../img/jb-ctl-contact-loop.mp4" type="video/mp4"></video><figcaption>The moment of contact.</figcaption></figure>
-        <div class="s-pair">
-          <figure><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-inf8-loop.webp" width="1120" height="630" role="img" aria-label="Infinite 8 played widescreen with a controller: the rider runs the figure-eight track through a desert canyon and past the crossover stands, the team score at the top."><source src="../img/jb-ctl-inf8-loop.mp4" type="video/mp4"></video><figcaption>Infinite 8, a team race around the figure eight.</figcaption></figure>
-          <figure><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-mode-loop.webp" width="1120" height="630" role="img" aria-label="Journey, an open mode, played widescreen with a controller: the rider crosses open ground toward a volcano and passes under the gate to The Cauldron."><source src="../img/jb-ctl-mode-loop.mp4" type="video/mp4"></video><figcaption>Journey, one of the open modes.</figcaption></figure>
-        </div>
-        
-      </figure>
-      <details class="fold"><summary><b>How it&rsquo;s built</b><span>The systems, the tools, key art and phone play</span></summary>
-      <div class="show-grid">
-        <dl class="facts">
-            <div><dt>What I built</dt><dd>
-              <ul>
-                <li>Physics decides every blow. Nothing is scripted.</li>
-                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
-                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
-                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
-                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
-                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
-              </ul></dd></div>
-        </dl>
-        <dl class="facts">
-            <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
-          <div class="keyart"><dt>Key art</dt><dd>
+          <details class="pad-card build">
+            <summary><h3>How it&rsquo;s built</h3><span>The systems, the tools, the key art</span></summary>
+            <dl class="b-facts">
+              <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
+              <div class="keyart"><dt>Key art</dt><dd>
         <a href="../img/jb-keyart-5120.webp"><img class="k-wide" src="../img/jb-keyart-1280.webp" srcset="../img/jb-keyart-1280.webp 1280w, ../img/jb-keyart-2560.webp 2560w" sizes="404px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
         <div class="k-set">
           <img src="../img/jb-icon.webp" style="--w:180" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
@@ -184,18 +157,42 @@
           <img src="../img/jb-icon-sm.webp" style="--w:60" width="128" height="128" loading="lazy" decoding="async" alt="">
         </div>
           </dd></div>
-        </dl>
-      </div>
-      <figure class="upright">
-        <figcaption><b>Also plays upright, by touch</b></figcaption>
-        <div class="u-row">
-          <video data-loop muted loop playsinline preload="none" style="--r:540/1168;--g:0.4623" poster="../img/jb-iphone-loop.webp" width="540" height="1168" role="img" aria-label="iPhone, upright: the countdown, the launch off the line with BOOST, and the charge down the lane on touch controls."><source src="../img/jb-iphone-loop.mp4" type="video/mp4"></video>
-          <video data-loop muted loop playsinline preload="none" style="--r:720/1036;--g:0.6950" poster="../img/jb-ipad-loop.webp" width="720" height="1036" role="img" aria-label="iPad, upright: the charge down the lane on touch controls, and the lance striking the rival as they pass."><source src="../img/jb-ipad-loop.mp4" type="video/mp4"></video>
-          <video data-loop muted loop playsinline preload="none" style="--r:432/768;--g:0.5625" poster="../img/jb-contact-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the charge down the lane on touch controls, BOOST and COUCH, and the lance meeting the rival."><source src="../img/jb-contact-loop.mp4" type="video/mp4"></video>
-          <video data-loop muted loop playsinline preload="none" style="--r:432/768;--g:0.5625" poster="../img/jb-garage-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the Garage, a bike on the stand with its engine stats, and a new engine bought and fitted."><source src="../img/jb-garage-loop.mp4" type="video/mp4"></video>
+              <div><dt>What I built</dt><dd>
+                  <ul>
+                <li>Physics decides every blow. Nothing is scripted.</li>
+                <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
+                <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
+                <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
+                <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
+                <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
+              </ul></dd></div>
+            </dl>
+          </details>
+          <details class="pad-card">
+            <summary><h3>Help Build JBJ</h3><span>Feedback and the build tracker</span></summary>
+            <p>JetBike Jousting is pre-alpha and built in public. It changes all the time, so what you play today may ride differently tomorrow. Some of it will be rough, and that&rsquo;s the fun of getting in early.</p>
+            <p>Take a few passes in the browser, then tell me what you loved, what broke and what you&rsquo;d try next: <b>Settings &rarr; Feedback &rarr; Send feedback</b>. The feedback system is a work in progress too, so feedback on the feedback counts.</p>
+            <p>The <a href="../jetbike-tracker/">build tracker</a> shows every release, the show-stoppers that went live and how long each took to fix.</p>
+          </details>
         </div>
-      </figure>
-      </details>
+      </div>
+      <div class="reel">
+        <h3 class="r-label">With a controller <span>In a browser or on Steam Deck</span></h3>
+        <div class="r-wide">
+          <figure class="r-lead"><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-contact-loop.webp" width="1280" height="720" role="img" aria-label="Widescreen JetBike Jousting played with a controller: the charge down the lane and the two lances meeting as the rival rushes past, the score and pass count at the top."><source src="../img/jb-ctl-contact-loop.mp4" type="video/mp4"></video><figcaption>The moment of contact.</figcaption></figure>
+          <div class="r-side">
+            <figure><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-inf8-loop.webp" width="1120" height="630" role="img" aria-label="Infinite 8 played widescreen with a controller: the rider runs the figure-eight track through a desert canyon and past the crossover stands, the team score at the top."><source src="../img/jb-ctl-inf8-loop.mp4" type="video/mp4"></video><figcaption>Infinite 8, a team race.</figcaption></figure>
+            <figure><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-mode-loop.webp" width="1120" height="630" role="img" aria-label="Journey, an open mode, played widescreen with a controller: the rider crosses open ground toward a volcano and passes under the gate to The Cauldron."><source src="../img/jb-ctl-mode-loop.mp4" type="video/mp4"></video><figcaption>Journey, an open mode.</figcaption></figure>
+          </div>
+        </div>
+        <h3 class="r-label">Upright, by touch <span>Phones and tablets</span></h3>
+        <div class="u-row">
+          <figure style="--r:540/1168;--g:0.4623"><video data-loop muted loop playsinline preload="none" poster="../img/jb-iphone-loop.webp" width="540" height="1168" role="img" aria-label="iPhone, upright: the countdown, the launch off the line with BOOST, and the charge down the lane on touch controls."><source src="../img/jb-iphone-loop.mp4" type="video/mp4"></video><figcaption>iPhone: the launch.</figcaption></figure>
+          <figure style="--r:720/1036;--g:0.6950"><video data-loop muted loop playsinline preload="none" poster="../img/jb-ipad-loop.webp" width="720" height="1036" role="img" aria-label="iPad, upright: the charge down the lane on touch controls, and the lance striking the rival as they pass."><source src="../img/jb-ipad-loop.mp4" type="video/mp4"></video><figcaption>iPad: the lance lands.</figcaption></figure>
+          <figure style="--r:432/768;--g:0.5625"><video data-loop muted loop playsinline preload="none" poster="../img/jb-contact-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the charge down the lane on touch controls, BOOST and COUCH, and the lance meeting the rival."><source src="../img/jb-contact-loop.mp4" type="video/mp4"></video><figcaption>Phone: the charge.</figcaption></figure>
+          <figure style="--r:432/768;--g:0.5625"><video data-loop muted loop playsinline preload="none" poster="../img/jb-garage-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the Garage, a bike on the stand with its engine stats, and a new engine bought and fitted."><source src="../img/jb-garage-loop.mp4" type="video/mp4"></video><figcaption>Phone: the garage.</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
