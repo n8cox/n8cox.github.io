@@ -7,8 +7,8 @@
    "clip": "h-space",
    "file": "img/hs-branch-loop.mp4",
    "poster": "img/hs-branch-loop.webp",
-   "bytes": 596953,
-   "seconds": 11.55,
+   "bytes": 1427150,
+   "seconds": 14.35,
    "demo": true,
    "captured": "2026-12-18"
   },
@@ -16,8 +16,8 @@
    "clip": "node-driver",
    "file": "img/nd-outline-loop.mp4",
    "poster": "img/nd-outline-loop.webp",
-   "bytes": 598409,
-   "seconds": 10.05,
+   "bytes": 1191919,
+   "seconds": 12.65,
    "demo": true,
    "captured": "2026-12-18"
   },
@@ -52,7 +52,7 @@
    "clip": "rva",
    "file": "img/rva-decision-loop.mp4",
    "poster": "img/rva-decision-loop.webp",
-   "bytes": 2293941,
+   "bytes": 2812507,
    "seconds": 19.05,
    "demo": true,
    "captured": "2026-12-18"
