@@ -25,7 +25,7 @@
    "clip": "phone-garage",
    "file": "img/jb-garage-loop.mp4",
    "poster": "img/jb-garage-loop.webp",
-   "bytes": 2195645,
+   "bytes": 1129750,
    "seconds": 8.55,
    "demo": false,
    "captured": "2026-12-18"
@@ -34,7 +34,7 @@
    "clip": "phone-contact",
    "file": "img/jb-contact-loop.mp4",
    "poster": "img/jb-contact-loop.webp",
-   "bytes": 3741520,
+   "bytes": 1580096,
    "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-18"
@@ -43,7 +43,7 @@
    "clip": "reel",
    "file": "img/jb-ctl.mp4",
    "poster": "img/jb-ctl-poster.webp",
-   "bytes": 73672169,
+   "bytes": 25066240,
    "seconds": 30.3,
    "cuts": 6,
    "captured": "2026-12-18"
@@ -61,7 +61,7 @@
    "clip": "inf8",
    "file": "img/jb-ctl-inf8-loop.mp4",
    "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 3696572,
+   "bytes": 1925841,
    "seconds": 5.55,
    "demo": false,
    "captured": "2026-12-18"
@@ -70,7 +70,7 @@
    "clip": "journey",
    "file": "img/jb-ctl-mode-loop.mp4",
    "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 3388390,
+   "bytes": 1353933,
    "seconds": 5.55,
    "demo": false,
    "captured": "2026-12-18"
@@ -79,7 +79,7 @@
    "clip": "contact",
    "file": "img/jb-ctl-contact-loop.mp4",
    "poster": "img/jb-ctl-contact-loop.webp",
-   "bytes": 12033276,
+   "bytes": 3006483,
    "seconds": 3.75,
    "demo": false,
    "captured": "2026-12-18"
