@@ -92,9 +92,9 @@ const CLIPS = [
 // The main widescreen video (controls, click to play), 12-18, Nathan: "for the hero I want the player to get a massive hit
 // and a replay of the unhorsing". The launch, then the charge into the helm blow that throws the rival, then the game's own
 // instant replay of it, played through to its end.
-const REEL = { out: "img/jb-ctl.mp4", poster: "img/jb-ctl-poster.webp", width: 1600, fps: 60, crf: 26, xf: 0.35, parts: [
+const REEL = { out: "img/jb-ctl.mp4", poster: "img/jb-ctl-poster.webp", width: 1600, fps: 60, crf: 28, xf: 0.35, parts: [
   { shot: "wide-joust", at: "go", where: "joust", from: -2.0, to: 2.4 },
-  { shot: "wide-joust", at: "unhorse", where: "joust", from: -3.2, until: "replay-end", after: 0.5, poster: 3.3 },
+  { shot: "wide-joust", at: "unhorse", where: "joust", from: -3.2, until: "replay-end", after: 0.5, poster: 3.95 },
 ] };
 
 function framesFor(c) {
