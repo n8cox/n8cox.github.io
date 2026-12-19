@@ -39,10 +39,12 @@ const IPAD = { w: 820, h: 1180, dpr: 1.5, mobile: true, touch: true, pad: false 
 // hot(s, k): draw this frame at full size. A software renderer takes seconds a frame at 1080p, so between the moments
 // the cut can use (the launch, the run-in to each blow, the result) the game plays on in a small window, and grows back
 // to full size half a second before it matters. Only full-size frames are recorded.
-// THE BIG HIT (12-18, Nathan: "for the hero I want the player to get a massive hit and a replay of the unhorsing"): the
-// demo rider lays the lance on the rival's helm, as a thumb's flick on his helm does (bout.pick, hands.ts), so the blow that
-// lands is the square helm blow that unseats him, and the game plays its own instant replay of it.
-const HELM = "const b = window.__jbj && __jbj.bout; if (b && b.phase === 'CHARGE') b.pick = 'helm';";
+// THE BIG HIT (12-18, Nathan: "for the hero I want the player to get a massive hit and a replay of the unhorsing").
+// A square blow on the helm is the one that unseats a rider, and the game then plays its own instant replay of it.
+// The public build is the PURE game (pure.ts): no aim magnet, the lance goes exactly where the hand puts it. The demo
+// rider's hand is a fixed point (main.ts), so in the pure game its lance went wide every pass. This hand tracks the
+// rival's helm instead, the way a player's thumb does: the game's own solver turns the helm's position into the aim.
+const HELM = "const b = window.__jbj && __jbj.bout; if (b && b.input && b.input.aim && !b.input.aim.__helm) { const a = b.input.aim, s0 = a.set.bind(a); a.__helm = 1; a.set = (x, y) => { s0(x, y); try { if (b.phase === 'CHARGE' && b.input.aimTouched) { const o = b.rival, c = b.zoneAt(o, 'helm', o.lean), r = b.solveAim(b.player, c.x, c.y, b.player.aim.x, b.player.aim.y); a.x = r[0]; a.y = r[1]; } } catch (e) {} return a; }; }";
 const bigHot = (s, k) => joustHot(s, k) || !!s.unh || !!s.rp;
 const afterReplay = (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 1500) || (k.unhAt && !k.rpAt && k.now - k.unhAt > 9000) || t > 360000;
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
@@ -54,8 +56,7 @@ const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase()
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
-  "probe-demo":   { view: WIDE,  q: "capture&demo&q=high", hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 3) || t > 150000 },
-  "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 3) || t > 150000 },
+    "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "wide-journey": { view: WIDE,  q: "capture&q=high&mode=journey", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
