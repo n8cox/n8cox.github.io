@@ -53,6 +53,9 @@ const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll(
 const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('title') || '')).replace(/\\s+/g, ' '); const all = [...document.querySelectorAll('title,[aria-label],[title]')].filter((e) => /terminal/.test(txt(e))); const t = all.find((e) => txt(e).includes(${JSON.stringify(want)})) || all[all.length - 1]; const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + all.length + ' ' + (t ? txt(t) : '-') + ' ' + (el && el.tagName) + ' svgs ' + document.querySelectorAll('aside svg, svg').length; })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
+  // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
+  "probe-demo":   { view: WIDE,  q: "capture&demo&q=high", hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 3) || t > 150000 },
+  "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 3) || t > 150000 },
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "wide-journey": { view: WIDE,  q: "capture&q=high&mode=journey", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
@@ -128,7 +131,8 @@ const SHIM = (pad, save, ls = {}) => `(() => {
       mode: m ? (m.racers ? "inf8" : "journey") : null, momT: mom ? mom.t : 99, went: !!(launch && launch.went), grade: (launch && launch.grade) || null,
       result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
       score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, tti: b && b.tti ? Math.min(99, b.tti()) : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length,
-      unh: (b && b.unhorsed) || "", rp: document.body.dataset.replay || "", pass: (b && b.pass) || 0 };
+      unh: (b && b.unhorsed) || "", rp: document.body.dataset.replay || "", pass: (b && b.pass) || 0,
+      telN: (b && b.tel && b.tel.length) || 0, tel: (() => { try { const x = b && b.tel && b.tel[b.tel.length - 1]; if (!x) return null; const { moment, blows, armor0, maxArmor, ...r } = x; return { ...r, blows: (blows || []).map((q) => q.by + ":" + q.zone + "@" + q.off + "/m" + q.margin).join(" "), couchNow: b.player.couched, lanceIn: b.input.lance, aimIn: [b.input.aim.x, b.input.aim.y], pick: b.pick }; } catch (e) { return String(e); } })() };
   };
   // the tiny version stamp in the corner is for testers; the site's caption dates the footage instead
   addEventListener("DOMContentLoaded", () => { const st = document.createElement("style");
@@ -238,6 +242,8 @@ async function shoot(name, shot) {
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
       if (st.mark != null && st.mark !== prev.mark) events.push({ t, kind: "mark", v: st.mark });
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
+      if (st.telN && st.telN !== prev.telN) { events.push({ t, kind: "pass", tel: st.tel }); log(name, "pass", JSON.stringify(st.tel)); }
+      if (st.inBout && !prev.inBout) k.bouts = (k.bouts || 0) + 1;
       if (st.unh && !prev.unh) { k.unhAt = k.now; events.push({ t, kind: "unhorse", who: st.unh, where: "joust", score: st.score }); }
       if (st.rp && !prev.rp) { k.rpAt = k.now; events.push({ t, kind: "replay", where: "joust" }); }
       if (st.rp !== prev.rp && st.rp && prev.rp) events.push({ t, kind: "replay-" + st.rp, where: "joust" });
