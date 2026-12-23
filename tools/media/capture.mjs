@@ -39,6 +39,14 @@ const IPAD = { w: 820, h: 1180, dpr: 1.5, mobile: true, touch: true, pad: false 
 // hot(s, k): draw this frame at full size. A software renderer takes seconds a frame at 1080p, so between the moments
 // the cut can use (the launch, the run-in to each blow, the result) the game plays on in a small window, and grows back
 // to full size half a second before it matters. Only full-size frames are recorded.
+// THE BIG HIT (12-18, Nathan: "for the hero I want the player to get a massive hit and a replay of the unhorsing").
+// A square blow on the helm is the one that unseats a rider, and the game then plays its own instant replay of it.
+// The public build is the PURE game (pure.ts): no aim magnet, the lance goes exactly where the hand puts it. The demo
+// rider's hand is a fixed point (main.ts), so in the pure game its lance went wide every pass. This hand tracks the
+// rival's helm instead, the way a player's thumb does: the game's own solver turns the helm's position into the aim.
+const HELM = "const b = window.__jbj && __jbj.bout; if (b && b.input && b.input.aim && !b.input.aim.__helm) { const a = b.input.aim, s0 = a.set.bind(a); a.__helm = 1; a.set = (x, y) => { s0(x, y); try { if (b.phase === 'CHARGE' && b.input.aimTouched) { const o = b.rival, c = b.zoneAt(o, 'helm', o.lean), r = b.solveAim(b.player, c.x, c.y, b.player.aim.x, b.player.aim.y); a.x = r[0]; a.y = r[1]; } } catch (e) {} return a; }; }";
+const bigHot = (s, k) => joustHot(s, k) || !!s.unh || !!s.rp;
+const afterReplay = (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 1500) || (k.unhAt && !k.rpAt && k.now - k.unhAt > 9000) || t > 360000;
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
   || s.phase === "RESOLVED" || s.momT < 2.6;
 // click a control inside the Node Driver outline row whose text starts with `text` (rows re-render after each click)
@@ -47,16 +55,18 @@ const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll(
 const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('title') || '')).replace(/\\s+/g, ' '); const all = [...document.querySelectorAll('title,[aria-label],[title]')].filter((e) => /terminal/.test(txt(e))); const t = all.find((e) => txt(e).includes(${JSON.stringify(want)})) || all[all.length - 1]; const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + all.length + ' ' + (t ? txt(t) : '-') + ' ' + (el && el.tagName) + ' svgs ' + document.querySelectorAll('aside svg, svg').length; })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
-  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", hot: joustHot, rec: (s) => s.inBout, done: (s, t, k) => (k.overAt && k.now - k.overAt > 2500) || t > 300000 },
+  // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
+    "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
+  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   "wide-journey": { view: WIDE,  q: "capture&q=high&mode=journey", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
-  "phone-joust":  { view: PHONE, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 2 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY", rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 2 && k.now - k.lastBlow > 2500) || t > 300000 },
+  "phone-joust":  { view: PHONE, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200), rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the same bout on real device shapes: the launch on an iPhone, a blow landing on an iPad
   "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", hot: (s, k) => (s.phase === "READY" || s.phase === "CHARGE") && !(k.goAt && k.now - k.goAt > 4200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.goAt && k.now - k.goAt > 4000) || t > 300000 },
-  "ipad-joust": { view: IPAD, q: "capture&demo&q=high", hot: (s, k) => (k.blows < 1 || k.now - k.lastBlow < 2200) && joustHot(s, k) && s.phase !== "READY",
-    rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 300000 },
+  "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
+    rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
   "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
@@ -121,7 +131,9 @@ const SHIM = (pad, save, ls = {}) => `(() => {
     return { ready: !!J && (!boot || boot.classList.contains("gone")), inBout: !!b, phase: (b && b.phase) || null,
       mode: m ? (m.racers ? "inf8" : "journey") : null, momT: mom ? mom.t : 99, went: !!(launch && launch.went), grade: (launch && launch.grade) || null,
       result: !!document.querySelector(".result"), shop: !!document.querySelector(".gr-sheet"),
-      score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, tti: b && b.tti ? Math.min(99, b.tti()) : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length };
+      score: b && b.score ? b.score.p + "-" + b.score.r : null, doc: document.readyState, tti: b && b.tti ? Math.min(99, b.tti()) : null, step: (document.querySelector("#ap-txt") || {}).textContent || "", errors: vt.errors.length,
+      unh: (b && b.unhorsed) || "", rp: document.body.dataset.replay || "", pass: (b && b.pass) || 0,
+      telN: (b && b.tel && b.tel.length) || 0, tel: (() => { try { const x = b && b.tel && b.tel[b.tel.length - 1]; if (!x) return null; const { moment, blows, armor0, maxArmor, ...r } = x; return { ...r, blows: (blows || []).map((q) => q.by + ":" + q.zone + "@" + q.off + "/m" + q.margin).join(" "), couchNow: b.player.couched, lanceIn: b.input.lance, aimIn: [b.input.aim.x, b.input.aim.y], pick: b.pick }; } catch (e) { return String(e); } })() };
   };
   // the tiny version stamp in the corner is for testers; the site's caption dates the footage instead
   addEventListener("DOMContentLoaded", () => { const st = document.createElement("style");
@@ -206,7 +218,7 @@ async function shoot(name, shot) {
     let st = null;
     try {
       const mark = shot.mark ? `, mark: (() => { try { const m = (${shot.mark}); return m == null ? null : String(m); } catch (e) { return null; } })()` : "";
-      const r = await send("Runtime.evaluate", { expression: `window.__vt ? (__vt.step(${DT}), JSON.stringify({ ...__vt.probe()${mark} })) : null`, returnByValue: true }, 60000);
+      const r = await send("Runtime.evaluate", { expression: `window.__vt ? (${shot.every ? `(() => { try { ${shot.every} } catch (e) {} })(), ` : ""}__vt.step(${DT}), JSON.stringify({ ...__vt.probe()${mark} })) : null`, returnByValue: true }, 60000);
       st = r.result?.value ? JSON.parse(r.result.value) : null;
     } catch (e) { /* navigating */ }
     // a plain page is ready once it has loaded and its web fonts have had a moment
@@ -231,6 +243,12 @@ async function shoot(name, shot) {
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
       if (st.mark != null && st.mark !== prev.mark) events.push({ t, kind: "mark", v: st.mark });
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
+      if (st.telN && st.telN !== prev.telN) { events.push({ t, kind: "pass", tel: st.tel }); log(name, "pass", JSON.stringify(st.tel)); }
+      if (st.inBout && !prev.inBout) k.bouts = (k.bouts || 0) + 1;
+      if (st.unh && !prev.unh) { k.unhAt = k.now; events.push({ t, kind: "unhorse", who: st.unh, where: "joust", score: st.score }); }
+      if (st.rp && !prev.rp) { k.rpAt = k.now; events.push({ t, kind: "replay", where: "joust" }); }
+      if (st.rp !== prev.rp && st.rp && prev.rp) events.push({ t, kind: "replay-" + st.rp, where: "joust" });
+      if (!st.rp && prev.rp) { k.rpEnd = k.now; events.push({ t, kind: "replay-end", where: "joust" }); }
       if (st.phase === "OVER" && prev.phase !== "OVER") { k.overAt = k.now; events.push({ t, kind: "over", score: st.score }); }
       prev = st;
     }

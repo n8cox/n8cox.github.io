@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-18",
+ "captured": "2026-12-19",
  "build": "007a04b0b9a8f136",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
@@ -34,19 +34,19 @@
    "clip": "phone-contact",
    "file": "img/jb-contact-loop.mp4",
    "poster": "img/jb-contact-loop.webp",
-   "bytes": 1580096,
+   "bytes": 1627085,
    "seconds": 4.15,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-19"
   },
   "reel": {
    "clip": "reel",
    "file": "img/jb-ctl.mp4",
    "poster": "img/jb-ctl-poster.webp",
-   "bytes": 25066240,
-   "seconds": 30.3,
-   "cuts": 6,
-   "captured": "2026-12-18"
+   "bytes": 22171944,
+   "seconds": 17.2,
+   "cuts": 2,
+   "captured": "2026-12-19"
   },
   "rva": {
    "clip": "rva",
@@ -79,19 +79,19 @@
    "clip": "contact",
    "file": "img/jb-ctl-contact-loop.mp4",
    "poster": "img/jb-ctl-contact-loop.webp",
-   "bytes": 3006483,
+   "bytes": 3080218,
    "seconds": 3.75,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-19"
   },
   "ipad": {
    "clip": "ipad",
    "file": "img/jb-ipad-loop.mp4",
    "poster": "img/jb-ipad-loop.webp",
-   "bytes": 2276879,
+   "bytes": 2362805,
    "seconds": 4.15,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-19"
   },
   "iphone": {
    "clip": "iphone",
