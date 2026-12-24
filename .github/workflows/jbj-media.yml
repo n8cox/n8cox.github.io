@@ -104,7 +104,7 @@ jobs:
           node tools/media/cut.mjs --reel-join "$g/reel" --site . --report "$g/cut-reel.json" || true
           reports=$(ls "$g"/cut-*.json 2>/dev/null | paste -sd,)
           node tools/media/stamp.mjs --build "${{ needs.check.outputs.build }}" --reports "$reports"
-          m="${{ needs.check.outputs.models }}"; [ -n "$m" ] && jq --arg m "$m" '.models = $m' tools/media/media.json > "$RUNNER_TEMP/mj" && mv "$RUNNER_TEMP/mj" tools/media/media.json
+          m="${{ needs.check.outputs.models }}"; [ -n "$m" ] && M="$m" node -e 'const f="tools/media/media.json",fs=require("fs"),d=JSON.parse(fs.readFileSync(f,"utf8"));d.models=process.env.M;fs.writeFileSync(f,JSON.stringify(d,null,1)+"\n")' 
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
