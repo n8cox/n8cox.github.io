@@ -1194,3 +1194,12 @@ video[data-loop] { object-fit: cover; }
 .jb ul.plat-line li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .jb ul.plat-line img { display: block; height: 44px; width: auto; }
 @media (max-width: 520px) { .jb ul.plat-line img { height: 36px; } .jb ul.plat-line { gap: 8px; } }
+/* the "plays with" row: one line across the whole hero, under the buttons; it wraps only when the window is too narrow for it */
+.jbl .hero-grid > .hero-copy { grid-column: 1; grid-row: 1; }
+.jbl .hero-grid > .hero-clip { grid-column: 2; grid-row: 1; }
+.jbl .hero-grid > ul.plat-line { grid-column: 1 / -1; grid-row: 2; margin: -14px 0 0; justify-content: flex-start; gap: 10px clamp(8px, 1.4vw, 18px); }
+.jb ul.plat-line img { height: clamp(32px, 3.6vw, 44px); }
+@media (max-width: 800px) {
+  .jbl .hero-grid > .hero-copy, .jbl .hero-grid > .hero-clip, .jbl .hero-grid > ul.plat-line { grid-column: 1; grid-row: auto; }
+  .jbl .hero-grid > .hero-copy { order: 1; } .jbl .hero-grid > ul.plat-line { order: 2; margin-top: -18px; } .jbl .hero-grid > .hero-clip { order: 3; }
+}
