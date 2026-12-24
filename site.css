@@ -1184,7 +1184,6 @@ video[data-loop] { object-fit: cover; }
 .jb .pad-pic .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
 .jb .pad-pic p { margin: 6px 0 0; color: #3E362F; font-size: 0.95rem; }
 .jb .pad-pic:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.jb .pad-pic:last-child:nth-child(odd) img { max-width: 760px; margin-inline: auto; width: 100%; }
 .jb .pad-more { margin: 18px 0 0; max-width: 60em; color: #3E362F; }
 .jb .cards.one { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1001px) { .jb .cards.one .b-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; } }
