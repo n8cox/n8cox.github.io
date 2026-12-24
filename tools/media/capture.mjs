@@ -67,6 +67,13 @@ export const SHOTS = {
     rec: (s) => s.inBout, done: (s, t, k) => (k.goAt && k.now - k.goAt > 4000) || t > 300000 },
   "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
+  // THE COPPERHEAD, on the garage lift (12-24, Nathan: nothing on the site that needs a manual update): the still in "Built in public"
+  // and the "Now with friends" pop-up. The game's own ?bike= puts it on the lift; the menus are hidden so the picture is the bike.
+  "wide-copperhead": { view: WIDE, q: "capture&q=high&bike=copperhead", fps: 30,
+    // the bike's own ad (main.ts bikeAd): the garage lifts the Copperhead high on its arm; every screen over the 3D is hidden
+    every: "for (const e of document.body.children) if (!e.querySelector('canvas') && e.tagName !== 'CANVAS') e.style.visibility = 'hidden';",
+    act: [{ at: 300, js: "window.__jbj && __jbj.bikeAd ? (__jbj.bikeAd('copperhead'), 'ad open') : 'no bikeAd'" }],
+    smallUntilReady: true, readyMs: 1500000, rec: (s, k) => k.sinceReady > 6000, done: (s, t) => t > 8000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
   "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
@@ -213,6 +220,7 @@ async function shoot(name, shot) {
     const c = big ? v : { ...v, w: Math.round(v.w / 4), h: Math.round(v.h / 4) };
     await send("Emulation.setDeviceMetricsOverride", { width: c.w, height: c.h, deviceScaleFactor: v.dpr, mobile: v.mobile, screenWidth: c.w, screenHeight: c.h });
   };
+  if (shot.smallUntilReady) await size(false);   // the garage loads slowly in software: draw it small until it is up
   const wall0 = Date.now(); let wallReady = null, lastNote = 0;
   for (;;) {
     let st = null;
@@ -264,7 +272,7 @@ async function shoot(name, shot) {
     if (Date.now() - lastNote > 30000) { lastNote = Date.now(); log(name, `game ${(k.now / 1000).toFixed(1)} s · ${frames} frames · ${full ? "full" : "small"} · ${st ? `${st.inBout ? "bout " + st.phase : st.mode ?? (st.step || "menu")}` : "loading"}`); }
     if (st && readyAt !== null && (shot.done(st, k.now - readyAt, k) || (MAXF && frames >= MAXF))) break;
     if (BUDGET && Date.now() - wall0 > BUDGET) { log(name, "out of time, keeping what's recorded"); break; }
-    if (readyAt === null && Date.now() - wall0 > 240000) { log(name, "never became ready"); break; }
+    if (readyAt === null && Date.now() - wall0 > (shot.readyMs || 240000)) { log(name, "never became ready"); break; }
   }
   const wall = (Date.now() - (wallReady ?? wall0)) / 1000;
   const report = { shot: name, url, fps: shot.fps || FPS, view: v, frames, events, states, errors: consoleErr.slice(0, 20), secsPerFrame: frames ? +(wall / Math.max(1, n)).toFixed(3) : null };

@@ -950,3 +950,273 @@ video[data-loop] { object-fit: cover; }
   .jb .u-row video { width: auto; height: 300px; }
 }
 .jb .pad-card .b-facts .chips, .jb .pad-card .b-facts .k-set { display: flex; }
+
+/* JetBike, 12-24: the homepage keeps the key art, three clips and the Pulse bar; the rest lives on the game's own page (jetbike/). */
+.jb .jb-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; margin-top: 26px; }
+.jb .jb-go .lead { margin: 0; max-width: 36em; }
+.jb .jb-go .play-row { margin: 0; }
+.jb-short .reel { margin-top: 0; }
+.jb-short > .wrap { padding-bottom: 44px; }
+
+/* Pulse bar: the game's latest release, live, across the foot of the section (pulse.js fills it). */
+.pulse { background: var(--ink); color: #F6EFE2; border-top: 3px solid var(--ink); }
+.pulse .wrap { padding-block: 22px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(150px, 230px) auto; gap: 14px 28px; align-items: center; }
+.pulse a { color: #FFD34D; }
+.pulse .pb-head { display: grid; gap: 2px; text-decoration: none; color: inherit; }
+.pulse .pb-k { display: inline-flex; align-items: center; gap: 8px; font: 700 0.95rem var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: #FFD34D; }
+.pulse .pb-k i { width: 9px; height: 9px; border-radius: 50%; background: #8A8076; }
+.pulse.is-live .pb-k i { background: #3FD08A; box-shadow: 0 0 0 0 rgba(63, 208, 138, 0.6); animation: pb-beat 2.4s ease-out infinite; }
+@keyframes pb-beat { 0% { box-shadow: 0 0 0 0 rgba(63, 208, 138, 0.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(63, 208, 138, 0); } }
+@media (prefers-reduced-motion: reduce) { .pulse.is-live .pb-k i { animation: none; } }
+.pulse .pb-sub { font: max(0.72rem, 12px) var(--mono); color: #B9AE9F; }
+.pulse .pb-head:hover .pb-k { text-decoration: underline; }
+.pulse .pb-now { display: grid; gap: 2px; min-width: 0; }
+.pulse .pb-v { font: max(0.78rem, 12px) var(--mono); color: #B9AE9F; }
+.pulse .pb-v b { color: #F6EFE2; font-weight: 500; margin-right: 6px; }
+.pulse .pb-what { font-family: var(--display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pulse .pb-chart { display: grid; gap: 4px; }
+.pulse .pb-days { display: flex; align-items: flex-end; gap: 2px; height: 34px; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #5A5048; }
+.pulse .pb-days li { flex: 1 1 0; height: var(--h, 0%); min-height: 0; background: var(--jb-orange); border-radius: 2px 2px 0 0; }
+.pulse .pb-cap { font: max(0.7rem, 12px) var(--mono); color: #B9AE9F; }
+.pulse .pb-stats { display: flex; gap: 18px; margin: 0; }
+.pulse .pb-stats div { display: grid; }
+.pulse .pb-stats dt { font: max(0.68rem, 12px) var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: #B9AE9F; }
+.pulse .pb-stats dd { margin: 0; font: 700 1.5rem/1.1 var(--display); color: #F6EFE2; }
+.pulse .pb-note { grid-column: 1 / -1; margin: 2px 0 0; padding-top: 12px; border-top: 1px solid #3A322C; font-size: 0.86rem; color: #CFC5B7; max-width: none; }
+@media (max-width: 900px) {
+  .pulse .wrap { grid-template-columns: minmax(0, 1fr) auto; }
+  .pulse .pb-now, .pulse .pb-chart { grid-column: 1 / -1; }
+  .pulse .pb-head { grid-row: 1; }
+  .pulse .pb-stats { grid-row: 1; grid-column: 2; }
+  .pulse .pb-what { white-space: normal; }
+}
+
+/* The game's own page (jetbike/): the shareable product page. */
+.jbl .jb + .jb, .jbl .jb + .pulse { border-top: 0; }
+.jbl .jb .wrap { padding-block: 52px; }
+.jbl .jbl-top { border-top: 0; }
+.jbl .jbl-top .wrap { padding-block: 26px 48px; }
+.jbl .jbl-top .hero-bleed { border-bottom: 3px solid var(--ink); }
+.jb h1 { font-family: var(--display); color: var(--ink); text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 0.95; margin: 10px 0 14px; }
+.jb h1 span { color: var(--jb-orange); -webkit-text-stroke: 1px var(--ink); }
+.jbl .jbl-top .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 34em; }
+.jbl .jbl-top .play { font-size: 1.05rem; }
+.jb .ea { margin-top: 24px; max-width: 44em; border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 14px 18px; box-shadow: 4px 4px 0 var(--jb-orange); }
+.jb .ea p { margin: 0; }
+.jb .ea p + p { margin-top: 8px; color: #5C5248; font-size: 0.95rem; }
+.jb .jbl-h { font-size: clamp(1.7rem, 4.2vw, 2.6rem); line-height: 1; margin: 0 0 18px; }
+.jb .jbl-h + .lead { margin-top: -4px; }
+.jb .jbl-hero-clip { margin: 0 0 8px; }
+.jb .jbl-hero-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 8px; background: #111; }
+.jb .jbl-hero-clip figcaption { margin-top: 6px; color: #5C5248; }
+.jbl #clips .reel { margin-top: 32px; }
+.jbl #about .facts { margin-top: 0; }
+.jb .plats, .jb .tiers, .jb .share { list-style: none; margin: 0; padding: 0; }
+.jb .plats, .jb .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.jb .plats li, .jb .tiers li { display: flex; flex-direction: column; gap: 6px; border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 16px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; }
+.jb .plats li.next { background: transparent; border-style: dashed; box-shadow: none; }
+.jb .plats .when, .jb .tiers .when { font: 600 max(0.7rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .plats h3, .jb .tiers h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.15rem; }
+.jb .plats p, .jb .tiers p { margin: 0; font-size: 0.92rem; color: #5C5248; flex: 1 0 auto; }
+.jb .plats .play, .jb .tiers .play { align-self: flex-start; margin-top: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.jb .tiers p.amt { flex: none; font: 700 2rem/1 var(--display); color: var(--ink); }
+.jb .tiers p.amt small { font: 400 0.85rem var(--mono); color: #5C5248; }
+.jb .tier-own { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 22px 0 10px; }
+.jb .tier-own .play { margin: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.jb .tier-own span { font-size: 0.9rem; color: #5C5248; }
+.jb .share { display: flex; flex-wrap: wrap; gap: 10px; }
+.jb .share .play { margin: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.jb .copied { min-height: 1.5em; margin: 12px 0 0; font: max(0.8rem, 12px) var(--mono); color: var(--jb-teal); }
+.jb button.play { font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 1000px) { .jb .plats, .jb .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .jb .plats, .jb .tiers { grid-template-columns: minmax(0, 1fr); } .jbl .jb .wrap { padding-block: 40px; } .jbl .jbl-top .wrap { padding-block: 20px 36px; } }
+
+/* "Backing opens soon": every support press while support.js has LIVE = false. */
+.soon { width: min(520px, calc(100vw - 24px)); padding: 0 24px 22px; border: 3px solid var(--ink); border-radius: 10px; background: var(--jb-paper); color: var(--ink); box-shadow: 8px 8px 0 var(--jb-orange); }
+.soon::backdrop { background: rgba(20, 17, 15, 0.72); }
+.soon-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -10px 0 0; padding: 16px 0 6px; }
+.soon-head h2 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.55rem; line-height: 1.1; color: var(--ink); }
+.soon-x { width: 44px; height: 44px; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--ink); cursor: pointer; }
+.soon-pick { display: inline-block; margin: 4px 0 12px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 4px; background: #FFD34D; font: 600 max(0.78rem, 12px) var(--mono); }
+.soon-pick:empty { display: none; }
+.soon p { margin: 0 0 10px; }
+.soon .play-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.soon .play { display: inline-flex; align-items: center; padding: 11px 18px; border: 3px solid var(--ink); border-radius: 6px; background: var(--jb-orange); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
+.soon .play.guide { background: #FFF8EC; }
+/* Keep the play button above the fold: the key art fills at most about half the screen on wide displays. */
+
+/* The game's page, 12-24 round 2: a product page. Hero with the pitch and a live clip, a factsheet, one trailer,
+   four feature beats each shown by its own clip, the build in public, platforms, open cards, support, press kit, share. */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.jbl header.site nav a.nav-play { color: var(--ink); background: var(--jb-orange); border: 2px solid var(--ink); border-radius: 5px; padding: 3px 10px; font-weight: 600; }
+.jbl .jbl-top .wrap.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px 44px; align-items: center; padding-block: 30px 10px; }
+.jbl .jbl-top .wrap:not(.hero-grid) { padding-block: 18px 46px; }
+.jb .hero-copy h1 { margin-top: 8px; }
+.jb .play.big { font-size: 1.12rem; padding: 14px 22px; }
+.jb .plat-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.jb .plat-line span { font: 500 max(0.74rem, 12px) var(--mono); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: #FFF8EC; }
+.jb .plat-line em { font-style: normal; color: var(--jb-teal); }
+.jb .hero-clip { margin: 0; }
+.jb .hero-clip video, .jb .feat-media video { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 10px; background: #111; box-shadow: 6px 6px 0 var(--ink); }
+.jb .hero-clip video { aspect-ratio: 16 / 9; box-shadow: 8px 8px 0 var(--jb-orange); }
+.jb .hero-clip figcaption, .jb .feat-media figcaption { margin-top: 10px; color: #5C5248; }
+.jb .factsheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 26px 0 0; border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; overflow: hidden; }
+.jb .factsheet div { padding: 12px 14px; border-left: 2px solid #E4D7C2; min-width: 0; }
+.jb .factsheet div:first-child { border-left: 0; }
+.jb .factsheet dt { font: 600 max(0.68rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .factsheet dd { margin: 2px 0 0; font-weight: 600; line-height: 1.35; }
+.jbl .jbl-top .ea { margin-top: 18px; max-width: none; }
+.jbl #features .wrap { display: grid; gap: 56px; }
+.jb .feat { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px 48px; align-items: center; }
+.jb .feat.flip .feat-copy { order: 2; }
+.jb .feat-copy .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .feat-copy h3 { margin: 6px 0 10px; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.02; color: var(--ink); }
+.jb .feat-copy p { margin: 0; font-size: 1.08rem; max-width: 28em; }
+.jb .feat-media { margin: 0; display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
+.jb .feat-media figure { margin: 0; min-width: 0; }
+.jb .feat-media.up figure { flex: 0 1 auto; width: min(100%, calc(440px * var(--r))); }
+.jb .feat-media.up video { aspect-ratio: var(--r); }
+.jb .feat-media.two figure { width: auto; flex: 1 1 0; }
+.jb .feat-media.stack { flex-direction: column; }
+.jb .feat-media.stack figure { width: 100%; }
+.jb .feat-media.stack video { aspect-ratio: 16 / 9; }
+.jb .cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 22px 24px; border: 3px solid var(--ink); border-radius: 10px; background: var(--jb-orange); box-shadow: 6px 6px 0 var(--ink); }
+.jb .cta-band p { margin: 0; font: 700 clamp(1.15rem, 2.4vw, 1.5rem)/1.2 var(--display); color: var(--ink); }
+.jb .cta-band .play { margin: 0; background: #FFD34D; }
+.jb.jbl-dark { background: var(--ink); color: #F6EFE2; }
+.jb.jbl-dark .jbl-h { color: #F6EFE2; }
+.jb.jbl-dark .lead { color: #E3D9CB; }
+.jbl-dark .pulse { border-top: 1px solid #3A322C; }
+.jb .friends-grid { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.jb .friends-grid li { border: 2px solid #4A403A; border-radius: 10px; padding: 16px; background: #1E1A17; }
+.jb .friends-grid li.lead-friend { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px 24px; align-items: center; border-color: var(--jb-orange); }
+.jb .friends-grid img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.jb .friends-grid .when { font: 600 max(0.7rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #FFD34D; }
+.jb .friends-grid h3 { margin: 4px 0 6px; font-family: var(--display); font-size: 1.15rem; color: #F6EFE2; }
+.jb .friends-grid .lead-friend h3 { font-size: 1.5rem; }
+.jb .friends-grid p { margin: 0; color: #CFC5B7; font-size: 0.95rem; }
+.jb .cards { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.jbl .pad-card { border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 18px 20px; box-shadow: 4px 4px 0 var(--ink); }
+.jbl .pad-card > h3 { margin: 0 0 4px; font-family: var(--display); text-transform: uppercase; font-size: 1.2rem; }
+.jbl .pad-card .card-sub { margin: 0 0 14px; font-size: 0.95rem; color: #5C5248; }
+.jbl .pad-card > dl:not(.b-facts) { display: grid; gap: 10px; margin: 0 0 14px; }
+.jbl .pad-card > dl:not(.b-facts) div { display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; }
+.jbl .pad-card > dl:not(.b-facts) dt { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); padding-top: 2px; }
+.jbl .pad-card > dl dd { margin: 0; }
+.jbl .pad-card > p:last-child { margin: 0; font-size: 0.92rem; color: #5C5248; }
+.jbl #platforms .best { margin-top: 22px; font-size: 1rem; max-width: none; }
+.jb .press { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
+.jb .press-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6px; }
+.jb .press-facts div:nth-child(odd) { border-left: 0; }
+.jb .press-facts div:nth-child(n+3) { border-top: 2px solid #E4D7C2; }
+.jb .press-contact { margin: 16px 0 0; }
+.jb .assets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.jb .assets a { display: grid; gap: 8px; text-decoration: none; color: var(--ink); border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 10px; box-shadow: 4px 4px 0 var(--ink); height: 100%; box-sizing: border-box; }
+.jb .assets img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #111; }
+.jb .assets span { display: grid; font: max(0.75rem, 12px) var(--mono); color: #5C5248; }
+.jb .assets b { font: 700 0.98rem var(--display); color: var(--ink); }
+.jb .assets a:hover b { text-decoration: underline; }
+.sticky-play { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; display: none; text-align: center; padding: 14px 18px; border: 3px solid var(--ink); border-radius: 8px; background: var(--jb-orange); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transform: translateY(160%); transition: transform 0.25s ease; }
+@media (max-width: 700px) { .sticky-play { display: block; } .sticky-play.on { transform: none; } .jbl footer .wrap { padding-bottom: 96px; } }
+@media (prefers-reduced-motion: reduce) { .sticky-play { transition: none; } }
+@media (max-width: 1000px) {
+  .jb .factsheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jb .factsheet div { border-left: 0; border-top: 2px solid #E4D7C2; }
+  .jb .factsheet div:nth-child(-n+2) { border-top: 0; }
+  .jb .factsheet div:nth-child(even) { border-left: 2px solid #E4D7C2; }
+  .jb .factsheet div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .jb .friends-grid { grid-template-columns: minmax(0, 1fr); }
+  .jb .cards, .jb .press { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  .jbl .jbl-top .wrap.hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 22px; }
+  .jb .feat, .jb .friends-grid li.lead-friend { grid-template-columns: minmax(0, 1fr); }
+  .jb .feat.flip .feat-copy { order: 0; }
+  .jbl #features .wrap { gap: 44px; }
+  .jb .feat-media.up figure { width: min(100%, calc(380px * var(--r))); }
+  .jbl header.site nav li:not(:last-child) { display: none; }
+}
+@media (max-width: 520px) { .jb .assets { grid-template-columns: minmax(0, 1fr); } .jb .press-facts { grid-template-columns: minmax(0, 1fr); } .jb .press-facts div { border-left: 0 !important; border-top: 2px solid #E4D7C2; } .jb .press-facts div:first-child { border-top: 0; } }
+.jb .assets img { height: auto; }
+.jb .assets a { align-content: start; }
+.jb .assets img.contain { object-fit: contain; background: #F6EFE2; }
+
+/* Support, 12-24 round 3: no amounts on the page. One Support button beside the share buttons; the amount is chosen in the dialog. */
+.jb .back-share { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 18px; align-items: stretch; }
+.jb .back-card { display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; padding: 20px 22px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; }
+.jb .back-card .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .back-card h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; }
+.jb .back-card > p { margin: 0; color: #5C5248; }
+.jb .back-card .play { align-self: flex-start; margin: 10px 0 4px; }
+.jb .back-card .share { margin-top: 10px; }
+.jb .back-card .copied { margin-top: 4px; }
+@media (max-width: 800px) { .jb .back-share { grid-template-columns: minmax(0, 1fr); } }
+.soon form { margin: 0; }
+.soon fieldset { border: 0; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.soon fieldset label { position: relative; cursor: pointer; }
+.soon fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.soon fieldset span { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 6px; background: #FFF8EC; font-weight: 700; box-sizing: border-box; }
+.soon .seg span { min-width: 104px; }
+.soon fieldset input:checked + span { background: #FFD34D; box-shadow: 3px 3px 0 var(--ink); }
+.soon fieldset input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.soon .amts span { font: 700 1.15rem var(--display); }
+.soon .soon-note, .soon .soon-fine { font-size: 0.9rem; color: #5C5248; }
+.soon .soon-fine { margin: 10px 0 0; }
+.soon .share { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.soon .share .play { margin: 0; padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 0.92rem; }
+.soon .copied { min-height: 1.2em; margin: 8px 0 0; font: max(0.8rem, 12px) var(--mono); color: var(--jb-teal); }
+.soon .copied:empty { margin: 0; min-height: 0; }
+.soon [hidden] { display: none !important; }
+
+/* Phones: the How it's built facts were sized by the key art's fixed 404px width, which pushed the card past the screen. Let every fact column shrink to the card. */
+.jb .pad-card .b-facts { grid-template-columns: minmax(0, 1fr); }
+.jb .pad-card .b-facts > div, .jb .pad-card .b-facts dd { min-width: 0; }
+.jb .keyart dd { width: min(404px, 100%); }
+.jb .pad-card dl div { grid-template-columns: 4.5em minmax(0, 1fr); }
+
+/* Controls, your way: the game's own controller pictures (img/pads, drawn by tools/media/pads.mjs from the game's code), one above each way of playing. */
+.jb .jbl-sub { margin: -6px 0 22px; max-width: 44em; color: #5C5248; }
+.jb .pad-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.jb .pad-pic { margin: 0; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; box-shadow: 4px 4px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column; }
+.jb .pad-pic img { display: block; width: 100%; height: auto; padding: 14px 10px 8px; box-sizing: border-box; background: repeating-conic-gradient(from 4deg at 50% 55%, #f7c566 0 7deg, #f0b04a 7deg 15deg); border-bottom: 3px solid var(--ink); }
+.jb .pad-pic figcaption { padding: 14px 18px 16px; display: grid; gap: 2px; font: inherit; color: inherit; }
+.jb .pad-pic h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.15rem; }
+.jb .pad-pic .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .pad-pic p { margin: 6px 0 0; color: #3E362F; font-size: 0.95rem; }
+.jb .pad-pic:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.jb .pad-more { margin: 18px 0 0; max-width: 60em; color: #3E362F; }
+.jb .cards.one { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1001px) { .jb .cards.one .b-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; } }
+@media (max-width: 800px) { .jb .pad-pics { grid-template-columns: minmax(0, 1fr); } }
+
+/* The platform labels under the key art, each with the game's own drawing of what you play it on (img/pads/icon-*.svg, from tools/media/pads.mjs). */
+.jb ul.plat-line { list-style: none; padding: 0; margin: 10px 0 0; gap: 10px 12px; align-items: flex-end; }
+.jb ul.plat-line li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.jb ul.plat-line img { display: block; height: 44px; width: auto; }
+@media (max-width: 520px) { .jb ul.plat-line img { height: 36px; } .jb ul.plat-line { gap: 8px; } }
+/* the "plays with" row: one line across the whole hero, under the buttons; it wraps only when the window is too narrow for it */
+.jbl .hero-grid > .hero-copy { grid-column: 1; grid-row: 1; }
+.jbl .hero-grid > .hero-clip { grid-column: 2; grid-row: 1; }
+.jbl .hero-grid > ul.plat-line { grid-column: 1 / -1; grid-row: 2; margin: -14px 0 0; justify-content: flex-start; gap: 10px clamp(8px, 1.4vw, 18px); }
+.jb ul.plat-line img { height: clamp(32px, 3.6vw, 44px); }
+@media (max-width: 800px) {
+  .jbl .hero-grid > .hero-copy, .jbl .hero-grid > .hero-clip, .jbl .hero-grid > ul.plat-line { grid-column: 1; grid-row: auto; }
+  .jbl .hero-grid > .hero-copy { order: 1; } .jbl .hero-grid > ul.plat-line { order: 2; margin-top: -18px; } .jbl .hero-grid > .hero-clip { order: 3; }
+}
+.jb ul.plat-line span { font-size: clamp(10px, 1.45vw, 12px); padding: 2px clamp(6px, 1vw, 10px); }
+/* the buttons get the hero's whole width too, so Play, Install the app and the Steam Deck build sit on one row */
+.jbl .hero-grid > .play-row { grid-column: 1 / -1; grid-row: 2; margin: -10px 0 0; }
+.jbl .hero-grid > ul.plat-line { grid-row: 3; margin-top: -18px; }
+@media (max-width: 800px) {
+  .jbl .hero-grid > .play-row { grid-column: 1; grid-row: auto; order: 2; margin-top: -14px; }
+  .jbl .hero-grid > ul.plat-line { order: 3; } .jbl .hero-grid > .hero-clip { order: 4; }
+}
+/* Install the app and the Steam Deck build always sit side by side; on a phone they share the row in two equal buttons */
+.jb .play-apps { display: flex; gap: 12px; flex-wrap: nowrap; }
+.jb .play-apps .play { margin-top: 0; }
+@media (max-width: 520px) {
+  .jb .play-apps { flex: 1 1 100%; }
+  .jb .play-apps .play { flex: 1 1 0; min-width: 0; text-align: center; white-space: normal; padding-inline: 10px; display: flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 800px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }
+@media (min-width: 801px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }

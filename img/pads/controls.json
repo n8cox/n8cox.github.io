@@ -1,0 +1,104 @@
+{
+  "from": "the game's Controls screen (web/src/controls.ts, padart.ts, gamepad.ts)",
+  "defaults": {
+    "couch": [
+      "r3"
+    ],
+    "boost": [
+      "rt"
+    ],
+    "brake": [
+      "lt"
+    ],
+    "aim": "right",
+    "lean": "left",
+    "invertY": false
+  },
+  "pads": {
+    "switch-pro": {
+      "name": "SWITCH PRO",
+      "w": 1088,
+      "h": 401,
+      "boost": "ZR",
+      "brake": "ZL",
+      "couch": "R STICK",
+      "pause": "+",
+      "select": "B",
+      "back": "A"
+    },
+    "xbox": {
+      "name": "XBOX",
+      "w": 1088,
+      "h": 408,
+      "boost": "RT",
+      "brake": "LT",
+      "couch": "RS",
+      "pause": "MENU",
+      "select": "A",
+      "back": "B"
+    },
+    "playstation": {
+      "name": "PLAYSTATION",
+      "w": 1088,
+      "h": 408,
+      "boost": "R2",
+      "brake": "L2",
+      "couch": "R3",
+      "pause": "OPTIONS",
+      "select": "✕",
+      "back": "○"
+    },
+    "steam-deck": {
+      "name": "STEAM DECK",
+      "w": 1088,
+      "h": 358,
+      "boost": "R2",
+      "brake": "L2",
+      "couch": "R3",
+      "pause": "☰",
+      "select": "A",
+      "back": "B"
+    },
+    "phone": {
+      "name": "TOUCH",
+      "w": 1088,
+      "h": 315,
+      "labels": [
+        {
+          "act": "thumb",
+          "small": "LEFT THUMB",
+          "big": [
+            "HOLD: BOOST",
+            "▼ PULL: BRAKE"
+          ],
+          "note": ""
+        },
+        {
+          "act": "steer",
+          "small": "THE DEVICE",
+          "big": [
+            "STEER"
+          ],
+          "note": "Tilt left and right"
+        },
+        {
+          "act": "couch",
+          "small": "TAP YOUR RIDER",
+          "big": [
+            "COUCH"
+          ],
+          "note": ""
+        },
+        {
+          "act": "aim",
+          "small": "RIGHT THUMB",
+          "big": [
+            "AIM"
+          ],
+          "note": "Slide anywhere"
+        }
+      ]
+    }
+  },
+  "keyboard": "A and D steer, Space boosts, S brakes, F couches, the mouse aims, Esc pauses"
+}
