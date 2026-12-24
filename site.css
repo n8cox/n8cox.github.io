@@ -1204,3 +1204,10 @@ video[data-loop] { object-fit: cover; }
   .jbl .hero-grid > .hero-copy { order: 1; } .jbl .hero-grid > ul.plat-line { order: 2; margin-top: -18px; } .jbl .hero-grid > .hero-clip { order: 3; }
 }
 .jb ul.plat-line span { font-size: clamp(10px, 1.45vw, 12px); padding: 2px clamp(6px, 1vw, 10px); }
+/* the buttons get the hero's whole width too, so Play, Install the app and the Steam Deck build sit on one row */
+.jbl .hero-grid > .play-row { grid-column: 1 / -1; grid-row: 2; margin: -10px 0 0; }
+.jbl .hero-grid > ul.plat-line { grid-row: 3; margin-top: -18px; }
+@media (max-width: 800px) {
+  .jbl .hero-grid > .play-row { grid-column: 1; grid-row: auto; order: 2; margin-top: -14px; }
+  .jbl .hero-grid > ul.plat-line { order: 3; } .jbl .hero-grid > .hero-clip { order: 4; }
+}
