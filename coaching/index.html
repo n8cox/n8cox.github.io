@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1218c">
+<link rel="stylesheet" href="../site.css?v=1224g">
 <style>
 .fold{border-top:1px solid var(--line)}.fold>summary{cursor:pointer;list-style:none;padding-block:20px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 1.2rem var(--mono);color:var(--accent)}.fold[open]>summary::before{content:"\2212"}
@@ -122,7 +122,7 @@
           <p class="why">I pitched this game in 2012 and kept the rights. In 2026 I wrote the spec and built it with AI agents. AI agents and outside players test it, and <a href="../jetbike-tracker/">every release is tracked in public</a>.</p>
           <p class="lead">A physics-based browser game about jousting on jet bikes: two riders charge, and physics decides who stays in the saddle. Arcade-racer feel, inked-comic look.</p>
           <dl class="facts">
-            <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage. Plays with a controller in a browser or on Steam Deck, and upright by touch.</dd></div>
+            <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage and make it yours. Plays with a controller in a browser or on Steam Deck, and by touch, upright or sideways.</dd></div>
           </dl>
           <div class="play-row">
             <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
@@ -132,18 +132,20 @@
             <a class="play guide" href="../jetbike-tracker/">Build tracker</a>
           </div>
           <p class="best">For the best experience, install the app and play with a controller.</p>
-          <p class="fine">The app installs from the browser (Chrome or Edge on a computer, Safari on iPhone and iPad, Chrome on Android) and always runs the latest build. The tester guide covers pairing, Steam Deck setup and sending notes. The Steam Deck test build is a separate download with its own setup steps; it hasn&rsquo;t been confirmed on a real Deck yet and doesn&rsquo;t update itself.</p>
+          <p class="fine">The app installs from the browser (Chrome or Edge on a computer, Safari on iPhone and iPad, Chrome on Android) and always runs the latest build. The tester guide covers pairing, Steam Deck setup and sending notes. The Steam Deck test build is a separate download with its own setup steps; it takes each new build by itself, and it hasn&rsquo;t been tried on a real Deck yet.</p>
         </div>
         <div class="shots">
           <figure class="wide"><div class="frame"><video src="../img/jb-ctl.mp4" poster="../img/jb-ctl-poster.webp" width="1600" height="900" controls muted playsinline preload="none" aria-label="JetBike Jousting played with a controller, widescreen: the launch, the charge, a lance square on the rival&rsquo;s helm that throws him from his bike, then the instant replay of the fall."></video></div><figcaption>Captured <time data-media datetime="2026-12-19">December 19, 2026</time> from the public build, and recaptured automatically as the game changes.</figcaption></figure>
           <details class="pad-card">
             <summary><h3>Controls</h3><span>Switch Pro, Xbox, PlayStation, Steam Deck</span></summary>
+            <!-- pads:text (written by tools/media/pads.mjs) -->
             <dl>
-              <div><dt>Joust</dt><dd>Right stick aims the lance. Hold R to couch it. ZR boosts and launches. Left stick leans to brace or dodge.</dd></div>
-              <div><dt>Modes</dt><dd>Left stick steers, hard over to roll. Right stick aims. ZR boosts.</dd></div>
-              <div><dt>Menus</dt><dd>D-pad moves, B selects, A backs out, + returns to the garage. Every button can be remapped.</dd></div>
+              <div><dt>Controller</dt><dd>Left stick steers, right stick aims. RT boosts and launches, LT brakes; click the right stick to couch. MENU pauses. The names follow your pad: ZR, ZL and R STICK on Switch Pro; R2, L2 and R3 on PlayStation; R2, L2 and R3 on Steam Deck.</dd></div>
+              <div><dt>Touch</dt><dd>Tilt left and right to steer. Left thumb: hold to boost, pull to brake. Slide anywhere with your right thumb to aim; tap your rider to couch.</dd></div>
+              <div><dt>Keys</dt><dd>A and D steer, Space boosts, S brakes, F couches, the mouse aims, Esc pauses.</dd></div>
             </dl>
-            <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: RB and RT on Xbox, R1 and R2 on PlayStation.</p>
+            <p>In menus the d-pad or left stick moves, and the bottom button selects (A on Xbox, ✕ on PlayStation, B on Switch Pro). Every button can be remapped from CONTROLS in the garage, and the game shows your own pad's button names.</p>
+            <!-- /pads:text -->
           </details>
           <details class="pad-card build">
             <summary><h3>How it&rsquo;s built</h3><span>The systems, the tools, the key art</span></summary>
@@ -185,7 +187,7 @@
             <figure><video data-loop muted loop playsinline preload="none" poster="../img/jb-ctl-mode-loop.webp" width="1120" height="630" role="img" aria-label="Journey, an open mode, played widescreen with a controller: the rider crosses open ground toward a volcano and passes under the gate to The Cauldron."><source src="../img/jb-ctl-mode-loop.mp4" type="video/mp4"></video><figcaption>Journey, an open mode.</figcaption></figure>
           </div>
         </div>
-        <h3 class="r-label">Upright, by touch <span>Phones and tablets</span></h3>
+        <h3 class="r-label">By touch <span>Phones and tablets</span></h3>
         <div class="u-row">
           <figure style="--r:540/1168;--g:0.4623"><video data-loop muted loop playsinline preload="none" poster="../img/jb-iphone-loop.webp" width="540" height="1168" role="img" aria-label="iPhone, upright: the countdown, the launch off the line with BOOST, and the charge down the lane on touch controls."><source src="../img/jb-iphone-loop.mp4" type="video/mp4"></video><figcaption>iPhone: the launch.</figcaption></figure>
           <figure style="--r:720/1036;--g:0.6950"><video data-loop muted loop playsinline preload="none" poster="../img/jb-ipad-loop.webp" width="720" height="1036" role="img" aria-label="iPad, upright: the charge down the lane on touch controls, and the lance striking the rival&rsquo;s helm and throwing him off his bike."><source src="../img/jb-ipad-loop.mp4" type="video/mp4"></video><figcaption>iPad: the lance lands.</figcaption></figure>

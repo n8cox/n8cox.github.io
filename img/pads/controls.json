@@ -62,7 +62,42 @@
     "phone": {
       "name": "TOUCH",
       "w": 1028,
-      "h": 315
+      "h": 315,
+      "labels": [
+        {
+          "act": "thumb",
+          "small": "LEFT THUMB",
+          "big": [
+            "HOLD: BOOST",
+            "▼ PULL: BRAKE"
+          ],
+          "note": ""
+        },
+        {
+          "act": "steer",
+          "small": "THE DEVICE",
+          "big": [
+            "STEER"
+          ],
+          "note": "Tilt left and right"
+        },
+        {
+          "act": "couch",
+          "small": "TAP YOUR RIDER",
+          "big": [
+            "COUCH"
+          ],
+          "note": ""
+        },
+        {
+          "act": "aim",
+          "small": "RIGHT THUMB",
+          "big": [
+            "AIM"
+          ],
+          "note": "Slide anywhere"
+        }
+      ]
     }
   },
   "keyboard": "A and D steer, Space boosts, S brakes, F couches, the mouse aims, Esc pauses"

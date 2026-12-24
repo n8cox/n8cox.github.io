@@ -80,6 +80,38 @@ const ctl = readFileSync(resolve(src, "controls.ts"), "utf8"), m = ctl.match(/la
 const stick = false, phone = G.phoneArt(false, stick), tl = new Function("stick", `return [${m[1]}];`)(stick).flat();
 data.pads.phone = { name: "TOUCH", ...compose(phone, tl, "phone") };
 const kb = ctl.match(/On the keyboard: ([^"`]+?)\./); data.keyboard = kb ? kb[1] : "";
+data.pads.phone.labels = tl.map((l) => ({ act: l.id, ...lines(l.html) }));
 writeFileSync(resolve(site, "img/pads/controls.json"), JSON.stringify(data, null, 2) + "\n");
+
+// ── the words on the pages, from the same data: between <!-- pads:cards --> … <!-- /pads:cards --> (the JetBike page) and <!-- pads:text --> … <!-- /pads:text --> (anywhere a short version fits)
+const D = G.DEFAULT_BINDS, stk = (s) => `${s} stick`, press = (s, name) => (s === "r3" ? "click the right stick" : s === "l3" ? "click the left stick" : name), cap = (t) => t[0].toUpperCase() + t.slice(1);
+const padLine = (p) => `${cap(stk(D.lean))} steers, ${stk(D.aim)} aims. ${p.boost} boosts and launches, ${p.brake} brakes; ${press(D.couch[0], p.couch)} to couch. ${p.pause} pauses.`;
+const touch = Object.fromEntries(data.pads.phone.labels.map((l) => [l.act, l])), lc = (t) => t.toLowerCase();
+const touchLine = `${cap(lc(touch.steer?.note || "tilt the device"))} to steer. ${cap(lc(touch.thumb.small))}: ${touch.thumb.big.map((b) => lc(b.replace(/^[▼▲◀▶]\s*/, "").replace(":", " to"))).join(", ")}. ${cap(lc(touch.aim.note || "slide"))} with your ${lc(touch.aim.small)} to aim; ${lc(touch.couch.small)} to couch.`;
+const keyLine = data.keyboard ? `${data.keyboard}.` : "";
+const NICE = { "switch-pro": "Switch Pro", xbox: "Xbox", playstation: "PlayStation", "steam-deck": "Steam Deck", phone: "Phone or tablet" };
+const card = (file, h3, sub, line) => { const p = data.pads[file]; return `        <figure class="pad-pic">
+          <img src="../img/pads/${file}.svg" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="The ${h3} drawn in the game's ink, a line from each control to its job: ${file === "phone" ? lc(touchLine) : lc(padLine(p))}">
+          <figcaption><h3>${h3}</h3><span class="when">${sub}</span><p>${esc(line)}</p></figcaption>
+        </figure>`; };
+const cards = [card("switch-pro", NICE["switch-pro"], "Controller", padLine(data.pads["switch-pro"])), card("xbox", NICE.xbox, "Controller", padLine(data.pads.xbox)), card("playstation", NICE.playstation, "Controller", padLine(data.pads.playstation)), card("steam-deck", NICE["steam-deck"], "Its own controls", padLine(data.pads["steam-deck"])), card("phone", NICE.phone, "Touch, upright or sideways", touchLine)].join("\n");
+const sel = (f) => `${data.pads[f].select} on ${NICE[f]}`, menus = `In menus the d-pad or left stick moves, and the bottom button selects (${sel("xbox")}, ${sel("playstation")}, ${sel("switch-pro")}). Every button can be remapped from CONTROLS in the garage, and the game shows your own pad's button names.`;
+const block = `<!-- pads:cards (written by tools/media/pads.mjs from the game's Controls screen; edit the game, then run it again) -->
+      <div class="pad-pics">
+${cards}
+      </div>
+      <p class="pad-more"><b>Keyboard and mouse:</b> ${esc(keyLine)} ${esc(menus)}</p>
+      <!-- /pads:cards -->`;
+const text = `<!-- pads:text (written by tools/media/pads.mjs) -->
+            <dl>
+              <div><dt>Controller</dt><dd>${esc(padLine(data.pads.xbox))} The names follow your pad: ${["switch-pro", "playstation", "steam-deck"].map((f) => `${data.pads[f].boost}, ${data.pads[f].brake} and ${data.pads[f].couch} on ${NICE[f]}`).join("; ")}.</dd></div>
+              <div><dt>Touch</dt><dd>${esc(touchLine)}</dd></div>
+              <div><dt>Keys</dt><dd>${esc(keyLine)}</dd></div>
+            </dl>
+            <p>${esc(menus)}</p>
+            <!-- /pads:text -->`;
+for (const [file, re, body] of [["jetbike/index.html", /<!-- pads:cards[\s\S]*?<!-- \/pads:cards -->/, block], ["coaching/index.html", /<!-- pads:text[\s\S]*?<!-- \/pads:text -->/, text]]) {
+  const f = resolve(site, file); const h = readFileSync(f, "utf8"); if (re.test(h)) writeFileSync(f, h.replace(re, body)); else console.log(`(no pads markers in ${file})`);
+}
 (await import("node:fs")).rmSync(tmp);
 console.log("wrote img/pads:", Object.keys(data.pads).join(", "), "| keyboard:", data.keyboard);

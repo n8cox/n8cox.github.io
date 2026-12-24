@@ -1173,3 +1173,19 @@ video[data-loop] { object-fit: cover; }
 .jb .pad-card .b-facts > div, .jb .pad-card .b-facts dd { min-width: 0; }
 .jb .keyart dd { width: min(404px, 100%); }
 .jb .pad-card dl div { grid-template-columns: 4.5em minmax(0, 1fr); }
+
+/* Controls, your way: the game's own controller pictures (img/pads, drawn by tools/media/pads.mjs from the game's code), one above each way of playing. */
+.jb .jbl-sub { margin: -6px 0 22px; max-width: 44em; color: #5C5248; }
+.jb .pad-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.jb .pad-pic { margin: 0; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; box-shadow: 4px 4px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column; }
+.jb .pad-pic img { display: block; width: 100%; height: auto; padding: 14px 10px 8px; box-sizing: border-box; background: repeating-conic-gradient(from 4deg at 50% 55%, #f7c566 0 7deg, #f0b04a 7deg 15deg); border-bottom: 3px solid var(--ink); }
+.jb .pad-pic figcaption { padding: 14px 18px 16px; display: grid; gap: 2px; font: inherit; color: inherit; }
+.jb .pad-pic h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.15rem; }
+.jb .pad-pic .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .pad-pic p { margin: 6px 0 0; color: #3E362F; font-size: 0.95rem; }
+.jb .pad-pic:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.jb .pad-pic:last-child:nth-child(odd) img { max-width: 760px; margin-inline: auto; width: 100%; }
+.jb .pad-more { margin: 18px 0 0; max-width: 60em; color: #3E362F; }
+.jb .cards.one { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1001px) { .jb .cards.one .b-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; } }
+@media (max-width: 800px) { .jb .pad-pics { grid-template-columns: minmax(0, 1fr); } }
