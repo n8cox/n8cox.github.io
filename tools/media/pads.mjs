@@ -1,0 +1,85 @@
+// pads.mjs — the controller pictures on the JetBike page, drawn by the game's own code.
+// The game's Controls screen draws each pad in its ink style (web/src/padart.ts) and inks a line from each
+// control to its label (web/src/controls.ts), with the default buttons from web/src/gamepad.ts. This script
+// runs that same code and writes one SVG per way of playing into img/pads/, plus img/pads/controls.json
+// (the button names and the keyboard line), so the site always shows the game's current layout.
+//
+// Run from the site's root, with a checkout of the game beside it (or pass its path):
+//   node tools/media/pads.mjs ../jetbike-jousting      (esbuild comes from the game's web/node_modules, or ESBUILD_FROM=<folder>)
+// Bangers (SIL Open Font License, the game's own lettering) is embedded so the labels read the same anywhere.
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url)), site = resolve(here, "../.."), game = resolve(process.argv[2] ?? resolve(site, "../jetbike-jousting")), src = resolve(game, "web/src");
+const req = createRequire(import.meta.url), esb = [resolve(game, "web"), process.cwd(), ...(process.env.ESBUILD_FROM ? [process.env.ESBUILD_FROM] : [])].map((p) => { try { return req.resolve("esbuild", { paths: [p] }); } catch { return null; } }).find(Boolean);
+if (!esb) { console.error("esbuild not found: run `npm install` in the game's web/ folder, or set ESBUILD_FROM to a folder that has it"); process.exit(1); }
+const { build } = req(esb);
+const mem = {}; globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+for (const [k, v] of Object.entries({ navigator: { userAgent: "node", getGamepads: () => [], maxTouchPoints: 0 }, window: globalThis, addEventListener: () => {}, removeEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener() {} }), innerWidth: 1280, innerHeight: 800, requestAnimationFrame: () => 0 })) if (!(k in globalThis)) Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
+
+const expose = { name: "expose", setup(b) { b.onLoad({ filter: /controls\.ts$/ }, (a) => ({ contents: readFileSync(a.path, "utf8") + "\nexport { inkLine, phoneArt, padLabels, NAME };", loader: "ts" })); } };
+const out = await build({ stdin: { contents: `export { padArt } from "${src}/padart"; export { PAD, GLYPH, DEFAULT_BINDS, srcName } from "${src}/gamepad"; export * from "${src}/controls";`, resolveDir: src, loader: "ts" },
+  bundle: true, format: "esm", platform: "neutral", write: false, plugins: [expose], logLevel: "error", loader: { ".css": "empty", ".svg": "text", ".png": "empty", ".glb": "empty", ".json": "json" }, mainFields: ["module", "main"] });
+const tmp = resolve(here, ".pads.bundle.mjs"); writeFileSync(tmp, out.outputFiles[0].text);
+const G = await import(tmp + "?" + Date.now());
+
+const INK = "#0b0806", FONT = readFileSync(resolve(here, "bangers-latin.woff2")).toString("base64");
+const COL = { aim: "#0a6bff", steer: "#148a8a", boost: "#d9590f", brake: "#b3261e", couch: "#c2386f", "": "#2b2520" };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+/** a label's html from the game ("<small>RS</small>AIM", "<small>LEFT THUMB</small><b>…</b>…") as lines of text */
+function lines(html) {
+  const small = (html.match(/<small>(.*?)<\/small>/) || [, ""])[1].replace(/<[^>]+>/g, "");
+  const rest = html.replace(/<small>.*?<\/small>/, ""), parts = rest.split(/<\/?b[^>]*>|<i>.*?<\/i>/).map((t) => t.replace(/<[^>]+>/g, "").trim()).filter(Boolean), note = (rest.match(/<i>(.*?)<\/i>/) || [, ""])[1];
+  return { small, big: parts, note };
+}
+/** the picture, its labels down both sides, a line inked from each control to its label (the game's lay(), side by side, sized by rule of thumb) */
+function compose(art, labels, file) {
+  const LW = 190, gap = 14, pad = 14, k = Math.min(560 / art.w, 430 / art.h), aw = art.w * k, ah = art.h * k, W = 2 * (LW + pad) + 60 + aw, H0 = Math.max(ah + 40, 300), ox = (W - aw) / 2;
+  const spots = [], sizes = (l) => { const t = lines(l.html); return 22 + 30 * t.big.length + (t.note ? 18 : 0) + 6; };
+  let H = H0;
+  for (const side of ["l", "r"]) {
+    const c = labels.filter((l) => (art.at[l.at][0] < art.w / 2) === (side === "l")).sort((a, b) => art.at[a.at][1] - art.at[b.at][1]); if (!c.length) continue;
+    const hs = c.map(sizes), tot = hs.reduce((a, b) => a + b, 0) + gap * (c.length - 1); H = Math.max(H, tot + 2 * pad);
+    spots.push(...c.map((l, i) => ({ l, side, h: hs[i] })));
+  }
+  const oy = (H - ah) / 2;
+  for (const side of ["l", "r"]) {
+    const c = spots.filter((s) => s.side === side); const ys = [];
+    c.forEach((s, i) => ys.push(Math.max(i ? ys[i - 1] + c[i - 1].h + gap : pad, oy + art.at[s.l.at][1] * k - s.h / 2)));
+    for (let i = c.length - 1, lim = H - pad; i >= 0; i--) { ys[i] = Math.min(ys[i], lim - c[i].h); lim = ys[i] - gap; }
+    c.forEach((s, i) => { s.x = side === "l" ? pad : W - pad - LW; s.y = ys[i]; });
+  }
+  let ink = "", boxes = "";
+  for (const s of spots) {
+    const a = [ox + art.at[s.l.at][0] * k, oy + art.at[s.l.at][1] * k], b = s.side === "l" ? [s.x + LW - 14, s.y + s.h / 2] : [s.x + 14, s.y + s.h / 2];
+    ink += G.inkLine(a, b, s.side);
+    const t = lines(s.l.html), fill = COL[s.l.cls.split(" ")[0]] ?? COL[""], cx = s.x + LW / 2;
+    boxes += `<g><rect x="${s.x + 4}" y="${s.y + 5}" width="${LW}" height="${s.h}" rx="6" fill="${INK}"/><rect x="${s.x}" y="${s.y}" width="${LW}" height="${s.h}" rx="6" fill="${fill}" stroke="${INK}" stroke-width="4"/>`
+      + `<text x="${cx}" y="${s.y + 22}" font-size="16" fill="${fill === COL[""] ? "#ffd34d" : "#fff3d6"}" text-anchor="middle" letter-spacing="1">${esc(t.small)}</text>`
+      + t.big.map((g, i) => `<text x="${cx}" y="${s.y + 50 + 30 * i}" font-size="${t.big.length > 1 ? 21 : 27}" fill="#fff3d6" stroke="${INK}" stroke-width="1.2" paint-order="stroke" text-anchor="middle" letter-spacing="1">${esc(g)}</text>`).join("")
+      + (t.note ? `<text x="${cx}" y="${s.y + s.h - 10}" font-size="12" font-family="system-ui, sans-serif" fill="#f4e7cf" text-anchor="middle">${esc(t.note)}</text>` : "") + `</g>`;
+  }
+  const css = `@font-face{font-family:Bangers;src:url(data:font/woff2;base64,${FONT}) format("woff2")}text{font-family:Bangers,Impact,"Arial Narrow",sans-serif}.ck .cf{fill:#2a2f35;stroke:${INK};stroke-width:4;stroke-linejoin:round}.ck text{fill:#cfd6dc}.ck.use .cf{fill:#ffd34d}.ck.use text{fill:${INK}}.ck.well .cf{fill:#14171b}.ck.well.use .cf{fill:#ff8fc0}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(W)} ${Math.round(H)}" width="${Math.round(W)}" height="${Math.round(H)}" role="img"><style>${css}</style>`
+    + `<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${k.toFixed(4)})">${art.svg.replace(/id="pa-ink"/g, `id="pa-ink-${file}"`).replace(/url\(#pa-ink\)/g, `url(#pa-ink-${file})`)}</g>${ink}${boxes}</svg>`;
+  mkdirSync(resolve(site, "img/pads"), { recursive: true }); writeFileSync(resolve(site, `img/pads/${file}.svg`), svg);
+  return { w: Math.round(W), h: Math.round(H) };
+}
+
+const FAMS = [["nintendo", "switch-pro"], ["xbox", "xbox"], ["sony", "playstation"], ["steam", "steam-deck"]], data = { from: "the game's Controls screen (web/src/controls.ts, padart.ts, gamepad.ts)", defaults: G.DEFAULT_BINDS, pads: {} };
+for (const [fam, file] of FAMS) {
+  G.PAD.family = fam; G.PAD.connected = true;
+  const L = G.padLabels(null), used = new Set(L.map((l) => l.at)), art = G.padArt(fam, (k) => (["a", "b", "x", "y", "lb", "rb", "lt", "rt"].includes(k) ? G.srcName(k) : ""), (k) => used.has(k));
+  const size = compose(art, L, file);
+  data.pads[file] = { name: G.NAME[fam], ...size, boost: G.srcName(G.DEFAULT_BINDS.boost[0]), brake: G.srcName(G.DEFAULT_BINDS.brake[0]), couch: G.srcName(G.DEFAULT_BINDS.couch[0]), pause: G.GLYPH[fam].start, select: G.GLYPH[fam].a, back: G.GLYPH[fam].b };
+}
+// the phone, held sideways, steered by tilting it (the game's default way: leanstick.ts)
+const ctl = readFileSync(resolve(src, "controls.ts"), "utf8"), m = ctl.match(/lay\(stage, phoneArt\(tall, stick\), \[([\s\S]*?)\], Math\.min\(room, 600\)/);
+const stick = false, phone = G.phoneArt(false, stick), tl = new Function("stick", `return [${m[1]}];`)(stick).flat();
+data.pads.phone = { name: "TOUCH", ...compose(phone, tl, "phone") };
+const kb = ctl.match(/On the keyboard: ([^"`]+?)\./); data.keyboard = kb ? kb[1] : "";
+writeFileSync(resolve(site, "img/pads/controls.json"), JSON.stringify(data, null, 2) + "\n");
+(await import("node:fs")).rmSync(tmp);
+console.log("wrote img/pads:", Object.keys(data.pads).join(", "), "| keyboard:", data.keyboard);
