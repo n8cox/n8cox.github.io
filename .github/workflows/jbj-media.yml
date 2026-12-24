@@ -1,7 +1,7 @@
 # Keeps the portfolio's JetBike Jousting footage current.
 #
 # Every Monday it reads the public build's release stamp. When the game has changed since the last capture (and the
-# last capture is at least MIN_DAYS old), it plays the public build on GitHub's free runners, records it frame by frame,
+# last capture is at least MIN_DAYS old), or any of the models still being replaced has changed (whatever its age), it plays the public build on GitHub's free runners, records it frame by frame,
 # cuts the clips the site shows, and commits them to main (the branch it runs on), which republishes the site. Nothing to do by hand.
 #
 # Run it now: Actions → "JetBike footage refresh" → Run workflow (tick "force" to recapture even if nothing changed).
@@ -28,6 +28,7 @@ jobs:
       go: ${{ steps.c.outputs.go }}
       build: ${{ steps.c.outputs.build }}
       shots: ${{ steps.c.outputs.shots }}
+      models: ${{ steps.c.outputs.models }}
     steps:
       - uses: actions/checkout@v4
       - id: c
@@ -37,9 +38,16 @@ jobs:
           when=$(jq -r '.captured // "2000-01-01"' tools/media/media.json 2>/dev/null || echo 2000-01-01)
           age=$(( ( $(date +%s) - $(date -d "$when" +%s) ) / 86400 ))
           echo "build=$build last=$last captured=$when ($age days ago)"
+          # The models still to be replaced (the riders, the knight, gear, the lance: the game's tools/art/sources_check.mjs). When any of
+          # them changes in the public build, recapture at once rather than wait MIN_DAYS, so the site never shows an old model for long.
+          models=$(curl -fsSL "${PLAY}files.json" | jq -r '.files | to_entries[] | select(.key | test("(^|/)(rigged|gear|lances)/|arena/circus/knight")) | "\(.key) \(.value)"' | LC_ALL=C sort | sha256sum | cut -c1-16) || models=""
+          lastm=$(jq -r '.models // ""' tools/media/media.json 2>/dev/null || echo "")
+          echo "models=$models last=$lastm"
           go=false
           if [ "${{ inputs.force }}" = "true" ]; then go=true
+          elif [ -n "$models" ] && [ -n "$lastm" ] && [ "$models" != "$lastm" ]; then go=true; echo "the models changed"
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
+          echo "models=$models" >> "$GITHUB_OUTPUT"
           shots='${{ inputs.shots }}'
           [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage,iphone-joust,ipad-joust"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
@@ -96,6 +104,7 @@ jobs:
           node tools/media/cut.mjs --reel-join "$g/reel" --site . --report "$g/cut-reel.json" || true
           reports=$(ls "$g"/cut-*.json 2>/dev/null | paste -sd,)
           node tools/media/stamp.mjs --build "${{ needs.check.outputs.build }}" --reports "$reports"
+          m="${{ needs.check.outputs.models }}"; [ -n "$m" ] && jq --arg m "$m" '.models = $m' tools/media/media.json > "$RUNNER_TEMP/mj" && mv "$RUNNER_TEMP/mj" tools/media/media.json
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
