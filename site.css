@@ -1141,3 +1141,5 @@ video[data-loop] { object-fit: cover; }
 .jb .assets img { height: auto; }
 .jb .assets a { align-content: start; }
 @media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { max-height: 40vh; } }
+.jb .assets img.contain { object-fit: contain; background: #F6EFE2; }
+@media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { object-position: center 40%; } }
