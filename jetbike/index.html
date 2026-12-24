@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../site.css?v=1224b">
+<link rel="stylesheet" href="../site.css?v=1224c">
 </head>
 <body class="jbl">
 <a class="skip" href="#main">Skip to content</a>
@@ -223,47 +223,20 @@
   <section class="jb" id="support" aria-labelledby="support-title">
     <div class="wrap">
       <h2 id="support-title" class="jbl-h">Back the <span>build</span></h2>
-      <p class="lead">JetBike Jousting is free to play. If you&rsquo;d like to help it reach more platforms sooner, you can back it directly.</p>
-      <ul class="tiers">
-        <li><span class="when">Once</span><h3>Squire</h3><p class="amt">$5</p><p>A tank of fuel for the next build.</p><button type="button" class="play" data-tier="squire" data-label="Squire: $5, once">Back it with $5</button></li>
-        <li><span class="when">Once</span><h3>Lancer</h3><p class="amt">$15</p><p>Helps pay for art, sound and testing.</p><button type="button" class="play" data-tier="lancer" data-label="Lancer: $15, once">Back it with $15</button></li>
-        <li><span class="when">Once</span><h3>Champion</h3><p class="amt">$40</p><p>A big push toward the next platform.</p><button type="button" class="play" data-tier="champion" data-label="Champion: $40, once">Back it with $40</button></li>
-        <li><span class="when">Monthly</span><h3>Pit crew</h3><p class="amt">$5<small> a month</small></p><p>Steady support while it ships.</p><button type="button" class="play app" data-tier="monthly" data-label="Pit crew: $5 a month">Join the pit crew</button></li>
-      </ul>
-      <p class="tier-own"><button type="button" class="play guide" data-tier="custom" data-label="Your own amount">Pick your own amount</button> <span>Payments go through Stripe&rsquo;s secure checkout.</span></p>
-      <p class="fine">Free ways to help count just as much: play it, send feedback from inside the game, and share this page.</p>
-    </div>
-  </section>
-
-  <section class="jb" id="press" aria-labelledby="press-title">
-    <div class="wrap press">
-      <div>
-        <h2 id="press-title" class="jbl-h">Press and <span>creators</span></h2>
-        <p class="lead">Writing about it, or making a video? The facts and the files are all here.</p>
-        <dl class="factsheet press-facts">
-          <div><dt>Title</dt><dd>JetBike Jousting</dd></div>
-          <div><dt>Developer</dt><dd>Nathan Cox, self-published</dd></div>
-          <div><dt>Status</dt><dd>Early access, free</dd></div>
-          <div><dt>Platforms</dt><dd>Browser and installable app; Steam Deck test build</dd></div>
-          <div><dt>Genre</dt><dd>Physics jousting</dd></div>
-          <div><dt>Built with</dt><dd>Three.js and WebGL, by AI agents from the designer&rsquo;s spec</dd></div>
-        </dl>
-        <p class="press-contact">Questions or an interview: <a href="mailto:nathantoddcox@gmail.com?subject=JetBike%20Jousting%20press">nathantoddcox@gmail.com</a></p>
-      </div>
-      <ul class="assets" aria-label="Downloads">
-        <li><a href="../img/jb-keyart-5120.webp" download><img src="../img/jb-keyart-1280.webp" width="1280" height="540" loading="lazy" decoding="async" alt=""><span><b>Key art</b>5120 &times; 2160, WebP</span></a></li>
-        <li><a href="../img/og-jetbike.jpg" download><img src="../img/og-jetbike.jpg" width="1200" height="630" loading="lazy" decoding="async" alt=""><span><b>Share image</b>1200 &times; 630, JPG</span></a></li>
-        <li><a href="../img/jb-icon.webp" download><img class="contain" src="../img/jb-icon.webp" width="360" height="360" loading="lazy" decoding="async" alt=""><span><b>App icon</b>360 &times; 360, WebP</span></a></li>
-        <li><a href="../img/jb-ctl.mp4" download><img src="../img/jb-ctl-poster.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""><span><b>Gameplay video</b>17 seconds, MP4</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="jb" id="share" aria-labelledby="share-title">
-    <div class="wrap">
-      <h2 id="share-title" class="jbl-h">Pass it <span>on</span></h2>
-      <p class="lead">Know someone who&rsquo;d like to joust on a jet bike? Send them this page.</p>
-      <ul class="share" aria-label="Share this page">
+      <p class="lead">JetBike Jousting is free to play. Two ways to help it reach more players and more platforms sooner: back it, or pass it on. Both count.</p>
+      <div class="back-share">
+        <div class="back-card">
+          <span class="when">Support the project</span>
+          <h3>Back it directly</h3>
+          <p>Any amount, once or monthly. You choose what to give after you press the button, and nobody else sees it.</p>
+          <button type="button" class="play big" data-support>Support the project</button>
+          <p class="fine">Payments go through Stripe&rsquo;s secure checkout.</p>
+        </div>
+        <div class="back-card" id="share">
+          <span class="when">Share it</span>
+          <h3>Pass it on</h3>
+          <p>Know someone who&rsquo;d like to joust on a jet bike? Sending them this page helps as much as anything.</p>
+          <ul class="share" aria-label="Share this page">
             <li class="share-native" hidden><button type="button" class="play" data-share>Share&hellip;</button></li>
             <li><button type="button" class="play guide" data-copy="https://n8cox.github.io/jetbike/">Copy link</button></li>
             <li><a class="play guide" href="https://x.com/intent/post?text=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.&amp;url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">X</a></li>
@@ -273,7 +246,9 @@
             <li><a class="play guide" href="https://www.reddit.com/submit?url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F&amp;title=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes%2C%20free%20in%20your%20browser" rel="noopener" target="_blank">Reddit</a></li>
             <li><a class="play guide" href="mailto:?subject=JetBike%20Jousting&amp;body=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.%0A%0Ahttps%3A%2F%2Fn8cox.github.io%2Fjetbike%2F">Email</a></li>
           </ul>
-      <p class="copied" role="status" aria-live="polite"></p>
+          <p class="copied" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -289,16 +264,67 @@
 
 <dialog class="soon" id="support-soon" aria-labelledby="soon-title">
   <div class="soon-head">
-    <h2 id="soon-title">Backing opens soon</h2>
+    <h2 id="soon-title">Support JetBike Jousting</h2>
     <button type="button" class="soon-x" data-soon-close aria-label="Close">&times;</button>
   </div>
-  <p class="soon-pick" data-soon-pick></p>
-  <p>Thank you for wanting to back JetBike Jousting. Direct support isn&rsquo;t switched on yet, so nothing was charged. It opens here as soon as the payment setup is finished.</p>
-  <p>Until then, the best help is free: play a few jousts, send feedback from inside the game, and share this page.</p>
-  <div class="play-row">
-    <a class="play" href="https://n8cox.github.io/jetbike-play/">Play now &rarr;</a>
-    <button type="button" class="play guide" data-soon-close>Close</button>
+  <form class="soon-step" data-step="pick" method="dialog">
+    <p>Thank you. Choose how you&rsquo;d like to back it.</p>
+    <fieldset class="seg">
+      <legend class="visually-hidden">How often</legend>
+      <label><input type="radio" name="often" value="once" checked><span>Once</span></label>
+      <label><input type="radio" name="often" value="monthly"><span>Monthly</span></label>
+    </fieldset>
+    <fieldset class="amts" data-for="once">
+      <legend class="visually-hidden">Amount, once</legend>
+      <label><input type="radio" name="amt-once" value="5"><span>$5</span></label>
+      <label><input type="radio" name="amt-once" value="10" checked><span>$10</span></label>
+      <label><input type="radio" name="amt-once" value="25"><span>$25</span></label>
+      <label><input type="radio" name="amt-once" value="custom"><span>Other</span></label>
+    </fieldset>
+    <fieldset class="amts" data-for="monthly" hidden>
+      <legend class="visually-hidden">Amount, monthly</legend>
+      <label><input type="radio" name="amt-monthly" value="3"><span>$3</span></label>
+      <label><input type="radio" name="amt-monthly" value="5" checked><span>$5</span></label>
+      <label><input type="radio" name="amt-monthly" value="10"><span>$10</span></label>
+    </fieldset>
+    <p class="soon-note" data-custom-note hidden>You&rsquo;ll type your amount on Stripe&rsquo;s secure checkout.</p>
+    <div class="play-row">
+      <button type="submit" class="play" data-go>Continue to secure checkout</button>
+    </div>
+    <p class="soon-fine">Nothing is charged until you confirm on Stripe&rsquo;s page.</p>
+  </form>
+  <div class="soon-step" data-step="soon" hidden>
+    <p class="soon-pick" data-soon-pick></p>
+    <p><b>Backing opens soon.</b> Direct support isn&rsquo;t switched on yet, so nothing was charged. It opens here as soon as the payment setup is finished.</p>
+    <p>In the meantime, sharing it helps just as much:</p>
+    <ul class="share" aria-label="Share this page from here">
+            <li class="share-native" hidden><button type="button" class="play" data-share>Share&hellip;</button></li>
+            <li><button type="button" class="play guide" data-copy="https://n8cox.github.io/jetbike/">Copy link</button></li>
+            <li><a class="play guide" href="https://x.com/intent/post?text=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.&amp;url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">X</a></li>
+            <li><a class="play guide" href="https://bsky.app/intent/compose?text=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.%20https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">Bluesky</a></li>
+            <li><a class="play guide" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">Facebook</a></li>
+            <li><a class="play guide" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">LinkedIn</a></li>
+            <li><a class="play guide" href="https://www.reddit.com/submit?url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F&amp;title=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes%2C%20free%20in%20your%20browser" rel="noopener" target="_blank">Reddit</a></li>
+            <li><a class="play guide" href="mailto:?subject=JetBike%20Jousting&amp;body=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.%0A%0Ahttps%3A%2F%2Fn8cox.github.io%2Fjetbike%2F">Email</a></li>
+          </ul>
+    <div class="play-row"><button type="button" class="play guide" data-soon-close>Close</button></div>
   </div>
+  <div class="soon-step" data-step="thanks" hidden>
+    <p><b>Thank you for backing JetBike Jousting.</b> It goes straight into the next builds and the next platforms.</p>
+    <p>One more way to help: send this page to someone who&rsquo;d like it.</p>
+    <ul class="share" aria-label="Share this page from here">
+            <li class="share-native" hidden><button type="button" class="play" data-share>Share&hellip;</button></li>
+            <li><button type="button" class="play guide" data-copy="https://n8cox.github.io/jetbike/">Copy link</button></li>
+            <li><a class="play guide" href="https://x.com/intent/post?text=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.&amp;url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">X</a></li>
+            <li><a class="play guide" href="https://bsky.app/intent/compose?text=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.%20https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">Bluesky</a></li>
+            <li><a class="play guide" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">Facebook</a></li>
+            <li><a class="play guide" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F" rel="noopener" target="_blank">LinkedIn</a></li>
+            <li><a class="play guide" href="https://www.reddit.com/submit?url=https%3A%2F%2Fn8cox.github.io%2Fjetbike%2F&amp;title=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes%2C%20free%20in%20your%20browser" rel="noopener" target="_blank">Reddit</a></li>
+            <li><a class="play guide" href="mailto:?subject=JetBike%20Jousting&amp;body=JetBike%20Jousting%3A%20joust%20on%20jet%20bikes.%20Free%20to%20play%20in%20your%20browser%2C%20in%20early%20access.%0A%0Ahttps%3A%2F%2Fn8cox.github.io%2Fjetbike%2F">Email</a></li>
+          </ul>
+    <div class="play-row"><a class="play" href="https://n8cox.github.io/jetbike-play/">Play now &rarr;</a><button type="button" class="play guide" data-soon-close>Close</button></div>
+  </div>
+  <p class="copied" role="status" aria-live="polite"></p>
 </dialog>
 
 <script>
@@ -313,25 +339,24 @@
   })();
   try { document.getElementById("year").textContent = new Date().getFullYear(); } catch (e) {}
   (function () {
-    var out = document.querySelector(".copied");
     var url = "https://n8cox.github.io/jetbike/";
-    var nat = document.querySelector(".share-native");
-    if (navigator.share && nat) {
-      nat.hidden = false;
-      nat.querySelector("[data-share]").addEventListener("click", function () {
+    function say(from, text) { var box = from.closest(".back-card, dialog"), out = box && box.querySelector(".copied"); if (out) out.textContent = text; }
+    [].slice.call(document.querySelectorAll(".share-native")).forEach(function (li) {
+      if (!navigator.share) return;
+      li.hidden = false;
+      li.querySelector("[data-share]").addEventListener("click", function () {
         navigator.share({ title: "JetBike Jousting", text: "Joust on jet bikes. Free to play in your browser, in early access.", url: url }).catch(function () {});
       });
-    }
+    });
     [].slice.call(document.querySelectorAll("[data-copy]")).forEach(function (b) {
       b.addEventListener("click", function () {
-        var done = function () { out.textContent = "Link copied: " + url; };
-        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { out.textContent = url; });
-        else out.textContent = url;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say(b, "Link copied: " + url); }, function () { say(b, url); });
+        else say(b, url);
       });
     });
   })();
 </script>
-<script src="support.js?v=1224" defer></script>
+<script src="support.js?v=1224b" defer></script>
 <script src="../mail.js?v=1217" defer></script>
 <script src="../loops.js?v=1218" defer></script>
 <script src="../pulse.js?v=1224b" defer></script>
