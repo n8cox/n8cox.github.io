@@ -67,6 +67,11 @@ export const SHOTS = {
     rec: (s) => s.inBout, done: (s, t, k) => (k.goAt && k.now - k.goAt > 4000) || t > 300000 },
   "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
+  // THE COPPERHEAD, on the garage lift (12-24, Nathan: nothing on the site that needs a manual update): the still in "Built in public"
+  // and the "Now with friends" pop-up. The game's own ?bike= puts it on the lift; the menus are hidden so the picture is the bike.
+  "wide-copperhead": { view: WIDE, q: "capture&q=high&bike=copperhead", fps: 30,
+    every: "for (const e of document.querySelectorAll('#ui, #rptag, #skipfin, #herald')) e.style.visibility = 'hidden';",
+    rec: (s, k) => k.sinceReady > 5000, done: (s, t) => t > 6500 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
   "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",

@@ -160,6 +160,18 @@ for (const c of CLIPS) {
   log(c.name, `${c.out}: ${(r.bytes / 1e6).toFixed(2)} MB, ${dur.toFixed(1)} s`);
 }
 
+// Stills: one frame of a shot, for a picture on the site rather than a clip (the last frame, once the scene has settled).
+const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 }];
+for (const c of STILLS) {
+  if (!want(c.name) || JOIN) continue;
+  const L = shot(c.shot); if (!L || !L.states?.length) continue;
+  const i = L.states[L.states.length - 1].i, src = path.join(FR, c.shot, String(i).padStart(6, "0") + ".jpg");
+  const out = path.join(SITE, c.out);
+  if (fs.existsSync(src) && ff(["-i", src, "-vf", `crop=${c.crop},scale=${c.width}:${c.height}:flags=lanczos`, "-c:v", "libwebp", "-quality", "86", out])) {
+    made.push({ clip: c.name, file: c.out, bytes: fs.statSync(out).size, still: true }); log(c.name, `${c.out}: ${(fs.statSync(out).size / 1e3).toFixed(0)} kB`);
+  } else missing.push(c.name);
+}
+
 // The reel is built in two steps so each shot can be recorded on its own machine:
 // --reel-parts DIR encodes this machine's parts near-losslessly; --reel-join DIR dissolves all of them into one film.
 if (PARTS && want("reel")) {

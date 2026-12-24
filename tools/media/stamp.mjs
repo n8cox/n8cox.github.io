@@ -10,7 +10,7 @@ const made = [];
 for (const f of (opt("--reports", "") || "").split(",").filter(Boolean)) {
   try { made.push(...JSON.parse(fs.readFileSync(f, "utf8")).made); } catch (e) { console.error("no report", f); }
 }
-const DEMOS = new Set(["rva", "node-driver", "h-space"]);
+const DEMOS = new Set(["rva", "node-driver", "h-space", "copperhead"]);   // not the game's footage: no new capture date on the captions
 const jbj = made.some((m) => !DEMOS.has(m.clip));
 const META = "tools/media/media.json";
 const old = fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, "utf8")) : { clips: {} };
