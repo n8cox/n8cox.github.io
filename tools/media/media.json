@@ -101,6 +101,13 @@
    "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-18"
+  },
+  "copperhead": {
+   "clip": "copperhead",
+   "file": "img/jb-copperhead.webp",
+   "bytes": 89882,
+   "still": true,
+   "captured": "2026-12-24"
   }
  },
  "models": "f37d2d75ecbadc7c"
