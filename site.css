@@ -1170,3 +1170,9 @@ video[data-loop] { object-fit: cover; }
 .soon .copied { min-height: 1.2em; margin: 8px 0 0; font: max(0.8rem, 12px) var(--mono); color: var(--jb-teal); }
 .soon .copied:empty { margin: 0; min-height: 0; }
 .soon [hidden] { display: none !important; }
+
+/* Phones: the How it's built facts were sized by the key art's fixed 404px width, which pushed the card past the screen. Let every fact column shrink to the card. */
+.jb .pad-card .b-facts { grid-template-columns: minmax(0, 1fr); }
+.jb .pad-card .b-facts > div, .jb .pad-card .b-facts dd { min-width: 0; }
+.jb .keyart dd { width: min(404px, 100%); }
+.jb .pad-card dl div { grid-template-columns: 4.5em minmax(0, 1fr); }
