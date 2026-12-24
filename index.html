@@ -94,7 +94,7 @@
       "@type": "ItemList",
       "name": "Selected work",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/#jetbike", "image": "https://n8cox.github.io/img/jb-keyart-2560.webp", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": ["Web browser", "iPad", "Steam Deck"], "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. In development; playable in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
+        { "@type": "ListItem", "position": 1, "item": { "@type": "VideoGame", "name": "JetBike Jousting", "url": "https://n8cox.github.io/jetbike/", "image": "https://n8cox.github.io/img/jb-keyart-2560.webp", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "genre": "Physics jousting", "gamePlatform": ["Web browser", "iPad", "Steam Deck"], "description": "Physics jousting on jet bikes with an arcade feel and an inked comic-book look, built web-first for phones. Early access; free to play in the browser.", "sameAs": "https://n8cox.github.io/jetbike-play/" } },
         { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "ALIGNMENT", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "url": "https://n8cox.github.io/alignment/", "image": "https://n8cox.github.io/img/og-alignment.jpg", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "A visual workspace for AI agents: a graph you walk through instead of a chat log, where an AI named Rayla keeps her memory between Claude Code sessions. Four months of AI experiments; runs locally." } },
         { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "Node Driver", "url": "https://n8cox.github.io/#node-driver", "codeRepository": "https://github.com/n8cox/node-driver", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source AI ensemble output manager: ask one question and every installed model answers, agreed down to one plain sentence with each model's answer kept, credited and folded underneath." } },
         { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareSourceCode", "name": "H-Space", "url": "https://n8cox.github.io/h-space/", "codeRepository": "https://github.com/n8cox/h-space", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "TypeScript", "creator": { "@id": "https://n8cox.github.io/#nathan" }, "description": "Open-source browser tool where models of any type judge claims in one shared hypergraph; Wolfram-style rewriting shows exactly where they disagree. J-space is the workspace inside one model; H-Space is the shared space between models." } },
@@ -110,7 +110,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=1218c">
+<link rel="stylesheet" href="site.css?v=1224a">
 <style>
 .fold{border-top:1px solid var(--line)}.fold>summary{cursor:pointer;list-style:none;padding-block:20px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"+";font:700 1.2rem var(--mono);color:var(--accent)}.fold[open]>summary::before{content:"\2212"}
@@ -174,92 +174,44 @@
   </div>
   <figure class="hero-bleed">
     <img src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w, img/jb-keyart-5120.webp 5120w" sizes="100vw" width="1280" height="540" alt="JetBike Jousting key art: the title over a banded orange sunset, with a rider on a jet-engine bike racing toward the low sun.">
-    <figcaption class="wrap">JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="#jetbike">See how</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
+    <figcaption class="wrap">JetBike Jousting: a 2012 design, built by AI agents from my spec. <a href="jetbike/">See the game</a> or <a href="https://n8cox.github.io/jetbike-play/">play it</a>.</figcaption>
   </figure>
 
-  <section class="jb" id="jetbike" aria-labelledby="jb-title">
+  <section class="jb jb-short" id="jetbike" aria-labelledby="jb-title">
     <div class="wrap">
       <div class="show-head">
         <h2 id="jb-title">JetBike <span>Jousting</span></h2>
-        <span class="status"><i></i>Pre-alpha, built in public · plays in a browser with a controller, and on Steam Deck</span>
-      </div>
-      <div class="show-grid">
-        <div>
-          <p class="why">I pitched this game in 2012 and kept the rights. In 2026 I designed its systems, and AI agents built them from my spec. AI agents and outside players test it, and <a href="jetbike-tracker/">every release is tracked in public</a>.</p>
-          <p class="lead">A physics-based browser game about jousting on jet bikes: two riders charge, and physics decides who stays in the saddle. Arcade-racer feel, inked-comic look.</p>
-          <dl class="facts">
-            <div><dt>The game</dt><dd>Three passes per joust. Score with the lance or unhorse your rival, then spend the winnings in the garage. Plays with a controller in a browser or on Steam Deck, and upright by touch.</dd></div>
-          </dl>
-          <div class="play-row">
-            <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
-            <a class="play app" href="https://n8cox.github.io/jetbike-play/?install=1">Install the app</a>
-            <a class="play app" href="https://github.com/n8cox/jetbike-play/releases/latest">Steam Deck test build</a>
-            <a class="play guide" href="https://github.com/n8cox/jetbike-play#readme">Tester guide</a>
-            <a class="play guide" href="jetbike-tracker/">Build tracker</a>
-          </div>
-          <p class="best">For the best experience, install the app and play with a controller.</p>
-          <p class="fine">The app installs from the browser (Chrome or Edge on a computer, Safari on iPhone and iPad, Chrome on Android) and always runs the latest build. The tester guide covers pairing, Steam Deck setup and sending notes. The Steam Deck test build is a separate download with its own setup steps; it hasn&rsquo;t been confirmed on a real Deck yet and doesn&rsquo;t update itself.</p>
-        </div>
-        <div class="shots">
-          <figure class="wide"><div class="frame"><video src="img/jb-ctl.mp4" poster="img/jb-ctl-poster.webp" width="1600" height="900" controls muted playsinline preload="none" aria-label="JetBike Jousting played with a controller, widescreen: the launch, the charge, a lance square on the rival&rsquo;s helm that throws him from his bike, then the instant replay of the fall."></video></div><figcaption>Captured <time data-media datetime="2026-12-19">December 19, 2026</time> from the public build, and recaptured automatically as the game changes.</figcaption></figure>
-          <details class="pad-card">
-            <summary><h3>Controls</h3><span>Switch Pro, Xbox, PlayStation, Steam Deck</span></summary>
-            <dl>
-              <div><dt>Joust</dt><dd>Right stick aims the lance. Hold R to couch it. ZR boosts and launches. Left stick leans to brace or dodge.</dd></div>
-              <div><dt>Modes</dt><dd>Left stick steers, hard over to roll. Right stick aims. ZR boosts.</dd></div>
-              <div><dt>Menus</dt><dd>D-pad moves, B selects, A backs out, + returns to the garage. Every button can be remapped.</dd></div>
-            </dl>
-            <p>Xbox and PlayStation pads and a Steam Deck&rsquo;s own controls work too, and the prompts follow the pad: RB and RT on Xbox, R1 and R2 on PlayStation.</p>
-          </details>
-          <details class="pad-card build">
-            <summary><h3>How it&rsquo;s built</h3><span>The systems, the tools, the key art</span></summary>
-            <dl class="b-facts">
-              <div><dt>Built with</dt><dd><div class="chips"><span>Three.js</span><span>WebGL</span><span>Physics prototyped in Godot 4.6 + Jolt</span><span>Hunyuan3D</span><span>Cel shading + ink</span><span>AI coding agents</span></div></dd></div>
-              <div class="keyart"><dt>Key art</dt><dd>
-            <a href="img/jb-keyart-5120.webp"><img class="k-wide" src="img/jb-keyart-1280.webp" srcset="img/jb-keyart-1280.webp 1280w, img/jb-keyart-2560.webp 2560w" sizes="404px" width="1280" height="540" loading="lazy" decoding="async" alt="JetBike Jousting key art: the title in yellow comic lettering over a banded orange sunset, desert mesas on the left, and a rider on a jet-engine bike racing toward the low sun, trailing dust."></a>
-            <div class="k-set">
-              <img src="img/jb-icon.webp" style="--w:180" width="360" height="360" loading="lazy" decoding="async" alt="The JetBike Jousting app icon: the letters JBJ over the same sunset.">
-              <img src="img/jb-icon.webp" style="--w:120" width="360" height="360" loading="lazy" decoding="async" alt="">
-              <img src="img/jb-icon-sm.webp" style="--w:60" width="128" height="128" loading="lazy" decoding="async" alt="">
-            </div>
-              </dd></div>
-              <div><dt>What I built</dt><dd>
-                  <ul>
-                    <li>Physics decides every blow. Nothing is scripted.</li>
-                    <li>The joust is a parent class; the open modes inherit it and change only what they need.</li>
-                    <li>An autoplay director that is also the QA harness and the camera for this footage.</li>
-                    <li>A cold open and a tutorial that teaches inside the first real joust, for players who have never seen it.</li>
-                    <li>A QA build for outside testers: remappable controls, checked at desktop, Steam Deck and iPad sizes.</li>
-                    <li>A QA suite that plays the game through its real screens at desktop, phone and tablet sizes.</li>
-                  </ul></dd></div>
-            </dl>
-          </details>
-          <details class="pad-card">
-            <summary><h3>Help Build JBJ</h3><span>Feedback and the build tracker</span></summary>
-            <p>JetBike Jousting is pre-alpha and built in public. It changes all the time, so what you play today may ride differently tomorrow. Some of it will be rough, and that&rsquo;s the fun of getting in early.</p>
-            <p>Take a few passes in the browser, then tell me what you loved, what broke and what you&rsquo;d try next: <b>Settings &rarr; Feedback &rarr; Send feedback</b>. The feedback system is a work in progress too, so feedback on the feedback counts.</p>
-            <p>The <a href="jetbike-tracker/">build tracker</a> shows every release, the show-stoppers that went live and how long each took to fix.</p>
-          </details>
-        </div>
+        <span class="status"><i></i>Early access &middot; free to play in your browser</span>
       </div>
       <div class="reel">
-        <h3 class="r-label">With a controller <span>In a browser or on Steam Deck</span></h3>
         <div class="r-wide">
-          <figure class="r-lead"><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-contact-loop.webp" width="1280" height="720" role="img" aria-label="Widescreen JetBike Jousting played with a controller: the charge down the lane and the lance landing square on the rival&rsquo;s helm in a burst of splinters, unhorsing him."><source src="img/jb-ctl-contact-loop.mp4" type="video/mp4"></video><figcaption>The blow that unhorses him.</figcaption></figure>
+          <figure class="r-lead"><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-poster.webp" width="1600" height="900" role="img" aria-label="JetBike Jousting played with a controller, widescreen: the launch, the charge, a lance square on the rival&rsquo;s helm that throws him from his bike, then the instant replay of the fall."><source src="img/jb-ctl.mp4" type="video/mp4"></video><figcaption>A helm blow, then the game&rsquo;s own replay of the fall. Captured <time data-media datetime="2026-12-19">December 19, 2026</time> from the public build.</figcaption></figure>
           <div class="r-side">
-            <figure><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-inf8-loop.webp" width="1120" height="630" role="img" aria-label="Infinite 8 played widescreen with a controller: the rider runs the figure-eight track through a desert canyon and past the crossover stands, the team score at the top."><source src="img/jb-ctl-inf8-loop.mp4" type="video/mp4"></video><figcaption>Infinite 8, a team race.</figcaption></figure>
-            <figure><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-mode-loop.webp" width="1120" height="630" role="img" aria-label="Journey, an open mode, played widescreen with a controller: the rider crosses open ground toward a volcano and passes under the gate to The Cauldron."><source src="img/jb-ctl-mode-loop.mp4" type="video/mp4"></video><figcaption>Journey, an open mode.</figcaption></figure>
+            <figure><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-contact-loop.webp" width="1280" height="720" role="img" aria-label="Widescreen JetBike Jousting played with a controller: the charge down the lane and the lance landing square on the rival&rsquo;s helm in a burst of splinters, unhorsing him."><source src="img/jb-ctl-contact-loop.mp4" type="video/mp4"></video><figcaption>The blow that unhorses him.</figcaption></figure>
+            <figure><video data-loop muted loop playsinline preload="none" poster="img/jb-ctl-mode-loop.webp" width="1120" height="630" role="img" aria-label="Journey, an open mode, played widescreen with a controller: the rider crosses open ground toward a volcano and passes under the gate to The Cauldron."><source src="img/jb-ctl-mode-loop.mp4" type="video/mp4"></video><figcaption>Journey: the ride to The Cauldron.</figcaption></figure>
           </div>
         </div>
-        <h3 class="r-label">Upright, by touch <span>Phones and tablets</span></h3>
-        <div class="u-row">
-          <figure style="--r:540/1168;--g:0.4623"><video data-loop muted loop playsinline preload="none" poster="img/jb-iphone-loop.webp" width="540" height="1168" role="img" aria-label="iPhone, upright: the countdown, the launch off the line with BOOST, and the charge down the lane on touch controls."><source src="img/jb-iphone-loop.mp4" type="video/mp4"></video><figcaption>iPhone: the launch.</figcaption></figure>
-          <figure style="--r:720/1036;--g:0.6950"><video data-loop muted loop playsinline preload="none" poster="img/jb-ipad-loop.webp" width="720" height="1036" role="img" aria-label="iPad, upright: the charge down the lane on touch controls, and the lance striking the rival&rsquo;s helm and throwing him off his bike."><source src="img/jb-ipad-loop.mp4" type="video/mp4"></video><figcaption>iPad: the lance lands.</figcaption></figure>
-          <figure style="--r:432/768;--g:0.5625"><video data-loop muted loop playsinline preload="none" poster="img/jb-contact-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the charge down the lane on touch controls, BOOST and COUCH, and the lance striking the rival&rsquo;s helm and unhorsing him."><source src="img/jb-contact-loop.mp4" type="video/mp4"></video><figcaption>Phone: the helm blow.</figcaption></figure>
-          <figure style="--r:432/768;--g:0.5625"><video data-loop muted loop playsinline preload="none" poster="img/jb-garage-loop.webp" width="540" height="960" role="img" aria-label="Phone, upright: the Garage, a bike on the stand with its engine stats, and a new engine bought and fitted."><source src="img/jb-garage-loop.mp4" type="video/mp4"></video><figcaption>Phone: the garage.</figcaption></figure>
+      </div>
+      <div class="jb-go">
+        <p class="lead">A physics jousting game I designed in 2012 and built in 2026 with AI agents from my spec. It&rsquo;s in early access, and everyone is welcome to ride.</p>
+        <div class="play-row">
+          <a class="play" href="https://n8cox.github.io/jetbike-play/">Play in your browser &rarr;</a>
+          <a class="play guide" href="jetbike/">The game&rsquo;s page: platforms, controls, how it&rsquo;s built</a>
         </div>
       </div>
     </div>
+  <div class="pulse" data-pulse>
+    <div class="wrap">
+      <a class="pb-head" href="jetbike-tracker/"><span class="pb-k"><i></i>Pulse Board</span><span class="pb-sub">Built in public</span></a>
+      <div class="pb-now">
+        <span class="pb-v"><b data-pb="version">The latest release</b> <span data-pb="ago"></span></span>
+        <span class="pb-what" data-pb="subject">Every release of the game lands on the public build.</span>
+      </div>
+      <div class="pb-chart"><ol class="pb-days" data-pb="days" aria-hidden="true"></ol><span class="pb-cap" data-pb="cap">Releases per day</span></div>
+      <dl class="pb-stats"><div><dt>Releases</dt><dd data-pb="releases">&ndash;</dd></div><div><dt>Builds</dt><dd data-pb="builds">&ndash;</dd></div></dl>
+      <p class="pb-note">Pulse Board is the game&rsquo;s production tracker: every release, the show-stoppers that went live and how fast each one was fixed. This bar reads the newest release straight from the game each time the page loads. <a href="jetbike-tracker/">Open the Pulse Board &rarr;</a></p>
+    </div>
+  </div>
   </section>
 
   <section class="block" id="interactive" aria-labelledby="interactive-title">
@@ -605,5 +557,6 @@
 
 <script src="mail.js?v=1217" defer></script>
 <script src="loops.js?v=1218" defer></script>
+<script src="pulse.js?v=1224" defer></script>
 </body>
 </html>

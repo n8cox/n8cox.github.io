@@ -18,7 +18,7 @@ const clips = { ...old.clips };
 for (const m of made) clips[m.clip] = { ...m, captured: day };
 fs.writeFileSync(META, JSON.stringify({ captured: jbj ? day : old.captured ?? null, build: jbj ? opt("--build", old.build ?? null) : old.build ?? null, from: "https://n8cox.github.io/jetbike-play/", clips }, null, 1) + "\n");
 const words = new Date(day + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-for (const page of jbj ? ["index.html", "coaching/index.html"] : []) {
+for (const page of jbj ? ["index.html", "coaching/index.html", "jetbike/index.html"] : []) {
   const s = fs.readFileSync(page, "utf8");
   const t = s.replace(/<time data-media datetime="[^"]*">[^<]*<\/time>/g, `<time data-media datetime="${day}">${words}</time>`);
   if (t !== s) { fs.writeFileSync(page, t); console.log(page, "→", words); }
