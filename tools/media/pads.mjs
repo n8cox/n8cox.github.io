@@ -85,11 +85,20 @@ writeFileSync(resolve(site, "img/pads/controls.json"), JSON.stringify(data, null
 
 // ── small icons, the device alone (no labels), for the platform chips under the JetBike page's key art ──
 const icon = (file, svg, vb) => writeFileSync(resolve(site, `img/pads/icon-${file}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img"><style>.ck .cf{fill:#2a2f35;stroke:${INK};stroke-width:4;stroke-linejoin:round}.ck text{display:none}.ck.use .cf{fill:#ffd34d}.ck.well .cf{fill:#14171b}.ck.well.use .cf{fill:#ff8fc0}</style>${svg}</svg>`);
-for (const [fam, file] of [["generic", "controller"], ["steam", "steam-deck"]]) {
+for (const [fam, file] of [["generic", "controller"], ["nintendo", "switch-pro"], ["xbox", "xbox"], ["sony", "playstation"], ["steam", "steam-deck"]]) {
   G.PAD.family = fam; const L = G.padLabels(null), used = new Set(L.map((l) => l.at)), art = G.padArt(fam, () => "", (k) => used.has(k));
   icon(file, art.svg.replace(/id="pa-ink"/g, `id="pi-${file}"`).replace(/url\(#pa-ink\)/g, `url(#pi-${file})`), `40 0 570 ${art.h + 16}`);
 }
 { const ph = G.phoneArt(true, false); icon("phone", ph.svg.replace(/id="pa-ink"/g, 'id="pi-phone"').replace(/url\(#pa-ink\)/g, "url(#pi-phone)"), `-4 -4 ${ph.w + 14} ${ph.h + 18}`); }
+// the keyboard and mouse, as the game's tutorial draws them (web/src/tutorial.ts, kbmSvg), in the tutorial's own colours
+{ const tut = readFileSync(resolve(src, "tutorial.ts"), "utf8"), defs = tut.match(/const DEFS = (`[^`]*`);/), fn = tut.match(/function kbmSvg\(\) \{[\s\S]*?\n\}\n/);
+  if (!defs || !fn) console.log("(no kbmSvg in tutorial.ts: keyboard icon left as it was)");
+  else {
+    const js = req(esb).transformSync(`const DEFS = ${defs[1]};\n${fn[0]}`, { loader: "ts" }).code, svg = new Function(`${js}; return kbmSvg();`)().replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/id="tut-g"/g, 'id="pi-kbm"').replace(/url\(#tut-g\)/g, "url(#pi-kbm)");
+    const css = `.body{fill:url(#pi-kbm);stroke:#fff3d6;stroke-width:2;stroke-linejoin:round}.sheen{fill:none;stroke:rgba(255,243,214,.22);stroke-width:1.4;stroke-linecap:round}.well{fill:rgba(11,8,6,.55);stroke:rgba(255,243,214,.35);stroke-width:1}.k{fill:rgba(42,34,28,.9);stroke:rgba(255,243,214,.85);stroke-width:1.6}text,.arrow{display:none}`;
+    writeFileSync(resolve(site, "img/pads/icon-keyboard-mouse.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 6 172 96" role="img"><style>${css}</style>${svg}</svg>`);
+  }
+}
 
 // ── the words on the pages, from the same data: between <!-- pads:cards --> … <!-- /pads:cards --> (the JetBike page) and <!-- pads:text --> … <!-- /pads:text --> (anywhere a short version fits)
 const D = G.DEFAULT_BINDS, stk = (s) => `${s} stick`, press = (s, name) => (s === "r3" ? "click the right stick" : s === "l3" ? "click the left stick" : name), cap = (t) => t[0].toUpperCase() + t.slice(1);
