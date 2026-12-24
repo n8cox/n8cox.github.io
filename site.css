@@ -1211,3 +1211,10 @@ video[data-loop] { object-fit: cover; }
   .jbl .hero-grid > .play-row { grid-column: 1; grid-row: auto; order: 2; margin-top: -14px; }
   .jbl .hero-grid > ul.plat-line { order: 3; } .jbl .hero-grid > .hero-clip { order: 4; }
 }
+/* Install the app and the Steam Deck build always sit side by side; on a phone they share the row in two equal buttons */
+.jb .play-apps { display: flex; gap: 12px; flex-wrap: nowrap; }
+.jb .play-apps .play { margin-top: 0; }
+@media (max-width: 520px) {
+  .jb .play-apps { flex: 1 1 100%; }
+  .jb .play-apps .play { flex: 1 1 0; min-width: 0; text-align: center; white-space: normal; padding-inline: 10px; display: flex; align-items: center; justify-content: center; }
+}
