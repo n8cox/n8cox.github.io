@@ -1138,3 +1138,6 @@ video[data-loop] { object-fit: cover; }
   .jbl header.site nav li:not(:last-child) { display: none; }
 }
 @media (max-width: 520px) { .jb .assets { grid-template-columns: minmax(0, 1fr); } .jb .press-facts { grid-template-columns: minmax(0, 1fr); } .jb .press-facts div { border-left: 0 !important; border-top: 2px solid #E4D7C2; } .jb .press-facts div:first-child { border-top: 0; } }
+.jb .assets img { height: auto; }
+.jb .assets a { align-content: start; }
+@media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { max-height: 40vh; } }
