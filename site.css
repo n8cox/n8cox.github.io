@@ -1169,3 +1169,4 @@ video[data-loop] { object-fit: cover; }
 .soon .share .play { margin: 0; padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 0.92rem; }
 .soon .copied { min-height: 1.2em; margin: 8px 0 0; font: max(0.8rem, 12px) var(--mono); color: var(--jb-teal); }
 .soon .copied:empty { margin: 0; min-height: 0; }
+.soon [hidden] { display: none !important; }
