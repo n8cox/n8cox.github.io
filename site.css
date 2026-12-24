@@ -1203,3 +1203,4 @@ video[data-loop] { object-fit: cover; }
   .jbl .hero-grid > .hero-copy, .jbl .hero-grid > .hero-clip, .jbl .hero-grid > ul.plat-line { grid-column: 1; grid-row: auto; }
   .jbl .hero-grid > .hero-copy { order: 1; } .jbl .hero-grid > ul.plat-line { order: 2; margin-top: -18px; } .jbl .hero-grid > .hero-clip { order: 3; }
 }
+.jb ul.plat-line span { font-size: clamp(10px, 1.45vw, 12px); padding: 2px clamp(6px, 1vw, 10px); }
