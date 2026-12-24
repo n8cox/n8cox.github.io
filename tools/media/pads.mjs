@@ -83,6 +83,14 @@ const kb = ctl.match(/On the keyboard: ([^"`]+?)\./); data.keyboard = kb ? kb[1]
 data.pads.phone.labels = tl.map((l) => ({ act: l.id, ...lines(l.html) }));
 writeFileSync(resolve(site, "img/pads/controls.json"), JSON.stringify(data, null, 2) + "\n");
 
+// ── small icons, the device alone (no labels), for the platform chips under the JetBike page's key art ──
+const icon = (file, svg, vb) => writeFileSync(resolve(site, `img/pads/icon-${file}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img"><style>.ck .cf{fill:#2a2f35;stroke:${INK};stroke-width:4;stroke-linejoin:round}.ck text{display:none}.ck.use .cf{fill:#ffd34d}.ck.well .cf{fill:#14171b}.ck.well.use .cf{fill:#ff8fc0}</style>${svg}</svg>`);
+for (const [fam, file] of [["generic", "controller"], ["steam", "steam-deck"]]) {
+  G.PAD.family = fam; const L = G.padLabels(null), used = new Set(L.map((l) => l.at)), art = G.padArt(fam, () => "", (k) => used.has(k));
+  icon(file, art.svg.replace(/id="pa-ink"/g, `id="pi-${file}"`).replace(/url\(#pa-ink\)/g, `url(#pi-${file})`), `40 0 570 ${art.h + 16}`);
+}
+{ const ph = G.phoneArt(true, false); icon("phone", ph.svg.replace(/id="pa-ink"/g, 'id="pi-phone"').replace(/url\(#pa-ink\)/g, "url(#pi-phone)"), `-4 -4 ${ph.w + 14} ${ph.h + 18}`); }
+
 // ── the words on the pages, from the same data: between <!-- pads:cards --> … <!-- /pads:cards --> (the JetBike page) and <!-- pads:text --> … <!-- /pads:text --> (anywhere a short version fits)
 const D = G.DEFAULT_BINDS, stk = (s) => `${s} stick`, press = (s, name) => (s === "r3" ? "click the right stick" : s === "l3" ? "click the left stick" : name), cap = (t) => t[0].toUpperCase() + t.slice(1);
 const padLine = (p) => `${cap(stk(D.lean))} steers, ${stk(D.aim)} aims. ${p.boost} boosts and launches, ${p.brake} brakes; ${press(D.couch[0], p.couch)} to couch. ${p.pause} pauses.`;

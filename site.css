@@ -1188,3 +1188,9 @@ video[data-loop] { object-fit: cover; }
 .jb .cards.one { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1001px) { .jb .cards.one .b-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; } }
 @media (max-width: 800px) { .jb .pad-pics { grid-template-columns: minmax(0, 1fr); } }
+
+/* The platform labels under the key art, each with the game's own drawing of what you play it on (img/pads/icon-*.svg, from tools/media/pads.mjs). */
+.jb ul.plat-line { list-style: none; padding: 0; margin: 10px 0 0; gap: 10px 12px; align-items: flex-end; }
+.jb ul.plat-line li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.jb ul.plat-line img { display: block; height: 44px; width: auto; }
+@media (max-width: 520px) { .jb ul.plat-line img { height: 36px; } .jb ul.plat-line { gap: 8px; } }
