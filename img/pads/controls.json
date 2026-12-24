@@ -17,7 +17,7 @@
   "pads": {
     "switch-pro": {
       "name": "SWITCH PRO",
-      "w": 1028,
+      "w": 1088,
       "h": 401,
       "boost": "ZR",
       "brake": "ZL",
@@ -28,7 +28,7 @@
     },
     "xbox": {
       "name": "XBOX",
-      "w": 1028,
+      "w": 1088,
       "h": 408,
       "boost": "RT",
       "brake": "LT",
@@ -39,7 +39,7 @@
     },
     "playstation": {
       "name": "PLAYSTATION",
-      "w": 1028,
+      "w": 1088,
       "h": 408,
       "boost": "R2",
       "brake": "L2",
@@ -50,8 +50,8 @@
     },
     "steam-deck": {
       "name": "STEAM DECK",
-      "w": 1028,
-      "h": 329,
+      "w": 1088,
+      "h": 358,
       "boost": "R2",
       "brake": "L2",
       "couch": "R3",
@@ -61,7 +61,7 @@
     },
     "phone": {
       "name": "TOUCH",
-      "w": 1028,
+      "w": 1088,
       "h": 315,
       "labels": [
         {

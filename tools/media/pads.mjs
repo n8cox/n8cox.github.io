@@ -36,8 +36,8 @@ function lines(html) {
 }
 /** the picture, its labels down both sides, a line inked from each control to its label (the game's lay(), side by side, sized by rule of thumb) */
 function compose(art, labels, file) {
-  const LW = 190, gap = 14, pad = 14, k = Math.min(560 / art.w, 430 / art.h), aw = art.w * k, ah = art.h * k, W = 2 * (LW + pad) + 60 + aw, H0 = Math.max(ah + 40, 300), ox = (W - aw) / 2;
-  const spots = [], sizes = (l) => { const t = lines(l.html); return 22 + 30 * t.big.length + (t.note ? 18 : 0) + 6; };
+  const LW = 220, gap = 14, pad = 14, k = Math.min(560 / art.w, 430 / art.h), aw = art.w * k, ah = art.h * k, W = 2 * (LW + pad) + 60 + aw, H0 = Math.max(ah + 40, 300), ox = (W - aw) / 2;
+  const spots = [], sizes = (l) => { const t = lines(l.html); return 28 + 38 * t.big.length + (t.note ? 22 : 0) + 6; };
   let H = H0;
   for (const side of ["l", "r"]) {
     const c = labels.filter((l) => (art.at[l.at][0] < art.w / 2) === (side === "l")).sort((a, b) => art.at[a.at][1] - art.at[b.at][1]); if (!c.length) continue;
@@ -57,9 +57,9 @@ function compose(art, labels, file) {
     ink += G.inkLine(a, b, s.side);
     const t = lines(s.l.html), fill = COL[s.l.cls.split(" ")[0]] ?? COL[""], cx = s.x + LW / 2;
     boxes += `<g><rect x="${s.x + 4}" y="${s.y + 5}" width="${LW}" height="${s.h}" rx="6" fill="${INK}"/><rect x="${s.x}" y="${s.y}" width="${LW}" height="${s.h}" rx="6" fill="${fill}" stroke="${INK}" stroke-width="4"/>`
-      + `<text x="${cx}" y="${s.y + 22}" font-size="16" fill="${fill === COL[""] ? "#ffd34d" : "#fff3d6"}" text-anchor="middle" letter-spacing="1">${esc(t.small)}</text>`
-      + t.big.map((g, i) => `<text x="${cx}" y="${s.y + 50 + 30 * i}" font-size="${t.big.length > 1 ? 21 : 27}" fill="#fff3d6" stroke="${INK}" stroke-width="1.2" paint-order="stroke" text-anchor="middle" letter-spacing="1">${esc(g)}</text>`).join("")
-      + (t.note ? `<text x="${cx}" y="${s.y + s.h - 10}" font-size="12" font-family="system-ui, sans-serif" fill="#f4e7cf" text-anchor="middle">${esc(t.note)}</text>` : "") + `</g>`;
+      + `<text x="${cx}" y="${s.y + 26}" font-size="20" fill="${fill === COL[""] ? "#ffd34d" : "#fff3d6"}" text-anchor="middle" letter-spacing="1">${esc(t.small)}</text>`
+      + t.big.map((g, i) => `<text x="${cx}" y="${s.y + 62 + 38 * i}" font-size="${t.big.length > 1 ? 27 : 36}" fill="#fff3d6" stroke="${INK}" stroke-width="1.2" paint-order="stroke" text-anchor="middle" letter-spacing="1">${esc(g)}</text>`).join("")
+      + (t.note ? `<text x="${cx}" y="${s.y + s.h - 10}" font-size="15" font-family="system-ui, sans-serif" fill="#f4e7cf" text-anchor="middle">${esc(t.note)}</text>` : "") + `</g>`;
   }
   const css = `@font-face{font-family:Bangers;src:url(data:font/woff2;base64,${FONT}) format("woff2")}text{font-family:Bangers,Impact,"Arial Narrow",sans-serif}.ck .cf{fill:#2a2f35;stroke:${INK};stroke-width:4;stroke-linejoin:round}.ck text{fill:#cfd6dc}.ck.use .cf{fill:#ffd34d}.ck.use text{fill:${INK}}.ck.well .cf{fill:#14171b}.ck.well.use .cf{fill:#ff8fc0}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(W)} ${Math.round(H)}" width="${Math.round(W)}" height="${Math.round(H)}" role="img"><style>${css}</style>`
@@ -91,7 +91,7 @@ const touchLine = `${cap(lc(touch.steer?.note || "tilt the device"))} to steer. 
 const keyLine = data.keyboard ? `${data.keyboard}.` : "";
 const NICE = { "switch-pro": "Switch Pro", xbox: "Xbox", playstation: "PlayStation", "steam-deck": "Steam Deck", phone: "Phone or tablet" };
 const card = (file, h3, sub, line) => { const p = data.pads[file]; return `        <figure class="pad-pic">
-          <img src="../img/pads/${file}.svg" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="The ${h3} drawn in the game's ink, a line from each control to its job: ${file === "phone" ? lc(touchLine) : lc(padLine(p))}">
+          <img src="../img/pads/${file}.svg" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="The ${h3} as the game draws it, a line from each control to its job. ${esc(file === "phone" ? touchLine : padLine(p))}">
           <figcaption><h3>${h3}</h3><span class="when">${sub}</span><p>${esc(line)}</p></figcaption>
         </figure>`; };
 const cards = [card("switch-pro", NICE["switch-pro"], "Controller", padLine(data.pads["switch-pro"])), card("xbox", NICE.xbox, "Controller", padLine(data.pads.xbox)), card("playstation", NICE.playstation, "Controller", padLine(data.pads.playstation)), card("steam-deck", NICE["steam-deck"], "Its own controls", padLine(data.pads["steam-deck"])), card("phone", NICE.phone, "Touch, upright or sideways", touchLine)].join("\n");
