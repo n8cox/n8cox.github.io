@@ -1044,7 +1044,6 @@ video[data-loop] { object-fit: cover; }
 .soon .play { display: inline-flex; align-items: center; padding: 11px 18px; border: 3px solid var(--ink); border-radius: 6px; background: var(--jb-orange); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
 .soon .play.guide { background: #FFF8EC; }
 /* Keep the play button above the fold: the key art fills at most about half the screen on wide displays. */
-@media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { max-height: 48vh; object-fit: cover; object-position: center 62%; } }
 
 /* The game's page, 12-24 round 2: a product page. Hero with the pitch and a live clip, a factsheet, one trailer,
    four feature beats each shown by its own clip, the build in public, platforms, open cards, support, press kit, share. */
@@ -1140,9 +1139,7 @@ video[data-loop] { object-fit: cover; }
 @media (max-width: 520px) { .jb .assets { grid-template-columns: minmax(0, 1fr); } .jb .press-facts { grid-template-columns: minmax(0, 1fr); } .jb .press-facts div { border-left: 0 !important; border-top: 2px solid #E4D7C2; } .jb .press-facts div:first-child { border-top: 0; } }
 .jb .assets img { height: auto; }
 .jb .assets a { align-content: start; }
-@media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { max-height: 40vh; } }
 .jb .assets img.contain { object-fit: contain; background: #F6EFE2; }
-@media (min-width: 701px) { .jbl .jbl-top .hero-bleed img { object-position: center 50%; } }
 
 /* Support, 12-24 round 3: no amounts on the page. One Support button beside the share buttons; the amount is chosen in the dialog. */
 .jb .back-share { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 18px; align-items: stretch; }
