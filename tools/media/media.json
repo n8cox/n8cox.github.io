@@ -1,107 +1,107 @@
 {
- "captured": "2026-12-19",
- "build": "007a04b0b9a8f136",
- "from": "https://n8cox.github.io/jetbike-play/",
- "clips": {
-  "h-space": {
-   "clip": "h-space",
-   "file": "img/hs-branch-loop.mp4",
-   "poster": "img/hs-branch-loop.webp",
-   "bytes": 1689143,
-   "seconds": 14.55,
-   "demo": true,
-   "captured": "2026-12-18"
+  "captured": "2026-12-19",
+  "build": "007a04b0b9a8f136",
+  "from": "https://n8cox.github.io/jetbike-play/",
+  "clips": {
+    "h-space": {
+      "clip": "h-space",
+      "file": "img/hs-branch-loop.mp4",
+      "poster": "img/hs-branch-loop.webp",
+      "bytes": 1689143,
+      "seconds": 14.55,
+      "demo": true,
+      "captured": "2026-12-18"
+    },
+    "node-driver": {
+      "clip": "node-driver",
+      "file": "img/nd-outline-loop.mp4",
+      "poster": "img/nd-outline-loop.webp",
+      "bytes": 1191919,
+      "seconds": 12.65,
+      "demo": true,
+      "captured": "2026-12-18"
+    },
+    "phone-garage": {
+      "clip": "phone-garage",
+      "file": "img/jb-garage-loop.mp4",
+      "poster": "img/jb-garage-loop.webp",
+      "bytes": 1129750,
+      "seconds": 8.55,
+      "demo": false,
+      "captured": "2026-12-18"
+    },
+    "phone-contact": {
+      "clip": "phone-contact",
+      "file": "img/jb-contact-loop.mp4",
+      "poster": "img/jb-contact-loop.webp",
+      "bytes": 1627085,
+      "seconds": 4.15,
+      "demo": false,
+      "captured": "2026-12-19"
+    },
+    "reel": {
+      "clip": "reel",
+      "file": "img/jb-ctl.mp4",
+      "poster": "img/jb-ctl-poster.webp",
+      "bytes": 22171944,
+      "seconds": 17.2,
+      "cuts": 2,
+      "captured": "2026-12-19"
+    },
+    "rva": {
+      "clip": "rva",
+      "file": "img/rva-decision-loop.mp4",
+      "poster": "img/rva-decision-loop.webp",
+      "bytes": 2812507,
+      "seconds": 19.05,
+      "demo": true,
+      "captured": "2026-12-18"
+    },
+    "inf8": {
+      "clip": "inf8",
+      "file": "img/jb-ctl-inf8-loop.mp4",
+      "poster": "img/jb-ctl-inf8-loop.webp",
+      "bytes": 1925841,
+      "seconds": 5.55,
+      "demo": false,
+      "captured": "2026-12-18"
+    },
+    "journey": {
+      "clip": "journey",
+      "file": "img/jb-ctl-mode-loop.mp4",
+      "poster": "img/jb-ctl-mode-loop.webp",
+      "bytes": 1353933,
+      "seconds": 5.55,
+      "demo": false,
+      "captured": "2026-12-18"
+    },
+    "contact": {
+      "clip": "contact",
+      "file": "img/jb-ctl-contact-loop.mp4",
+      "poster": "img/jb-ctl-contact-loop.webp",
+      "bytes": 3080218,
+      "seconds": 3.75,
+      "demo": false,
+      "captured": "2026-12-19"
+    },
+    "ipad": {
+      "clip": "ipad",
+      "file": "img/jb-ipad-loop.mp4",
+      "poster": "img/jb-ipad-loop.webp",
+      "bytes": 2362805,
+      "seconds": 4.15,
+      "demo": false,
+      "captured": "2026-12-19"
+    },
+    "iphone": {
+      "clip": "iphone",
+      "file": "img/jb-iphone-loop.mp4",
+      "poster": "img/jb-iphone-loop.webp",
+      "bytes": 1459699,
+      "seconds": 4.15,
+      "demo": false,
+      "captured": "2026-12-18"
+    }
   },
-  "node-driver": {
-   "clip": "node-driver",
-   "file": "img/nd-outline-loop.mp4",
-   "poster": "img/nd-outline-loop.webp",
-   "bytes": 1191919,
-   "seconds": 12.65,
-   "demo": true,
-   "captured": "2026-12-18"
-  },
-  "phone-garage": {
-   "clip": "phone-garage",
-   "file": "img/jb-garage-loop.mp4",
-   "poster": "img/jb-garage-loop.webp",
-   "bytes": 1129750,
-   "seconds": 8.55,
-   "demo": false,
-   "captured": "2026-12-18"
-  },
-  "phone-contact": {
-   "clip": "phone-contact",
-   "file": "img/jb-contact-loop.mp4",
-   "poster": "img/jb-contact-loop.webp",
-   "bytes": 1627085,
-   "seconds": 4.15,
-   "demo": false,
-   "captured": "2026-12-19"
-  },
-  "reel": {
-   "clip": "reel",
-   "file": "img/jb-ctl.mp4",
-   "poster": "img/jb-ctl-poster.webp",
-   "bytes": 22171944,
-   "seconds": 17.2,
-   "cuts": 2,
-   "captured": "2026-12-19"
-  },
-  "rva": {
-   "clip": "rva",
-   "file": "img/rva-decision-loop.mp4",
-   "poster": "img/rva-decision-loop.webp",
-   "bytes": 2812507,
-   "seconds": 19.05,
-   "demo": true,
-   "captured": "2026-12-18"
-  },
-  "inf8": {
-   "clip": "inf8",
-   "file": "img/jb-ctl-inf8-loop.mp4",
-   "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 1925841,
-   "seconds": 5.55,
-   "demo": false,
-   "captured": "2026-12-18"
-  },
-  "journey": {
-   "clip": "journey",
-   "file": "img/jb-ctl-mode-loop.mp4",
-   "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 1353933,
-   "seconds": 5.55,
-   "demo": false,
-   "captured": "2026-12-18"
-  },
-  "contact": {
-   "clip": "contact",
-   "file": "img/jb-ctl-contact-loop.mp4",
-   "poster": "img/jb-ctl-contact-loop.webp",
-   "bytes": 3080218,
-   "seconds": 3.75,
-   "demo": false,
-   "captured": "2026-12-19"
-  },
-  "ipad": {
-   "clip": "ipad",
-   "file": "img/jb-ipad-loop.mp4",
-   "poster": "img/jb-ipad-loop.webp",
-   "bytes": 2362805,
-   "seconds": 4.15,
-   "demo": false,
-   "captured": "2026-12-19"
-  },
-  "iphone": {
-   "clip": "iphone",
-   "file": "img/jb-iphone-loop.mp4",
-   "poster": "img/jb-iphone-loop.webp",
-   "bytes": 1459699,
-   "seconds": 4.15,
-   "demo": false,
-   "captured": "2026-12-18"
-  }
- },
- "models": "f37d2d75ecbadc7c"
+  "models": "f37d2d75ecbadc7c"
 }
