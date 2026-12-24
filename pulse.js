@@ -9,7 +9,7 @@
   var API = "https://api.github.com/repos/n8cox/jetbike-play/commits";
   var DAYS = 21, TZ = "America/New_York";
 
-  function put(name, text) { bars.forEach(function (b) { var el = b.querySelector('[data-pb="' + name + '"]'); if (el) el.textContent = text; }); }
+  function put(name, text) { [].forEach.call(document.querySelectorAll('[data-pb="' + name + '"]'), function (el) { el.textContent = text; }); }   // the bar, and any figure the page shows elsewhere
   function dayOf(when) { return new Date(when).toLocaleDateString("en-CA", { timeZone: TZ }); }
   function ago(iso) {
     var s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
