@@ -70,8 +70,10 @@ export const SHOTS = {
   // THE COPPERHEAD, on the garage lift (12-24, Nathan: nothing on the site that needs a manual update): the still in "Built in public"
   // and the "Now with friends" pop-up. The game's own ?bike= puts it on the lift; the menus are hidden so the picture is the bike.
   "wide-copperhead": { view: WIDE, q: "capture&q=high&bike=copperhead", fps: 30,
-    every: "for (const e of document.querySelectorAll('#ui, #rptag, #skipfin, #herald')) e.style.visibility = 'hidden';",
-    smallUntilReady: true, readyMs: 1500000, rec: (s, k) => k.sinceReady > 5000, done: (s, t) => t > 6500 },
+    // the bike's own ad (main.ts bikeAd): the garage lifts the Copperhead high on its arm; every screen over the 3D is hidden
+    every: "for (const e of document.body.children) if (!e.querySelector('canvas') && e.tagName !== 'CANVAS') e.style.visibility = 'hidden';",
+    act: [{ at: 300, js: "window.__jbj && __jbj.bikeAd ? (__jbj.bikeAd('copperhead'), 'ad open') : 'no bikeAd'" }],
+    smallUntilReady: true, readyMs: 1500000, rec: (s, k) => k.sinceReady > 6000, done: (s, t) => t > 8000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
   "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
