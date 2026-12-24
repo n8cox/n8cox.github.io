@@ -1219,3 +1219,4 @@ video[data-loop] { object-fit: cover; }
   .jb .play-apps .play { flex: 1 1 0; min-width: 0; text-align: center; white-space: normal; padding-inline: 10px; display: flex; align-items: center; justify-content: center; }
 }
 @media (max-width: 800px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }
+@media (min-width: 801px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }
