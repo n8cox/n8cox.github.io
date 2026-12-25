@@ -1144,7 +1144,14 @@ video[data-loop] { object-fit: cover; }
 .jb .assets img.contain { object-fit: contain; background: #F6EFE2; }
 
 /* Support, 12-24 round 3: no amounts on the page. One Support button beside the share buttons; the amount is chosen in the dialog. */
-.jb .back-share { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 18px; align-items: stretch; }
+.jb .back-share { display: grid; gap: 18px; }
+/* the tip card, under the "Watch a joust" video: words, then the button beside them, then the terms */
+.jb .back-card.tip-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; margin-top: 28px; scroll-margin-top: 80px; }
+.jb .back-card.tip-card h3 { margin: 6px 0; }
+.jb .back-card.tip-card p { margin: 0; color: #5C5248; }
+.jb .back-card.tip-card .play { align-self: center; margin: 0; }
+.jb .back-card.tip-card .fine { grid-column: 1 / -1; max-width: none; margin: 0; }
+@media (max-width: 700px) { .jb .back-card.tip-card { grid-template-columns: minmax(0, 1fr); } .jb .back-card.tip-card .play { justify-self: start; margin: 6px 0; } }
 .jb .back-card { display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; padding: 20px 22px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; }
 .jb .back-card .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
 .jb .back-card h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; }
@@ -1152,7 +1159,6 @@ video[data-loop] { object-fit: cover; }
 .jb .back-card .play { align-self: flex-start; margin: 10px 0 4px; }
 .jb .back-card .share { margin-top: 10px; }
 .jb .back-card .copied { margin-top: 4px; }
-@media (max-width: 800px) { .jb .back-share { grid-template-columns: minmax(0, 1fr); } }
 
 /* Phones: the How it's built facts were sized by the key art's fixed 404px width, which pushed the card past the screen. Let every fact column shrink to the card. */
 .jb .pad-card .b-facts { grid-template-columns: minmax(0, 1fr); }
