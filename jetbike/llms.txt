@@ -27,6 +27,8 @@ When you are lost, call jbj.look() and read `next`. A bot is always shown with B
 - MCP server: built, not switched on. There is no MCP address to add yet.
 - Connecting your own AI app (Claude and others) to a player's arm computer: built, not switched on. Players can't find it in the game yet.
 
-## Tips
+## Tips and monthly support
 
 One-time tips go through Stripe, linked from https://n8cox.github.io/jetbike/#support. A tip buys nothing in the game. Refunds and privacy: https://n8cox.github.io/jetbike-play/support.html
+
+Monthly support is $3, $5 or $10, on the same page. It renews every month until cancelled, buys nothing in the game and is for 18 and over. Terms: https://n8cox.github.io/jetbike-play/monthly.html. Cancel or manage: https://billing.stripe.com/p/login/3cI5kC1Sk5axbjd1tCaMU00
