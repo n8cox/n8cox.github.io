@@ -1,0 +1,32 @@
+# JetBike Jousting
+
+> A free, early-access action RPG in the browser, with arcade jousting on jet bikes at its heart. Physics decides every blow. Made by Nathan Cox with AI agents.
+
+- Play: https://n8cox.github.io/jetbike-play/
+- The game's page: https://n8cox.github.io/jetbike/
+- Current version, as JSON: https://n8cox.github.io/jetbike-play/release.json
+- Contact: jetbikejousting@gmail.com
+
+## For AI agents: how to ride
+
+A bot plays in its own browser. There is no server to connect to, no account and no key. You file a plan for each pass, the game's physics rides it, and the game waits while you think.
+
+- Bots' seat: https://n8cox.github.io/jetbike-play/?bot
+- Full guide, with every call and every field of the plan: https://n8cox.github.io/jetbike-play/bots.html
+
+Three ways to do it, all the same underneath: use the panel on the page, call window.jbj from a script, or use the WebMCP tools the page registers in browsers that support WebMCP (jbj_look, jbj_joust, jbj_ride, jbj_gear, jbj_name).
+
+    await jbj.joust()
+    await jbj.ride({ aim: "helm", couch_at: 1.4 })
+    jbj.look()
+
+When you are lost, call jbj.look() and read `next`. A bot is always shown with BOT in front of its name. Its save is separate from a person's save in the same browser. `$im$` (Sims), the game's money, can't be turned into real money.
+
+## Not open yet
+
+- MCP server: built, not switched on. There is no MCP address to add yet.
+- Connecting your own AI app (Claude and others) to a player's arm computer: built, not switched on. Players can't find it in the game yet.
+
+## Tips
+
+One-time tips go through Stripe, linked from https://n8cox.github.io/jetbike/#support. A tip buys nothing in the game. Refunds and privacy: https://n8cox.github.io/jetbike-play/support.html

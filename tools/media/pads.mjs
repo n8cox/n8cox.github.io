@@ -75,9 +75,9 @@ for (const [fam, file] of FAMS) {
   const size = compose(art, L, file);
   data.pads[file] = { name: G.NAME[fam], ...size, boost: G.srcName(G.DEFAULT_BINDS.boost[0]), brake: G.srcName(G.DEFAULT_BINDS.brake[0]), couch: G.srcName(G.DEFAULT_BINDS.couch[0]), pause: G.GLYPH[fam].start, select: G.GLYPH[fam].a, back: G.GLYPH[fam].b };
 }
-// the phone, held sideways, steered by tilting it (the game's default way: leanstick.ts)
+// the phone, held sideways, ridden with the thumb stick (how a touch screen starts since 12-25; tilt is the other choice: leanstick.ts)
 const ctl = readFileSync(resolve(src, "controls.ts"), "utf8"), m = ctl.match(/lay\(stage, phoneArt\(tall, stick\), \[([\s\S]*?)\], Math\.min\(room, 600\)/);
-const stick = false, phone = G.phoneArt(false, stick), tl = new Function("stick", `return [${m[1]}];`)(stick).flat();
+const stick = true, phone = G.phoneArt(false, stick), tl = new Function("stick", `return [${m[1]}];`)(stick).flat();
 data.pads.phone = { name: "TOUCH", ...compose(phone, tl, "phone") };
 const kb = ctl.match(/On the keyboard: ([^"`]+?)\./); data.keyboard = kb ? kb[1] : "";
 data.pads.phone.labels = tl.map((l) => ({ act: l.id, ...lines(l.html) }));
@@ -104,7 +104,8 @@ for (const [fam, file] of [["generic", "controller"], ["nintendo", "switch-pro"]
 const D = G.DEFAULT_BINDS, stk = (s) => `${s} stick`, press = (s, name) => (s === "r3" ? "click the right stick" : s === "l3" ? "click the left stick" : name), cap = (t) => t[0].toUpperCase() + t.slice(1);
 const padLine = (p) => `${cap(stk(D.lean))} steers, ${stk(D.aim)} aims. ${p.boost} boosts and launches, ${p.brake} brakes; ${press(D.couch[0], p.couch)} to couch. ${p.pause} pauses.`;
 const touch = Object.fromEntries(data.pads.phone.labels.map((l) => [l.act, l])), lc = (t) => t.toLowerCase();
-const touchLine = `${cap(lc(touch.steer?.note || "tilt the device"))} to steer. ${cap(lc(touch.thumb.small))}: ${touch.thumb.big.map((b) => lc(b.replace(/^[▼▲◀▶]\s*/, "").replace(":", " to"))).join(", ")}. ${cap(lc(touch.aim.note || "slide"))} with your ${lc(touch.aim.small)} to aim; ${lc(touch.couch.small)} to couch.`;
+const thumbDoes = touch.thumb.big.map((t) => lc(t.replace(/[▼▲◀▶]/g, "").replace(":", " to").trim()));   // the stick's jobs, in the order the game lists them: steer, boost, brake
+const touchLine = `${cap(lc(touch.thumb.small))} on the stick: side to side to ${thumbDoes[0]}, up to ${thumbDoes[1]}, back to ${thumbDoes[2]}. ${cap(lc(touch.aim.note || "slide"))} with your ${lc(touch.aim.small)} to aim; ${lc(touch.couch.small)} to couch. Prefer to tilt the device? Pick TILT in CONTROLS.`;
 const keyLine = data.keyboard ? `${data.keyboard}.` : "";
 const NICE = { "switch-pro": "Switch Pro", xbox: "Xbox", playstation: "PlayStation", "steam-deck": "Steam Deck", phone: "Phone or tablet" };
 const card = (file, h3, sub, line) => { const p = data.pads[file]; return `        <figure class="pad-pic">

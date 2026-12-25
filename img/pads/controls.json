@@ -68,18 +68,11 @@
           "act": "thumb",
           "small": "LEFT THUMB",
           "big": [
-            "HOLD: BOOST",
-            "▼ PULL: BRAKE"
+            "◀ STEER ▶",
+            "▲ BOOST",
+            "▼ BRAKE"
           ],
           "note": ""
-        },
-        {
-          "act": "steer",
-          "small": "THE DEVICE",
-          "big": [
-            "STEER"
-          ],
-          "note": "Tilt left and right"
         },
         {
           "act": "couch",
