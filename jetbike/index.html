@@ -65,6 +65,23 @@
   .jbl .hero-grid > ul.plats.doors p { font-size: 0.68rem; line-height: 1.3; }
   .jbl .hero-grid > ul.plats.doors .play { font-size: 0.72rem; }
 }
+/* Creators contrast (Nathan 2026-12-25, phone-first): the dark section's
+   cream text was inheriting into the cream cards (1.08:1). Cards and the
+   claim panel get ink text on cream; all-caps labels get a darker teal.
+   Ratios on #FFF8EC: ink 17.81:1, body #3D342B 11.53:1, label #0B5F5B
+   7.10:1; ink on orange button 6.14:1. All pass WCAG AA, labels AAA. */
+.jbl #creators .plats > li, .jbl #creators .bot-start { color: var(--ink); }
+.jbl #creators .plats .when { color: #0B5F5B; font-size: 0.8rem; letter-spacing: 0.1em; }
+.jbl #creators .plats h3 { color: var(--ink); font-size: 1.25rem; line-height: 1.2; }
+.jbl #creators .plats p, .jbl #creators .bot-start p { color: #3D342B; font-size: 1rem; line-height: 1.55; }
+.jbl #creators .bot-start h3 { color: var(--ink); }
+.jbl #creators .bot-start .play { color: var(--ink); min-height: 48px; justify-content: center; text-align: center; font-size: 1.05rem; line-height: 1.3; }
+@media (max-width: 700px) {
+  .jbl #creators .plats > li { padding: 18px; gap: 8px; }
+  .jbl #creators .bot-start { padding: 20px 18px; }
+  .jbl #creators .bot-start p:last-child { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .jbl #creators .bot-start .play { margin-top: 0; width: 100%; box-sizing: border-box; padding: 14px 16px; }
+}
 </style>
 </head>
 <body class="jbl">
