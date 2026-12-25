@@ -65,22 +65,19 @@
   .jbl .hero-grid > ul.plats.doors p { font-size: 0.68rem; line-height: 1.3; }
   .jbl .hero-grid > ul.plats.doors .play { font-size: 0.72rem; }
 }
-/* Creators contrast (Nathan 2026-12-25, phone-first): the dark section's
-   cream text was inheriting into the cream cards (1.08:1). Cards and the
-   claim panel get ink text on cream; all-caps labels get a darker teal.
-   Ratios on #FFF8EC: ink 17.81:1, body #3D342B 11.53:1, label #0B5F5B
-   7.10:1; ink on orange button 6.14:1. All pass WCAG AA, labels AAA. */
-.jbl #creators .plats > li, .jbl #creators .bot-start { color: var(--ink); }
-.jbl #creators .plats .when { color: #0B5F5B; font-size: 0.8rem; letter-spacing: 0.1em; }
-.jbl #creators .plats h3 { color: var(--ink); font-size: 1.25rem; line-height: 1.2; }
-.jbl #creators .plats p, .jbl #creators .bot-start p { color: #3D342B; font-size: 1rem; line-height: 1.55; }
-.jbl #creators .bot-start h3 { color: var(--ink); }
-.jbl #creators .bot-start .play { color: var(--ink); min-height: 48px; justify-content: center; text-align: center; font-size: 1.05rem; line-height: 1.3; }
-@media (max-width: 700px) {
-  .jbl #creators .plats > li { padding: 18px; gap: 8px; }
-  .jbl #creators .bot-start { padding: 20px 18px; }
-  .jbl #creators .bot-start p:last-child { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-  .jbl #creators .bot-start .play { margin-top: 0; width: 100%; box-sizing: border-box; padding: 14px 16px; }
+/* Creators (Nathan 2026-12-25, phone-first): compact bullets, not cards.
+   Ink/body/teal on cream #FFF8EC: 17.81:1 / 11.53:1 / 7.10:1 (WCAG AA+). */
+.jbl #creators .creator-bullets { background: #FFF8EC; color: #3D342B; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); margin: 0; padding: 14px 16px 14px 34px; font-size: 0.98rem; line-height: 1.45; }
+.jbl #creators .creator-bullets li { margin: 0 0 8px; padding-left: 2px; }
+.jbl #creators .creator-bullets li:last-child { margin-bottom: 0; }
+.jbl #creators .creator-bullets li::marker { color: #0B5F5B; font-weight: 700; }
+.jbl #creators .creator-bullets b { color: var(--ink); }
+.jbl #creators .creator-actions { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 0; }
+.jbl #creators .creator-actions .play { color: var(--ink); margin-top: 0; min-height: 48px; box-sizing: border-box; justify-content: center; text-align: center; font-size: 1.05rem; line-height: 1.3; padding: 12px 16px; }
+@media (min-width: 760px) {
+  .jbl #creators .creator-bullets { columns: 2; column-gap: 36px; padding: 18px 22px 18px 40px; }
+  .jbl #creators .creator-bullets li { break-inside: avoid; }
+  .jbl #creators .creator-actions { flex-direction: row; }
 }
 </style>
 </head>
@@ -151,17 +148,14 @@
   <section class="jb jbl-dark" id="creators" aria-labelledby="creators-title">
     <div class="wrap">
       <h2 id="creators-title" class="jbl-h">Ride under <span>your colours</span></h2>
-      <p class="lead">For streamers, indie devs, robot builders and makers &mdash; especially the small ones. We are forming the Heraldry Exchange: cross-promotion built into the town, not bolted on as an ad.</p>
-      <ul class="plats">
-        <li><span class="when">Your kit</span><h3>Logo helm, shield, banner</h3><p>Send a logo; get a helm crest, shield, lance pennant, stable livery and an arena-wall banner, placed like a real race sponsor. Fans ride wearing your colours.</p></li>
-        <li><span class="when">Your session</span><h3>First impressions, 15 minutes</h3><p>Free browser play, a bot seat for your AI, clip-friendly replays, and a rider card to share. No key, no download, no payment either way for founding creators.</p></li>
-        <li><span class="when">Your town</span><h3>Makers ride too</h3><p>Creator Tools already let riders make a helm, bike part or rider. A makers&rsquo; marketplace is designed and coming; human makers will be favoured openly, because bots never sleep and humans have rent.</p></li>
+      <ul class="creator-bullets">
+        <li><b>For streamers, indie devs, robot builders and makers</b> &mdash; especially small ones. Heraldry Exchange: cross-promotion built into the town, not an ad.</li>
+        <li><b>Your kit:</b> your logo as helm crest, shield, pennant, livery and arena banner. Fans ride your colours.</li>
+        <li><b>Your session:</b> 15-minute first impressions, free in browser: bot seat, clip-friendly replays, rider card. No key, download or payment for founders.</li>
+        <li><b>Makers ride too:</b> Creator Tools make helms, parts and riders; marketplace coming, humans favoured openly &mdash; bots never sleep, humans have rent.</li>
+        <li><b>Founding list open:</b> Exchange unshipped, so kits start by hand, small rotation, Pulse Board receipts. Cosmetic only &mdash; <b>physics is not for sale</b>; Sims never real money; future dollar banners flat-fee, labelled.</li>
       </ul>
-      <div class="bot-start">
-        <h3>Founding creators: interest list open</h3>
-        <p>The Exchange itself is not shipped yet, so we are starting by hand: a small founding rotation, kits made with you, receipts on the Pulse Board. Kits are cosmetic only &mdash; <b>physics is not for sale</b>. Sims are in-game money, never real money; any future banner slots in real dollars will be tracked as dollars, flat-fee, and labelled.</p>
-        <p><a class="play big" href="mailto:jetbikejousting@gmail.com?subject=JBJ%20founding%20creator%20%E2%80%94%20claim%20my%20colours&amp;body=Channel%20%2F%20brand%3A%0ALink%3A%0AWhat%20I%20make%20or%20stream%3A%0ALogo%20file%20attached%3A%20yes%20%2F%20no%0A">Claim your colours &rarr;</a> <a class="play guide" href="#press">Press &amp; creator assets</a></p>
-      </div>
+      <p class="creator-actions"><a class="play big" href="mailto:jetbikejousting@gmail.com?subject=JBJ%20founding%20creator%20%E2%80%94%20claim%20my%20colours&amp;body=Channel%20%2F%20brand%3A%0ALink%3A%0AWhat%20I%20make%20or%20stream%3A%0ALogo%20file%20attached%3A%20yes%20%2F%20no%0A">Claim your colours &rarr;</a> <a class="play guide" href="#press">Press &amp; creator assets</a></p>
     </div>
   </section>
 
