@@ -1031,18 +1031,20 @@ video[data-loop] { object-fit: cover; }
 @media (max-width: 1000px) { .jb .plats, .jb .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .jb .plats, .jb .tiers { grid-template-columns: minmax(0, 1fr); } .jbl .jb .wrap { padding-block: 40px; } .jbl .jbl-top .wrap { padding-block: 20px 36px; } }
 
-/* "Backing opens soon": every support press while support.js has LIVE = false. */
-.soon { width: min(520px, calc(100vw - 24px)); padding: 0 24px 22px; border: 3px solid var(--ink); border-radius: 10px; background: var(--jb-paper); color: var(--ink); box-shadow: 8px 8px 0 var(--jb-orange); }
-.soon::backdrop { background: rgba(20, 17, 15, 0.72); }
-.soon-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -10px 0 0; padding: 16px 0 6px; }
-.soon-head h2 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.55rem; line-height: 1.1; color: var(--ink); }
-.soon-x { width: 44px; height: 44px; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--ink); cursor: pointer; }
-.soon-pick { display: inline-block; margin: 4px 0 12px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 4px; background: #FFD34D; font: 600 max(0.78rem, 12px) var(--mono); }
-.soon-pick:empty { display: none; }
-.soon p { margin: 0 0 10px; }
-.soon .play-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-.soon .play { display: inline-flex; align-items: center; padding: 11px 18px; border: 3px solid var(--ink); border-radius: 6px; background: var(--jb-orange); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
-.soon .play.guide { background: #FFF8EC; }
+/* the game's page: space between a feature's paragraphs; the tip's terms are full strength, so they are easy to read */
+.jb .feat-copy p + p { margin-top: 12px; }
+.jb .back-card .fine { opacity: 1; margin: 0; }
+
+/* Play with AI: what works today, what's coming, and where a bot starts. */
+.jb .ai-now { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jb .bot-start { margin-top: 22px; border: 3px solid var(--ink); border-radius: 8px; background: #FFF8EC; padding: 20px 22px; }
+.jb .bot-start h3 { margin: 0 0 8px; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; }
+.jb .bot-start ol { margin: 0; padding-left: 22px; }
+.jb .bot-start li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.jb .bot-start p { margin: 0; }
+.jb .bot-start code { font: 0.92em var(--mono); }
+.jb .bot-start pre { margin: 12px 0; padding: 12px 14px; overflow-x: auto; border-radius: 6px; background: var(--ink); color: #F6EFE2; }
+@media (max-width: 1000px) { .jb .ai-now { grid-template-columns: minmax(0, 1fr); } }
 /* Keep the play button above the fold: the key art fills at most about half the screen on wide displays. */
 
 /* The game's page, 12-24 round 2: a product page. Hero with the pitch and a live clip, a factsheet, one trailer,
@@ -1151,22 +1153,6 @@ video[data-loop] { object-fit: cover; }
 .jb .back-card .share { margin-top: 10px; }
 .jb .back-card .copied { margin-top: 4px; }
 @media (max-width: 800px) { .jb .back-share { grid-template-columns: minmax(0, 1fr); } }
-.soon form { margin: 0; }
-.soon fieldset { border: 0; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.soon fieldset label { position: relative; cursor: pointer; }
-.soon fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.soon fieldset span { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 6px; background: #FFF8EC; font-weight: 700; box-sizing: border-box; }
-.soon .seg span { min-width: 104px; }
-.soon fieldset input:checked + span { background: #FFD34D; box-shadow: 3px 3px 0 var(--ink); }
-.soon fieldset input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
-.soon .amts span { font: 700 1.15rem var(--display); }
-.soon .soon-note, .soon .soon-fine { font-size: 0.9rem; color: #5C5248; }
-.soon .soon-fine { margin: 10px 0 0; }
-.soon .share { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.soon .share .play { margin: 0; padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 0.92rem; }
-.soon .copied { min-height: 1.2em; margin: 8px 0 0; font: max(0.8rem, 12px) var(--mono); color: var(--jb-teal); }
-.soon .copied:empty { margin: 0; min-height: 0; }
-.soon [hidden] { display: none !important; }
 
 /* Phones: the How it's built facts were sized by the key art's fixed 404px width, which pushed the card past the screen. Let every fact column shrink to the card. */
 .jb .pad-card .b-facts { grid-template-columns: minmax(0, 1fr); }
