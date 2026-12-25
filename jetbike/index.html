@@ -47,6 +47,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="alternate" type="text/plain" href="llms.txt" title="JetBike Jousting for AI agents">
 <link rel="stylesheet" href="../site.css?v=1225e">
+<style>
+/* Three doors: one compact row, three equal columns (Nathan 2026-12-25). */
+.jbl .hero-grid > ul.plats.doors { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.jbl ul.plats.doors li { padding: 12px 14px; gap: 4px; box-shadow: 3px 3px 0 var(--ink); }
+.jbl ul.plats.doors h3 { font-size: 1rem; }
+.jbl ul.plats.doors p { font-size: 0.88rem; }
+.jbl ul.plats.doors .play { margin-top: 4px; font-size: 0.95rem; }
+@media (max-width: 700px) { .jbl .hero-grid > ul.plats.doors { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body class="jbl">
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +94,7 @@
         </div>
         <ul class="plat-line" aria-label="Plays with"><li><img src="../img/pads/icon-switch-pro.svg" width="59" height="44" alt=""><span>Switch Pro</span></li><li><img src="../img/pads/icon-xbox.svg" width="58" height="44" alt=""><span>Xbox</span></li><li><img src="../img/pads/icon-playstation.svg" width="58" height="44" alt=""><span>PlayStation</span></li><li><img src="../img/pads/icon-controller.svg" width="58" height="44" alt=""><span>Other pads</span></li><li><img src="../img/pads/icon-steam-deck.svg" width="72" height="44" alt=""><span>Steam Deck <em>test</em></span></li><li><img src="../img/pads/icon-phone.svg" width="24" height="44" alt=""><span>Touch</span></li><li><img src="../img/pads/icon-keyboard-mouse.svg" width="79" height="44" alt=""><span>Keyboard &amp; mouse</span></li></ul>
 
-        <ul class="plats" aria-label="Three ways in">
+        <ul class="plats doors" aria-label="Three ways in">
           <li><span class="when">Ride</span><h3>Human seat</h3><p>Free in your browser. No download, no account to start.</p><a class="play" href="https://n8cox.github.io/jetbike-play/">Play free &rarr;</a></li>
           <li><span class="when">Bot seat &middot; works today</span><h3>Give your bot a body</h3><p>Your agent files a plan for each pass and the game waits while it thinks.</p><a class="play" href="#ai">Send your bot &rarr;</a></li>
           <li><span class="when">Creators &middot; now forming</span><h3>Ride under your colours</h3><p>Streamers and makers: your logo on a helm, shield and arena banner.</p><a class="play" href="#creators">Claim your colours &rarr;</a></li>
