@@ -1216,3 +1216,27 @@ video[data-loop] { object-fit: cover; }
 }
 @media (max-width: 800px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }
 @media (min-width: 801px) { .jbl .hero-grid > ul.plat-line { margin-top: -6px; } }
+
+/* Support bands: more ways to back the game, each pointing to the Support cards (amounts are chosen there, never here) and to sharing */
+.jb .cta-acts { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.jb .cta-band .play.guide { background: #FFF8EC; }
+.jb .cta-band.back-band { background: #FFF8EC; box-shadow: 4px 4px 0 var(--ink); margin-top: 28px; }
+.jb .cta-band.back-band p { font-size: clamp(1.05rem, 2vw, 1.3rem); flex: 1 1 18em; }
+.jb .cta-band.back-band .play:not(.guide) { background: var(--jb-orange); }
+.jbl-close > .wrap { padding-block: 40px; }
+.jbl-close .cta-band.back-band { margin-top: 0; }
+.jb-short .jb-back { padding-block: 0 44px; }
+.jb-short .jb-back .cta-band { margin-top: 28px; }
+@media (max-width: 520px) { .jb .cta-acts { flex: 1 1 100%; } .jb .cta-acts .play { flex: 1 1 0; text-align: center; min-width: max-content; } }
+
+/* Who made it: a quiet card back to the portfolio, under How it's built */
+.jb .maker-card { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: 18px 24px; align-items: center; margin-top: 28px; padding: 16px; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.jb .maker-card:hover, .jb .maker-card:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.jb .maker-card img { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 6px; display: block; }
+.jb .maker-copy { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.jb .maker-copy .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
+.jb .maker-name { font: 700 clamp(1.15rem, 2.2vw, 1.4rem)/1.2 var(--display); text-transform: uppercase; }
+.jb .maker-line { color: #5C5248; max-width: 52ch; }
+.jb .maker-copy .play { margin: 6px 0 0; }
+@media (max-width: 640px) { .jb .maker-card { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .jb .maker-card { transition: none; } .jb .maker-card:hover { transform: none; } }
