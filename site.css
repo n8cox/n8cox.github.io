@@ -1226,7 +1226,7 @@ video[data-loop] { object-fit: cover; }
 .jbl-close > .wrap { padding-block: 40px; }
 .jbl-close .cta-band.back-band { margin-top: 0; }
 .jb-short .jb-back { padding-block: 0 44px; }
-.jb-short .jb-back .cta-band { margin-top: 28px; }
+.jb-short .jb-back .cta-band { margin-top: 0; }
 @media (max-width: 520px) { .jb .cta-acts { flex: 1 1 100%; } .jb .cta-acts .play { flex: 1 1 0; justify-content: center; text-align: center; min-width: max-content; } }
 
 /* Who made it: a quiet card back to the portfolio, under How it's built */
