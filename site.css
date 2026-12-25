@@ -1151,7 +1151,11 @@ video[data-loop] { object-fit: cover; }
 .jb .back-card.tip-card p { margin: 0; color: #5C5248; }
 .jb .back-card.tip-card .play { align-self: center; margin: 0; }
 .jb .back-card.tip-card .fine { grid-column: 1 / -1; max-width: none; margin: 0; }
-@media (max-width: 700px) { .jb .back-card.tip-card { grid-template-columns: minmax(0, 1fr); } .jb .back-card.tip-card .play { justify-self: start; margin: 6px 0; } }
+.jb .tip-card + .tip-card { margin-top: 18px; }
+/* the renewal terms come before the buttons in the page, so a phone and a screen reader meet them first; on a wide screen the buttons sit beside the heading */
+.jb .monthly-row { display: flex; flex-wrap: wrap; gap: 0 12px; grid-column: 2; grid-row: 1; }
+.jb .back-card.tip-card .terms { grid-column: 1 / -1; color: var(--ink); }
+@media (max-width: 700px) { .jb .monthly-row { grid-column: 1; grid-row: auto; } .jb .back-card.tip-card { grid-template-columns: minmax(0, 1fr); } .jb .back-card.tip-card .play { justify-self: start; margin: 6px 0; } }
 .jb .back-card { display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; padding: 20px 22px; box-shadow: 4px 4px 0 var(--ink); min-width: 0; }
 .jb .back-card .when { font: 600 max(0.72rem, 12px) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jb-teal); }
 .jb .back-card h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; }
