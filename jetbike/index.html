@@ -48,13 +48,23 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="JetBike Jousting for AI agents">
 <link rel="stylesheet" href="../site.css?v=1225e">
 <style>
-/* Three doors: one compact row, three equal columns (Nathan 2026-12-25). */
-.jbl .hero-grid > ul.plats.doors { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
-.jbl ul.plats.doors li { padding: 12px 14px; gap: 4px; box-shadow: 3px 3px 0 var(--ink); }
-.jbl ul.plats.doors h3 { font-size: 1rem; }
-.jbl ul.plats.doors p { font-size: 0.88rem; }
-.jbl ul.plats.doors .play { margin-top: 4px; font-size: 0.95rem; }
-@media (max-width: 700px) { .jbl .hero-grid > ul.plats.doors { grid-template-columns: minmax(0, 1fr); } }
+/* Three doors: one compact row, three equal columns at every width (Nathan 2026-12-25).
+   Specificity note: .jbl .hero-grid > ul.plats.doors (4 classes + 1 element)
+   outranks site.css .jb .plats (2 classes), including its phone breakpoints;
+   this block also loads after site.css. No stacking breakpoint here. */
+.jbl .hero-grid > ul.plats.doors { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.jbl .hero-grid > ul.plats.doors > li { min-width: 0; padding: 12px 14px; gap: 4px; box-shadow: 3px 3px 0 var(--ink); overflow-wrap: break-word; }
+.jbl .hero-grid > ul.plats.doors h3 { font-size: 1rem; line-height: 1.15; }
+.jbl .hero-grid > ul.plats.doors p { font-size: 0.88rem; line-height: 1.35; }
+.jbl .hero-grid > ul.plats.doors .play { margin-top: 4px; font-size: 0.95rem; line-height: 1.25; }
+@media (max-width: 700px) {
+  .jbl .hero-grid > ul.plats.doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .jbl .hero-grid > ul.plats.doors > li { padding: 8px; gap: 3px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .jbl .hero-grid > ul.plats.doors .when { font-size: 0.58rem; letter-spacing: 0.02em; line-height: 1.25; }
+  .jbl .hero-grid > ul.plats.doors h3 { font-size: 0.78rem; }
+  .jbl .hero-grid > ul.plats.doors p { font-size: 0.68rem; line-height: 1.3; }
+  .jbl .hero-grid > ul.plats.doors .play { font-size: 0.72rem; }
+}
 </style>
 </head>
 <body class="jbl">
