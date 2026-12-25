@@ -1227,7 +1227,7 @@ video[data-loop] { object-fit: cover; }
 .jbl-close .cta-band.back-band { margin-top: 0; }
 .jb-short .jb-back { padding-block: 0 44px; }
 .jb-short .jb-back .cta-band { margin-top: 28px; }
-@media (max-width: 520px) { .jb .cta-acts { flex: 1 1 100%; } .jb .cta-acts .play { flex: 1 1 0; text-align: center; min-width: max-content; } }
+@media (max-width: 520px) { .jb .cta-acts { flex: 1 1 100%; } .jb .cta-acts .play { flex: 1 1 0; justify-content: center; text-align: center; min-width: max-content; } }
 
 /* Who made it: a quiet card back to the portfolio, under How it's built */
 .jb .maker-card { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: 18px 24px; align-items: center; margin-top: 28px; padding: 16px; border: 3px solid var(--ink); border-radius: 10px; background: #FFF8EC; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
