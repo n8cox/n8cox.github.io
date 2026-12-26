@@ -59,6 +59,7 @@ const t0 = Date.now();
 for (;;) { await new Promise((r) => setTimeout(r, 50)); let ok = null; try { ok = await ev(`window.__vt ? ((() => { for (let i = 0; i < 6; i++) __vt.step(16.667); })(), !!(window.__jbj && __jbj.bout && __jbj.bout.player && __jbj.bout.rival && __jbj.bout.crowd)) : false`); } catch {}
   if (ok) break; if (Date.now() - t0 > 300000) { log("never ready"); process.exit(1); } }
 log("ready", ((Date.now() - t0) / 1000).toFixed(0), "s");
+const DEADLINE = Date.now() + +arg("--minutes", 60) * 60000;
 const [bike, name] = FOES[VS];
 // one bout in the page: built, ridden and measured; returns what it came to
 const RIDE = `(async ([bike, name, skill]) => {
@@ -98,12 +99,12 @@ const RIDE = `(async ([bike, name, skill]) => {
 })`;
 await ev(`(window.__simRide = ${RIDE}, 1)`);
 const out = [];
-for (let k = 0, tries = 0; k < N && tries < N + 5; tries++) {
+for (let k = 0, tries = 0; k < N && tries < N + 5 && Date.now() < DEADLINE; tries++) {
   const t1 = Date.now();
   let r; try { r = await ev(`window.__simRide(${JSON.stringify([bike, name, SKILL])})`); } catch (e) { log("err", String(e).slice(0, 200)); continue; }
   if (!r || !r.end) { log("skip", JSON.stringify(r).slice(0, 300)); continue; }
-  out.push(r); k++;
+  out.push(r); k++; console.log("SIMBOUT " + JSON.stringify({ vs: VS, seed: SEED, skill: SKILL, bout: r }));
   log(`${k}/${N} ${r.rival} ${r.end.points.join("-")} ${r.end.won ? "WIN" : r.end.draw ? "DRAW" : "LOSS"} unhorsed:${r.end.unhorsedBy || "-"} passes:${r.tel.map((p) => (p.hitP || "-") + "/" + (p.hitR || "-")).join(" ")} need:${r.tel.map((p) => p.reach ? p.reach.needY : "?").join(",")} (${((Date.now() - t1) / 1000).toFixed(0)}s)`);
 }
-console.log("SIMJSON " + JSON.stringify({ vs: VS, seed: SEED, skill: SKILL, bouts: out }));
+log("done", out.length);
 c.close(); process.exit(0);

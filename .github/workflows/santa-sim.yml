@@ -8,7 +8,7 @@ on:
 jobs:
   ride:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
@@ -23,4 +23,4 @@ jobs:
       - name: ride
         run: |
           CH=$(find "$HOME/chs" -type f -name chrome-headless-shell | head -1)
-          node tools/sim/santa_sim.mjs --chrome "$CH" --vs ${{ matrix.vs }} --n ${{ github.event_name == 'push' && 25 || 25 }} --seed ${{ matrix.shard }}${{ strategy.job-index }}7
+          node tools/sim/santa_sim.mjs --chrome "$CH" --vs ${{ matrix.vs }} --n 40 --minutes 50 --seed ${{ matrix.shard }}${{ strategy.job-index }}7
