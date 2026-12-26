@@ -99,7 +99,7 @@ const CLIPS = [
 // instant replay of it, played through to its end.
 const REEL = { out: "img/jb-ctl.mp4", poster: "img/jb-ctl-poster.webp", width: 1600, fps: 60, crf: 28, xf: 0.35, parts: [
   { shot: "wide-joust", at: "go", where: "joust", from: -2.0, to: 2.4 },
-  { shot: "wide-joust", at: "unhorse", where: "joust", from: -3.2, until: "replay-end", after: 0.5, poster: 3.95 },
+  { shot: "wide-joust", at: "unhorse", where: "joust", from: -3.2, until: "replay-end", after: 0.5, poster: 3.55 },
 ] };
 
 function framesFor(c) {
