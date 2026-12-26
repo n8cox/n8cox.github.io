@@ -178,8 +178,8 @@ for (const c of CLIPS) {
 
 // Stills: one frame of a shot, for a picture on the site rather than a clip (the last frame, once the scene has settled).
 const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 },
-  // (12-26) the Copperhead in its advert on the garage's arm, drawn at twice the size and cut close around the bike
-  { name: "copperhead-ad", shot: "wide-copperhead-ad2", out: "img/jb-copperhead.webp", crop: "1400:795:730:110", width: 960, height: 545 },
+  // (12-26) the Copperhead in its advert on the garage's arm, drawn at one and a half times the size and cut close around the bike
+  { name: "copperhead-ad", shot: "wide-copperhead-ad2", out: "img/jb-copperhead.webp", crop: "1050:596:548:84", width: 960, height: 545 },
   { name: "copperhead-lift", shot: "wide-copperhead-lift", out: "img/jb-copperhead-lift.webp", crop: "1902:1080", width: 960, height: 545 }];
 for (const c of STILLS) {
   if (!want(c.name) || JOIN) continue;

@@ -116,7 +116,7 @@ export const SHOTS = {
   "wide-copperhead-ad": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
     act: [{ at: 6000, js: "(__jbj.bikeAd('copperhead'), 'ad')" }, { at: 9000, js: "(document.getElementById('ui').style.visibility = 'hidden', 'hide')" }],
     rec: (s, k) => k.sinceReady > 10000, done: (s, t) => t > 15000 },
-  "wide-copperhead-ad2": { view: { ...WIDE, dpr: 2 }, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+  "wide-copperhead-ad2": { view: { ...WIDE, dpr: 1.5 }, hot: (s, k) => k.sinceReady > 9500, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
     act: [{ at: 6000, js: "(__jbj.bikeAd('copperhead'), 'ad')" }, { at: 9000, js: "(document.getElementById('ui').style.visibility = 'hidden', 'hide')" }],
     rec: (s, k) => k.sinceReady > 10000, done: (s, t) => t > 15000 },
   "wide-copperhead-joust": { view: WIDE, q: "capture&demo&q=high", save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] }, every: CHOREO, hot: bigHot,
