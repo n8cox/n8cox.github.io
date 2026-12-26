@@ -60,10 +60,11 @@ function windowOf(L, c) {
 const CLIPS = [
   { name: "contact", shot: "wide-joust", at: "unhorse", where: "joust", from: -2.6, to: 1.6, width: 1280, fps: 60, crf: 28,
     out: "img/jb-ctl-contact-loop.mp4", poster: "img/jb-ctl-contact-loop.webp" },
-  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 28,
+  // Infinite 8: the astronaut hard on a rival's tail into the clash, cut just before the blow (in this mode the blow can throw either rider)
+  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -5.4, to: -0.15, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
   // Journey: the rider up the Cauldron's flank and off the lip over the crater (capture.mjs logs the lip as a mark)
-  { name: "journey", shot: "wide-journey", at: "mark", v: "lip", from: -3.5, to: 2.5, width: 1120, fps: 60, crf: 28,
+  { name: "journey", shot: "wide-journey", at: "mark", v: "lip", from: -1.6, to: 4.6, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 2, to: 8 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
   { name: "phone-contact", shot: "phone-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 540, fps: 60, crf: 28,
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
