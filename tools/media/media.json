@@ -1,6 +1,6 @@
 {
  "captured": "2026-12-26",
- "build": "23bd88eaac515675",
+ "build": "d633e65049cb4efd",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -61,8 +61,8 @@
    "clip": "inf8",
    "file": "img/jb-ctl-inf8-loop.mp4",
    "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 1735643,
-   "seconds": 5.05,
+   "bytes": 1690684,
+   "seconds": 5.55,
    "demo": false,
    "captured": "2026-12-26"
   },
@@ -70,8 +70,8 @@
    "clip": "journey",
    "file": "img/jb-ctl-mode-loop.mp4",
    "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 1369478,
-   "seconds": 5.55,
+   "bytes": 1352370,
+   "seconds": 5.75,
    "demo": false,
    "captured": "2026-12-26"
   },
@@ -105,7 +105,7 @@
   "copperhead": {
    "clip": "copperhead",
    "file": "img/jb-copperhead.webp",
-   "bytes": 78930,
+   "bytes": 113156,
    "still": true,
    "captured": "2026-12-26"
   }
