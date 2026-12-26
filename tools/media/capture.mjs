@@ -77,11 +77,11 @@ export const SHOTS = {
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   // THE COPPERHEAD, on the garage lift (12-24, Nathan: nothing on the site that needs a manual update): the still in "Built in public"
   // and the "Now with friends" pop-up. The game's own ?bike= puts it on the lift; the menus are hidden so the picture is the bike.
-  "wide-copperhead": { view: WIDE, q: "capture&q=high&bike=copperhead", fps: 30,
-    // the bike's own ad (main.ts bikeAd): the garage lifts the Copperhead high on its arm; every screen over the 3D is hidden
-    every: "for (const e of document.body.children) if (!e.querySelector('canvas') && e.tagName !== 'CANVAS') e.style.visibility = 'hidden';",
-    act: [{ at: 300, js: "window.__jbj && __jbj.bikeAd ? (__jbj.bikeAd('copperhead'), 'ad open') : 'no bikeAd'" }],
-    smallUntilReady: true, readyMs: 1500000, rec: (s, k) => k.sinceReady > 6000, done: (s, t) => t > 8000 },
+  "wide-copperhead": { view: WIDE, q: "capture&q=high&viewer=vanguard&chassis=copperhead", fps: 30,
+    // (12-26) the garage's ad pose came out an empty floor after the garage changed, so: the game's model viewer with the astronaut on the
+    // Copperhead, the viewer's stage, panels and the rest of the world hidden, on the game's own ink black, from a low three-quarter front
+    every: "document.querySelectorAll('.mv').forEach((e) => e.style.visibility = 'hidden'); const v = __jbj.viewer, T = __jbj.THREE; if (v && v.model) { const sc = __jbj.scene; sc.background = new T.Color('#0b0806'); sc.fog = null; for (const o of sc.children) o.visible = o === v.stage || o.isLight; for (const o of v.stage.children) o.visible = o === v.model || o.isLight; v.controls.autoRotate = false; const t = v.center, d = new T.Vector3(-0.85, 0.16, -0.7).normalize(); v.camera.position.copy(t).addScaledVector(d, 3.6); v.controls.target.copy(t); v.camera.lookAt(t); v.controls.update(); }",
+    rec: (s, k) => k.sinceReady > 6000, done: (s, t) => t > 7000 },
   // the portfolio's other live demos: plain pages, recorded the same frame-exact way, each driven through the moments
   // that show what it does. mark: an expression read every frame; each change is logged so the cut can find the beat.
   "rva": { view: { w: 1024, h: 640, dpr: 2, mobile: false, touch: false, pad: false }, page: true, url: "https://n8cox.github.io/rva-demo/", fps: 30, mark: "window.__demo && __demo.state().beat",
