@@ -76,6 +76,9 @@ export const SHOTS = {
   // THE CUP FINAL, recorded: drawn full size from Santa's face-off to the end of the game's replay of the blow that unseats him (the bout before it is the demo's own)
   "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // three takes at once (12-26: the first wide take missed every pass; the game's own dice decide each one), the best is kept
+  // (12-26) every wide take with the controller view missed every pass, while the touch view hit: the same wide frame with touch controls (t), with a mouse (m), and the controller again (p)
+  ...Object.fromEntries([["t", { ...WIDE, mobile: true, touch: true, pad: false }], ["m", { ...WIDE, mobile: false, touch: false, pad: false }], ["p", WIDE]].map(([x, view]) => [`santa-final-wide-${x}`,
+    { view, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   ...Object.fromEntries(["a", "b", "c"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // THE THREE HELD PICTURES, RETAKEN (12-26, Nathan: "Yes, queue them"). The astronaut set throughout.
