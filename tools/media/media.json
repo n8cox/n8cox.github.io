@@ -1,6 +1,6 @@
 {
- "captured": "2026-12-19",
- "build": "007a04b0b9a8f136",
+ "captured": "2026-12-26",
+ "build": "ae43d92dbcf8b2e0",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -34,19 +34,19 @@
    "clip": "phone-contact",
    "file": "img/jb-contact-loop.mp4",
    "poster": "img/jb-contact-loop.webp",
-   "bytes": 1627085,
+   "bytes": 1454795,
    "seconds": 4.15,
    "demo": false,
-   "captured": "2026-12-19"
+   "captured": "2026-12-26"
   },
   "reel": {
    "clip": "reel",
    "file": "img/jb-ctl.mp4",
    "poster": "img/jb-ctl-poster.webp",
-   "bytes": 22171944,
-   "seconds": 17.2,
+   "bytes": 14671312,
+   "seconds": 16.8,
    "cuts": 2,
-   "captured": "2026-12-19"
+   "captured": "2026-12-26"
   },
   "rva": {
    "clip": "rva",
@@ -61,46 +61,46 @@
    "clip": "inf8",
    "file": "img/jb-ctl-inf8-loop.mp4",
    "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 1925841,
+   "bytes": 1883385,
    "seconds": 5.55,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-26"
   },
   "journey": {
    "clip": "journey",
    "file": "img/jb-ctl-mode-loop.mp4",
    "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 1353933,
+   "bytes": 1213674,
    "seconds": 5.55,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-26"
   },
   "contact": {
    "clip": "contact",
    "file": "img/jb-ctl-contact-loop.mp4",
    "poster": "img/jb-ctl-contact-loop.webp",
-   "bytes": 3080218,
+   "bytes": 2409198,
    "seconds": 3.75,
    "demo": false,
-   "captured": "2026-12-19"
+   "captured": "2026-12-26"
   },
   "ipad": {
    "clip": "ipad",
    "file": "img/jb-ipad-loop.mp4",
    "poster": "img/jb-ipad-loop.webp",
-   "bytes": 2362805,
+   "bytes": 2064403,
    "seconds": 4.15,
    "demo": false,
-   "captured": "2026-12-19"
+   "captured": "2026-12-26"
   },
   "iphone": {
    "clip": "iphone",
    "file": "img/jb-iphone-loop.mp4",
    "poster": "img/jb-iphone-loop.webp",
-   "bytes": 1459699,
+   "bytes": 1555485,
    "seconds": 4.15,
    "demo": false,
-   "captured": "2026-12-18"
+   "captured": "2026-12-26"
   },
   "copperhead": {
    "clip": "copperhead",
@@ -110,5 +110,5 @@
    "captured": "2026-12-24"
   }
  },
- "models": "f37d2d75ecbadc7c"
+ "models": "681b5c4a5256c24a"
 }
