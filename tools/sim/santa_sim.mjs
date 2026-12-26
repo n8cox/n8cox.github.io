@@ -69,7 +69,9 @@ const RIDE = `(async ([bike, name, skill]) => {
   if (!window.__simDemoGone) { try { d.dispose(); } catch (e) {} window.__simDemoGone = 1; }
   const b = new Bout(scene, cam, crowd, sun, "vanguard", bike, name, skill);
   let end = null; b.onEnd = (r) => { end = r; };
-  await b.start();
+  // a real yield (the page's timers are virtual: they fire only when stepped); the models load while the clock is stepped
+  const y = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
+  { let ok = false, bad = null; b.start().then(() => { ok = true; }, (e) => { bad = e; }); const w0 = Date.now(); while (!ok && !bad && Date.now() - w0 < 120000) { __vt.step(16.667); await y(); } if (!ok) return { err: "start: " + (bad ? String(bad).slice(0, 200) : "timed out") }; }
   const P = b.player, I = b.input, LIM = 1.2, COUCH_IDEAL = 0.25 + 1.05 * 1.3, BOOST_IDEAL = 0.25 + 2 * 1.05 * 1.3;
   const mark = (x, y) => { const sx = P.aim.x, sy = P.aim.y; P.aim.set(x, y); const t = P.tip().sub(P.root.position); P.aim.set(sx, sy); return [P.x + t.x, t.y]; };
   const solve = (tx, ty, ax, ay, lim) => { const e = 0.1; for (let i = 0; i < 6; i++) { const f = ay > 0.5 ? -e : e, [x0, y0] = mark(ax, ay), [x1, y1] = mark(ax + e, ay), [x2, y2] = mark(ax, ay + f);
@@ -90,7 +92,7 @@ const RIDE = `(async ([bike, name, skill]) => {
     else if (b.phase !== "CHARGE") { I.aimTouched = false; I.aim.set(-0.2, 0); }
     b.burnSlow = 1; b.aimHelp = 0; b.homeK = b.roadK = 1;
     b.update(1 / 60, T); T += 1 / 60;
-    if (f % 900 === 899) await new Promise((r) => setTimeout(r, 0));
+    if (f % 900 === 899) await y();
   }
   const tel = (b.tel || []).map((q) => ({ pass: q.pass, couch: q.couch, boost: q.boost, hitP: q.hitP, hitR: q.hitR, ptsP: q.ptsP, ptsR: q.ptsR, aimErr: q.aimErr, rivalDodged: q.rivalDodged, intent: q.intent, unh: q.unhorsed, blows: (q.blows || []).map((w) => ({ by: w.by, zone: w.zone })), reach: reach[q.pass] || null }));
   const out = { rival: b.rivalName, size: { seatY: +(b.rival.seatY || 0).toFixed(3) }, end: end && { won: end.won, draw: end.draw, unhorsedBy: end.unhorsedBy, points: end.points, passes: end.passes, decidedBy: end.decidedBy, armour: end.armour }, phase: b.phase, secs: +T.toFixed(1), tel, err: reach.err };
@@ -107,4 +109,4 @@ for (let k = 0, tries = 0; k < N && tries < N + 5 && Date.now() < DEADLINE; trie
   log(`${k}/${N} ${r.rival} ${r.end.points.join("-")} ${r.end.won ? "WIN" : r.end.draw ? "DRAW" : "LOSS"} unhorsed:${r.end.unhorsedBy || "-"} passes:${r.tel.map((p) => (p.hitP || "-") + "/" + (p.hitR || "-")).join(" ")} need:${r.tel.map((p) => p.reach ? p.reach.needY : "?").join(",")} (${((Date.now() - t1) / 1000).toFixed(0)}s)`);
 }
 log("done", out.length);
-c.close(); process.exit(0);
+c.close(); process.exit(out.length ? 0 : 1);
