@@ -1,6 +1,6 @@
 {
  "captured": "2026-12-26",
- "build": "ae43d92dbcf8b2e0",
+ "build": "23e92b05fd81f1ac",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -34,7 +34,7 @@
    "clip": "phone-contact",
    "file": "img/jb-contact-loop.mp4",
    "poster": "img/jb-contact-loop.webp",
-   "bytes": 1454795,
+   "bytes": 1344533,
    "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-26"
@@ -43,8 +43,8 @@
    "clip": "reel",
    "file": "img/jb-ctl.mp4",
    "poster": "img/jb-ctl-poster.webp",
-   "bytes": 14671312,
-   "seconds": 16.8,
+   "bytes": 18727370,
+   "seconds": 18.4,
    "cuts": 2,
    "captured": "2026-12-26"
   },
@@ -61,8 +61,8 @@
    "clip": "inf8",
    "file": "img/jb-ctl-inf8-loop.mp4",
    "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 1883385,
-   "seconds": 5.55,
+   "bytes": 1735643,
+   "seconds": 5.05,
    "demo": false,
    "captured": "2026-12-26"
   },
@@ -70,7 +70,7 @@
    "clip": "journey",
    "file": "img/jb-ctl-mode-loop.mp4",
    "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 1213674,
+   "bytes": 1369478,
    "seconds": 5.55,
    "demo": false,
    "captured": "2026-12-26"
@@ -79,7 +79,7 @@
    "clip": "contact",
    "file": "img/jb-ctl-contact-loop.mp4",
    "poster": "img/jb-ctl-contact-loop.webp",
-   "bytes": 2409198,
+   "bytes": 2733786,
    "seconds": 3.75,
    "demo": false,
    "captured": "2026-12-26"
@@ -88,7 +88,7 @@
    "clip": "ipad",
    "file": "img/jb-ipad-loop.mp4",
    "poster": "img/jb-ipad-loop.webp",
-   "bytes": 2064403,
+   "bytes": 2136766,
    "seconds": 4.15,
    "demo": false,
    "captured": "2026-12-26"
@@ -97,17 +97,17 @@
    "clip": "iphone",
    "file": "img/jb-iphone-loop.mp4",
    "poster": "img/jb-iphone-loop.webp",
-   "bytes": 1555485,
-   "seconds": 4.15,
+   "bytes": 1178498,
+   "seconds": 2.55,
    "demo": false,
    "captured": "2026-12-26"
   },
   "copperhead": {
    "clip": "copperhead",
    "file": "img/jb-copperhead.webp",
-   "bytes": 80108,
+   "bytes": 78930,
    "still": true,
-   "captured": "2026-12-24"
+   "captured": "2026-12-26"
   }
  },
  "models": "681b5c4a5256c24a"
