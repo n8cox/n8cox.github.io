@@ -1,1 +1,1 @@
-phone-garage2,wide-inf8b,wide-copperhead-garage,wide-copperhead-joust
+phone-garage2,ipad-garage,land-garage,wide-copperhead-lift,wide-copperhead-ad

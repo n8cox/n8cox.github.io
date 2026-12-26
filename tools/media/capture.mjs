@@ -80,7 +80,20 @@ export const SHOTS = {
   "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // THE THREE HELD PICTURES, RETAKEN (12-26, Nathan: "Yes, queue them"). The astronaut set throughout.
   // the garage on an upright phone: KESS's rocket bike on its arm, then up on the lift, a better engine tried on and bought, and fitted
-  "phone-garage2": { view: PHONE, q: "capture&q=high", fps: 30, smallUntilReady: true, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT) },
+  "phone-garage2": { view: PHONE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
+    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
+      { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
+      { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
+    mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
+  // the same on an upright iPad and a phone on its side, where the long rocket bike fits the frame
+  "ipad-garage": { view: IPAD, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
+    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
+      { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
+      { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
+    mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
+  "land-garage": { view: { w: 844, h: 390, dpr: 2, mobile: true, touch: true, pad: false }, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
     act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
       { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
       { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
@@ -93,6 +106,13 @@ export const SHOTS = {
   // the Copperhead: KESS in the astronaut set on it, in the garage with the screen's buttons hidden, and on the lists in a joust
   "wide-copperhead-garage": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] },
     every: "{ const u = document.getElementById('ui'); if (u) u.style.visibility = 'hidden'; }", rec: (s, k) => k.sinceReady > 7000, done: (s, t) => t > 13000 },
+  // the Copperhead up on the lift, and in its own advert on the arm (the screen's buttons hidden)
+  "wide-copperhead-lift": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] },
+    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" }], every: "{ const u = document.getElementById('ui'); if (u && window.__vt && __vt.now > 0) u.style.visibility = document.querySelector('.gr-sheet') ? 'hidden' : u.style.visibility; }",
+    rec: (s, k) => k.sinceReady > 9000, done: (s, t) => t > 15000 },
+  "wide-copperhead-ad": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    act: [{ at: 6000, js: "(__jbj.bikeAd('copperhead'), 'ad')" }, { at: 9000, js: "(document.getElementById('ui').style.visibility = 'hidden', 'hide')" }],
+    rec: (s, k) => k.sinceReady > 10000, done: (s, t) => t > 15000 },
   "wide-copperhead-joust": { view: WIDE, q: "capture&demo&q=high", save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] }, every: CHOREO, hot: bigHot,
     rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 150000 },
   "probe-santa":  { view: WIDE, ...CUP, every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 9000) || (s.phase === "OVER") || t > 200000 },
