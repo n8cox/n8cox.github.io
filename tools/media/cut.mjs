@@ -78,6 +78,17 @@ const CLIPS = [
     out: "img/jb-iphone-loop.mp4", poster: "img/jb-iphone-loop.webp" },
   { name: "ipad", shot: "ipad-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 720, fps: 60, crf: 28,
     out: "img/jb-ipad-loop.mp4", poster: "img/jb-ipad-loop.webp" },
+  // (12-26 retakes) the garage on an upright phone, the astronaut's rocket bike: the garage with the bike on its arm, up on the lift, the Paper Hornet
+  // engine tried on, then bought and fitted (each part found by the capture's own steps: the lift, the try-on, the buy)
+  { name: "garage2", shot: "phone-garage2", width: 540, fps: 30, crf: 27, xf: 0.35, parts: [
+      { at: "act", pick: 0, from: -3.0, to: 1.8 }, { at: "act", pick: 1, from: -0.3, to: 3.0 }, { at: "act", pick: 2, from: -0.3, to: 3.4 } ],
+    out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
+  { name: "garage-ipad", shot: "ipad-garage", width: 720, fps: 30, crf: 27, xf: 0.35, parts: [
+      { at: "act", pick: 0, from: -3.0, to: 1.8 }, { at: "act", pick: 1, from: -0.3, to: 3.0 }, { at: "act", pick: 2, from: -0.3, to: 3.4 } ],
+    out: "img/jb-garage-ipad-loop.mp4", poster: "img/jb-garage-ipad-loop.webp" },
+  // Infinite 8: the run-in to the astronaut's own blow that knocks a rival off (capture.mjs marks his count of riders knocked off)
+  { name: "inf8b", shot: "wide-inf8b", at: "mark", v: "1|up", from: -4.8, to: 1.4, width: 1120, fps: 60, crf: 28,
+    out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
   // Supply Chain: a montage of its turning points, each found by the story beat the page reports (mark)
   { name: "rva", shot: "rva", width: 1440, fps: 30, crf: 26, demo: true, xf: 0.4, parts: [
       { at: "mark", v: "2", from: -0.2, to: 3.4 },    // fire at the copper supplier: the link dies, risk goes red
@@ -166,7 +177,10 @@ for (const c of CLIPS) {
 }
 
 // Stills: one frame of a shot, for a picture on the site rather than a clip (the last frame, once the scene has settled).
-const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 }];
+const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 },
+  // (12-26) the Copperhead in its advert on the garage's arm, drawn at twice the size and cut close around the bike
+  { name: "copperhead-ad", shot: "wide-copperhead-ad2", out: "img/jb-copperhead.webp", crop: "1400:795:730:110", width: 960, height: 545 },
+  { name: "copperhead-lift", shot: "wide-copperhead-lift", out: "img/jb-copperhead-lift.webp", crop: "1902:1080", width: 960, height: 545 }];
 for (const c of STILLS) {
   if (!want(c.name) || JOIN) continue;
   const L = shot(c.shot); if (!L || !L.states?.length) continue;

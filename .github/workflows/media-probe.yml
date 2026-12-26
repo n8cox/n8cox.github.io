@@ -40,6 +40,7 @@ jobs:
             ffmpeg -v error -y -framerate "$fps" -i "$f/%06d.jpg" -vf "scale=-2:540" -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p "$o/all.mp4"
             # every frame's game time, so a sheet tile can be found: tile k of sheet m is second (m-1)*24 + k/2 of the recording
           fi
+          node tools/media/cut.mjs --frames "$RUNNER_TEMP/f" --site "$o" --report "$o/cut.json" || true
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           find "$o" -size +90M -delete
           git add "$o" && git commit -qm "probe: $s" && for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 7)); done
