@@ -45,6 +45,9 @@ const IPAD = { w: 820, h: 1180, dpr: 1.5, mobile: true, touch: true, pad: false 
 // rider's hand is a fixed point (main.ts), so in the pure game its lance went wide every pass. This hand tracks the
 // rival's helm instead, the way a player's thumb does: the game's own solver turns the helm's position into the aim.
 const HELM = "const b = window.__jbj && __jbj.bout; if (b && b.input && b.input.aim && !b.input.aim.__helm) { const a = b.input.aim, s0 = a.set.bind(a); a.__helm = 1; a.set = (x, y) => { s0(x, y); try { if (b.phase === 'CHARGE' && b.input.aimTouched) { const o = b.rival, c = b.zoneAt(o, 'helm', o.lean), r = b.solveAim(b.player, c.x, c.y, b.player.aim.x, b.player.aim.y); a.x = r[0]; a.y = r[1]; } } catch (e) {} return a; }; }";
+// THE CHOREOGRAPHY (12-26, Nathan: "like the riders are actually playing the game"): the rival rides his line and doesn't dodge late, and he goes for
+// the body, not the head, so the pass is lined up and it's the player's helm blow that unseats him. Everything still moves by the game's own physics.
+const CHOREO = HELM + "; if (b && b.phase === 'CHARGE') { if (b.rival) b.rival.dodgeAt = 0; if (b.intent) b.intent.zone = 'torso'; }";
 const bigHot = (s, k) => joustHot(s, k) || !!s.unh || !!s.rp;
 const afterReplay = (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 1500) || (k.unhAt && !k.rpAt && k.now - k.unhAt > 9000) || t > 360000;
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
@@ -56,8 +59,8 @@ const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase()
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
 export const SHOTS = {
   // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
-    "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
-  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: HELM, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
+    "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
+  "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   // JOURNEY'S BIG MOMENT (12-26): the Cauldron. The game's own ?jz starts the ride near the end of the road, the rider climbs the volcano's flank
   // and takes the jump over the crater. Drawn full size only on the flank and in the air; mark logs where the rider is so the cut finds the lip.
@@ -65,12 +68,12 @@ export const SHOTS = {
     mark: "(() => { const p = __jbj.mode && __jbj.mode.player && __jbj.mode.player.pos; return p ? (p.y > 160 ? 'lip' : p.y > 100 ? 'flank' : 'plain') : null; })()",
     hot: (s) => s.mark === "flank" || s.mark === "lip", rec: (s) => !!s.mode && (s.mark === "flank" || s.mark === "lip"),
     done: (s, t, k) => (s.mark === "lip" && (k.lipAt ??= k.now), (k.lipAt && k.now - k.lipAt > 6000) || t > 240000) },
-  "phone-joust":  { view: PHONE, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200), rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
+  "phone-joust":  { view: PHONE, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200), rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the same bout on real device shapes: the launch on an iPhone, a blow landing on an iPad
-  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", every: HELM, hot: (s, k) => (!k.unhAt && (s.phase === "READY" || (k.goAt && k.now - k.goAt < 4200) || (s.phase === "CHARGE" && (s.tti ?? 99) < 3.6))) || (k.unhAt && k.now - k.unhAt < 2200),
+  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => (!k.unhAt && (s.phase === "READY" || (k.goAt && k.now - k.goAt < 4200) || (s.phase === "CHARGE" && (s.tti ?? 99) < 3.6))) || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
-  "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: HELM, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
+  "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   // THE COPPERHEAD, on the garage lift (12-24, Nathan: nothing on the site that needs a manual update): the still in "Built in public"
   // and the "Now with friends" pop-up. The game's own ?bike= puts it on the lift; the menus are hidden so the picture is the bike.
