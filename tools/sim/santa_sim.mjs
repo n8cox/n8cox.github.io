@@ -38,7 +38,7 @@ const SHIM = `(() => { if (window.__vt) return;
   try { localStorage.setItem("jbj.save.v1", ${JSON.stringify(JSON.stringify(SAVE))}); localStorage.setItem("jbj.demo", "1"); } catch (e) {}
 })();`;
 async function launch() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sim-")), proc = spawn(CHROME, ["--headless", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--mute-audio", "--no-first-run",
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sim-")), proc = spawn(CHROME, ["--headless", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--mute-audio", "--no-first-run",
     "--disable-background-timer-throttling", "--disable-renderer-backgrounding", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const url = await new Promise((res, rej) => { let buf = ""; const t = setTimeout(() => rej(new Error("chrome: " + buf.slice(-400))), 30000);
     proc.stderr.on("data", (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } }); });
