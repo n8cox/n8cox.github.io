@@ -9,8 +9,11 @@ const IN = path.resolve(opt("--in", "got")), OUT = path.resolve(opt("--out", "ou
 const ff = (a) => spawnSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio: "inherit" }).status === 0;
 const find = (n) => { for (const d of [IN, path.join(IN, "img")]) { const p = path.join(d, n); if (fs.existsSync(p)) return p; } return null; };
 const X = 0.4;
-for (const [shot, tag, W] of [["santa-final-wide", "", 1920], ["santa-final-vert", "vert-", 1080]]) {
+const tagOf = (n) => (n === "santa-final-wide" ? "" : n === "santa-final-vert" ? "vert-" : n.slice("santa-final-".length) + "-");
+const LOGS = [IN, path.join(IN, "img")].filter((d) => fs.existsSync(d)).flatMap((d) => fs.readdirSync(d)).filter((f) => /^log-santa-final-.*\.json$/.test(f)).map((f) => f.slice(4, -5));
+for (const shot of [...new Set(LOGS)]) { const tag = tagOf(shot), vert = /vert/.test(shot);
   const lf = find(`log-${shot}.json`), film = find(`santa-${tag}film.mp4`); if (!lf || !film) { console.log(shot, "missing", !!lf, !!film); continue; }
+  if (!JSON.parse(fs.readFileSync(lf, "utf8")).events.some((e) => e.kind === "unhorse")) { console.log(shot, "never unseated him: left out"); continue; }
   const L = JSON.parse(fs.readFileSync(lf, "utf8")), S = L.states, E = L.events, fps = L.fps, gap = 1.5 * 1000 / fps;
   // the same parts santa_cut.mjs made, and how long each ran
   const idx = (t) => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m].t < t) lo = m + 1; else hi = m; } return lo; };
@@ -35,7 +38,7 @@ for (const [shot, tag, W] of [["santa-final-wide", "", 1920], ["santa-final-vert
   ch.push(`[${acc}]fade=t=in:st=0:d=0.35,fade=t=out:st=${(t - 0.6).toFixed(3)}:d=0.6,format=yuv420p[v]`);
   const master = path.join(OUT, `santa-${tag}film-master.mp4`), web = path.join(OUT, `santa-${tag}film.mp4`), poster = path.join(OUT, `santa-${tag}film-poster.jpg`);
   ff([...args, "-filter_complex", ch.join(";"), "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", master]);
-  ff(["-i", master, "-an", "-vf", `scale=${tag ? 1080 : 1920}:-2:flags=lanczos`, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", tag ? "9M" : "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", String(fps * 2), "-movflags", "+faststart", web]);
+  ff(["-i", master, "-an", "-vf", `scale=${vert ? 1080 : 1920}:-2:flags=lanczos`, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", vert ? "9M" : "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", String(fps * 2), "-movflags", "+faststart", web]);
   // the poster: the frame the big hit lands, in the film's own time
   const hitIn = t - (segs[segs.length - 1].d - (2.8 - X));
   ff(["-ss", hitIn.toFixed(3), "-i", master, "-frames:v", "1", "-q:v", "2", poster]);

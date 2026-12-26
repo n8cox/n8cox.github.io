@@ -62,6 +62,9 @@ const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('but
 // the cup, played by the game's own tourney rules (tourney.ts, bundled for node) to the final with KESS through every round. The game then
 // rides it as it would for anyone: the bracket's JOUST SANTA BOT, his face-off, the lists dressed for Christmas, the launch, the pass, the replay.
 // KESS wears the astronaut set: nothing bought, every part the base one the game draws when nothing is worn.
+// a take is over once the replay has played, or once it can no longer be the one: two passes missed, or the joust over without an unseating
+const cupDone = (s, t, k) => { if (s.telN && s.telN !== k.lastTel) { k.lastTel = s.telN; if (!s.tel?.hitP) k.missed = (k.missed || 0) + 1; }
+  return afterReplay(s, t, k) || (k.missed || 0) >= 2 || (k.overAt && !k.unhAt && k.now - k.overAt > 2500); };
 const SANTA_FINAL = JSON.parse(fs.readFileSync(new URL("./santa-final.json", import.meta.url), "utf8"));
 const BASE_KIT = Object.fromEntries(["engine", "thruster", "plating", "bars", "helm", "cuirass", "lance"].map((s) => [s, `${s}_1`]));
 const CUP = { q: "capture&demo&q=high&santa", human: true, save: { bike: "vanguard", equipped: BASE_KIT }, ls: { "jbj.tourney.holidays.v1": JSON.stringify(SANTA_FINAL), "jbj.tourney.on": "holidays" },
@@ -71,8 +74,10 @@ export const SHOTS = {
   // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
     "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
   // THE CUP FINAL, recorded: drawn full size from Santa's face-off to the end of the game's replay of the blow that unseats him (the bout before it is the demo's own)
-  "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: afterReplay },
-  "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: afterReplay },
+  "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
+  // three takes at once (12-26: the first wide take missed every pass; the game's own dice decide each one), the best is kept
+  ...Object.fromEntries(["a", "b", "c"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
+  "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   "probe-santa":  { view: WIDE, ...CUP, every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 9000) || (s.phase === "OVER") || t > 200000 },
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },

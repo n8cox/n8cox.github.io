@@ -13,7 +13,9 @@ const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio
 const made = [];
 const IMG = path.join(SITE, "img"); fs.mkdirSync(IMG, { recursive: true });
 
-for (const [shot, tag, W] of [["santa-final-wide", "", 1920], ["santa-final-vert", "vert-", 1080]]) {
+const tagOf = (n) => (n === "santa-final-wide" ? "" : n === "santa-final-vert" ? "vert-" : n.slice("santa-final-".length) + "-");
+const SHOTS = fs.existsSync(FR) ? fs.readdirSync(FR).filter((n) => /^santa-final-/.test(n)).map((n) => [n, tagOf(n), /vert/.test(n) ? 1080 : 1920]) : [];
+for (const [shot, tag0, W] of SHOTS) { const tag = tag0, vert = /vert/.test(shot);
   const f = path.join(FR, shot, "log.json"); if (!fs.existsSync(f)) continue;
   const L = JSON.parse(fs.readFileSync(f, "utf8")), S = L.states, fps = L.fps;
   if (!S?.length) { log(shot, "no frames"); continue; }
@@ -51,9 +53,9 @@ for (const [shot, tag, W] of [["santa-final-wide", "", 1920], ["santa-final-vert
   fs.rmSync(tmp, { recursive: true, force: true });
   // the big hit as a loop (MP4) and as a GIF
   { const w = win(hit.t, -2.4, 1.6); if (w) { const i0 = idx(w[0]), i1 = idx(w[1]);
-      loop({ in: path.join(FR, shot, "%06d.jpg"), rate: fps, startNumber: S[i0].i ?? i0, dur: (i1 - i0) / fps, speed: 1, fade: 0.4, width: tag ? 720 : 1280, fps: 60, crf: 22,
+      loop({ in: path.join(FR, shot, "%06d.jpg"), rate: fps, startNumber: S[i0].i ?? i0, dur: (i1 - i0) / fps, speed: 1, fade: 0.4, width: vert ? 720 : 1280, fps: 60, crf: 22,
         out: path.join(IMG, `santa-${tag}hit-loop.mp4`), poster: path.join(IMG, `santa-${tag}hit-loop.webp`) }); made.push({ file: `santa-${tag}hit-loop.mp4` }); } }
-  { const w = win(hit.t, -1.7, 1.3); if (w) { const i0 = idx(w[0]), i1 = idx(w[1]), gw = tag ? 480 : 800, out = path.join(IMG, `santa-${tag}hit.gif`);
+  { const w = win(hit.t, -1.7, 1.3); if (w) { const i0 = idx(w[0]), i1 = idx(w[1]), gw = vert ? 480 : 800, out = path.join(IMG, `santa-${tag}hit.gif`);
       if (ff(["-framerate", String(fps), "-start_number", String(S[i0].i ?? i0), "-t", String((i1 - i0) / fps), "-i", path.join(FR, shot, "%06d.jpg"),
         "-vf", `fps=30,scale=${gw}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=192:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle`, "-loop", "0", out]))
         { made.push({ file: out }); log(shot, "gif", (fs.statSync(out).size / 1e6).toFixed(1), "MB"); } } }
@@ -67,6 +69,6 @@ for (const [shot, tag, W] of [["santa-final-wide", "", 1920], ["santa-final-vert
   { const pics = []; for (let k = 0; k < 24; k++) { const i = idx(hit.t - 1800 + k * 150); if (!pics.includes(i)) pics.push(i); }
     const list = path.join(FR, `.sheet-${tag}.txt`); fs.writeFileSync(list, pics.map((i) => `file '${file(i)}'\nduration 0.1`).join("\n") + "\n");
     const out = path.join(IMG, `santa-${tag}sheet.jpg`);
-    if (ff(["-f", "concat", "-safe", "0", "-i", list, "-vf", `scale=${tag ? 270 : 480}:-1,tile=${tag ? "8x3" : "6x4"}:padding=4`, "-frames:v", "1", "-q:v", "3", out])) made.push({ file: out }); }
+    if (ff(["-f", "concat", "-safe", "0", "-i", list, "-vf", `scale=${vert ? 270 : 480}:-1,tile=${vert ? "8x3" : "6x4"}:padding=4`, "-frames:v", "1", "-q:v", "3", out])) made.push({ file: out }); }
 }
 console.log(JSON.stringify({ santa: made.map((m) => path.basename(m.file)) }));
