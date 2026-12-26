@@ -110,6 +110,11 @@ export const SHOTS = {
   "wide-inf8b": { view: WIDE, q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
     mark: "(() => { const m = __jbj.mode; return m && m.player ? (m.youUnhorsed || 0) + '|' + (m.player.thrown ? 'down' : 'up') : null; })()",
     rec: (s) => !!s.mode, done: (s, t, k) => k.recFor > 75000 || t > 220000 },
+  // Infinite 8 plays the same every time (the mode is seeded): the first crossing is the mayhem, and it takes the astronaut and a rival off their bikes together.
+  // Drawn full size only for those seconds; mark again finds the moment he goes down
+  "wide-inf8c": { view: WIDE, q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    mark: "(() => { const m = __jbj.mode; return m && m.player ? (m.youUnhorsed || 0) + '|' + (m.player.thrown ? 'down' : 'up') : null; })()",
+    hot: (s, k) => !!s.mode && k.now >= 5000 && k.now <= 10400, rec: (s, k) => !!s.mode && k.now >= 5600 && k.now <= 10300, done: (s, t, k) => k.now > 10400 },
   // the Copperhead: KESS in the astronaut set on it, in the garage with the screen's buttons hidden, and on the lists in a joust
   "wide-copperhead-garage": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] },
     every: "{ const u = document.getElementById('ui'); if (u) u.style.visibility = 'hidden'; }", rec: (s, k) => k.sinceReady > 7000, done: (s, t) => t > 13000 },

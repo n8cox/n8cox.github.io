@@ -89,6 +89,8 @@ const CLIPS = [
   // Infinite 8: the run-in to the astronaut's own blow that knocks a rival off (capture.mjs marks his count of riders knocked off)
   { name: "inf8b", shot: "wide-inf8b", at: "mark", v: "1|up", from: -4.8, to: 1.4, width: 1120, fps: 60, crf: 28,
     out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
+  { name: "inf8c", shot: "wide-inf8c", at: "mark", v: "0|down", from: -2.4, to: 1.5, width: 1120, fps: 60, crf: 28,
+    out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
   // Supply Chain: a montage of its turning points, each found by the story beat the page reports (mark)
   { name: "rva", shot: "rva", width: 1440, fps: 30, crf: 26, demo: true, xf: 0.4, parts: [
       { at: "mark", v: "2", from: -0.2, to: 3.4 },    // fire at the copper supplier: the link dies, risk goes red
