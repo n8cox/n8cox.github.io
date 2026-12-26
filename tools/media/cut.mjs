@@ -62,14 +62,17 @@ const CLIPS = [
     out: "img/jb-ctl-contact-loop.mp4", poster: "img/jb-ctl-contact-loop.webp" },
   { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
-  { name: "journey", shot: "wide-journey", at: "blow", where: "journey", from: -3.5, to: 2.0, width: 1120, fps: 60, crf: 28,
-    fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
+  // Journey: the rider up the Cauldron's flank and off the lip over the crater (capture.mjs logs the lip as a mark)
+  { name: "journey", shot: "wide-journey", at: "mark", v: "lip", from: -3.5, to: 2.5, width: 1120, fps: 60, crf: 28,
+    fallback: { at: "start", from: 2, to: 8 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
   { name: "phone-contact", shot: "phone-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 540, fps: 60, crf: 28,
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
   { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.8, to: 9.8, width: 540, fps: 30, crf: 27,
     out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
   // the same bout on device shapes (the "How it's built" row): the launch on an iPhone, a blow landing on an iPad
-  { name: "iphone", shot: "iphone-joust", at: "go", where: "joust", from: -2.0, to: 2.6, width: 540, fps: 60, crf: 28,
+  { name: "iphone", shot: "iphone-joust", width: 540, fps: 60, crf: 28, xf: 0.3, parts: [
+      { at: "go", where: "joust", from: -1.4, to: 1.6 },          // the launch, boost held through GO
+      { at: "unhorse", where: "joust", from: -2.2, to: 1.4 } ],   // the run-in, the helm blow, the rival thrown
     out: "img/jb-iphone-loop.mp4", poster: "img/jb-iphone-loop.webp" },
   { name: "ipad", shot: "ipad-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 720, fps: 60, crf: 28,
     out: "img/jb-ipad-loop.mp4", poster: "img/jb-ipad-loop.webp" },
