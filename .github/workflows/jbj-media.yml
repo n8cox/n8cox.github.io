@@ -49,7 +49,8 @@ jobs:
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
           echo "models=$models" >> "$GITHUB_OUTPUT"
           shots='${{ inputs.shots }}'
-          [ -z "$shots" ] && shots="wide-joust,wide-inf8,wide-journey,phone-joust,phone-garage,iphone-joust,ipad-joust"
+          # (12-26) Infinite 8 and the garage are held out until their shots pass the side-by-side check against the clips on the site
+          [ -z "$shots" ] && shots="wide-joust,wide-journey,phone-joust,iphone-joust,ipad-joust"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
           echo "recapture: $go"
