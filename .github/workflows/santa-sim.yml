@@ -1,0 +1,26 @@
+# TEMPORARY (12-26): simulated jousts, the astronaut against Santa Bot and the regular riders, on the live build. Never merged.
+name: santa-sim
+on:
+  push:
+    branches: [claude/project-thread-xsu8e2]
+    paths: [tools/sim/**, .github/workflows/santa-sim.yml]
+  workflow_dispatch:
+jobs:
+  ride:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        vs: [santa, VANCE, MIRA, RONIN]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: chrome-headless-shell
+        run: npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/chs" | tee chs.txt
+      - name: ride
+        run: |
+          CH=$(find "$HOME/chs" -type f -name chrome-headless-shell | head -1)
+          node tools/sim/santa_sim.mjs --chrome "$CH" --vs ${{ matrix.vs }} --n ${{ github.event_name == 'push' && 25 || 25 }} --seed ${{ matrix.shard }}${{ strategy.job-index }}7
