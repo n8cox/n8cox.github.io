@@ -74,7 +74,7 @@ const CLIPS = [
   // the same bout on device shapes (the "How it's built" row): the launch on an iPhone, a blow landing on an iPad
   { name: "iphone", shot: "iphone-joust", width: 540, fps: 60, crf: 28, xf: 0.3, parts: [
       { at: "go", where: "joust", from: -1.4, to: 1.6 },          // the launch, boost held through GO
-      { at: "unhorse", where: "joust", from: -2.2, to: 1.4 } ],   // the run-in, the helm blow, the rival thrown
+      { at: "blow", where: "joust", from: -2.2, to: 1.4 } ],      // the run-in and the first blow landing (the helm blow that throws him)
     out: "img/jb-iphone-loop.mp4", poster: "img/jb-iphone-loop.webp" },
   { name: "ipad", shot: "ipad-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 720, fps: 60, crf: 28,
     out: "img/jb-ipad-loop.mp4", poster: "img/jb-ipad-loop.webp" },
