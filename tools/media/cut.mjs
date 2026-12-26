@@ -60,17 +60,11 @@ function windowOf(L, c) {
 const CLIPS = [
   { name: "contact", shot: "wide-joust", at: "unhorse", where: "joust", from: -2.6, to: 1.6, width: 1280, fps: 60, crf: 28,
     out: "img/jb-ctl-contact-loop.mp4", poster: "img/jb-ctl-contact-loop.webp" },
-  // Infinite 8: the astronaut hard on a rival's tail into the clash, cut just before the blow (in this mode the blow can throw either rider)
-  { name: "inf8", shot: "wide-inf8", at: "blow", where: "inf8", from: -5.4, to: -0.15, width: 1120, fps: 60, crf: 28,
-    fallback: { at: "start", from: 8, to: 14 }, out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
   // Journey: the rider up the Cauldron's flank and off the lip over the crater (capture.mjs logs the lip as a mark)
   { name: "journey", shot: "wide-journey", at: "mark", v: "lip", from: -1.6, to: 4.6, width: 1120, fps: 60, crf: 28,
     fallback: { at: "start", from: 2, to: 8 }, out: "img/jb-ctl-mode-loop.mp4", poster: "img/jb-ctl-mode-loop.webp" },
   { name: "phone-contact", shot: "phone-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 540, fps: 60, crf: 28,
     out: "img/jb-contact-loop.mp4", poster: "img/jb-contact-loop.webp" },
-  // the garage's arm computer (16th release): the autoplay rider picks, buys and fits in about six seconds, then rides out
-  { name: "phone-garage", shot: "phone-garage", at: "shop", from: 0.5, to: 6.6, width: 540, fps: 30, crf: 27,
-    out: "img/jb-garage-loop.mp4", poster: "img/jb-garage-loop.webp" },
   // the same bout on device shapes (the "How it's built" row): the launch on an iPhone, a blow landing on an iPad
   { name: "iphone", shot: "iphone-joust", width: 540, fps: 60, crf: 28, xf: 0.3, parts: [
       { at: "go", where: "joust", from: -1.4, to: 1.6 },          // the launch, boost held through GO
@@ -78,6 +72,15 @@ const CLIPS = [
     out: "img/jb-iphone-loop.mp4", poster: "img/jb-iphone-loop.webp" },
   { name: "ipad", shot: "ipad-joust", at: "unhorse", where: "joust", from: -3.0, to: 1.6, width: 720, fps: 60, crf: 28,
     out: "img/jb-ipad-loop.mp4", poster: "img/jb-ipad-loop.webp" },
+  // (12-26 retakes) the garage on an upright iPad, the astronaut's rocket bike: the garage with the bike on its arm, up on the lift, the Paper Hornet
+  // engine tried on, then bought and fitted (each part found by the capture's own steps: the lift, the try-on, the buy)
+  { name: "garage-ipad", shot: "ipad-garage", width: 720, fps: 30, crf: 27, xf: 0.35, parts: [
+      { at: "act", pick: 0, from: -3.0, to: 1.8 }, { at: "act", pick: 1, from: -0.3, to: 3.0 }, { at: "act", pick: 2, from: -0.3, to: 3.4 } ],
+    out: "img/jb-garage-ipad-loop.mp4", poster: "img/jb-garage-ipad-loop.webp" },
+  // Infinite 8: the first crossing, where the eight riders meet and the astronaut and a rival go down together (the mode plays the same
+  // every time; capture.mjs marks the moment he is thrown)
+  { name: "inf8", shot: "wide-inf8c", at: "mark", v: "0|down", from: -2.4, to: 1.5, width: 1120, fps: 60, crf: 28,
+    out: "img/jb-ctl-inf8-loop.mp4", poster: "img/jb-ctl-inf8-loop.webp" },
   // Supply Chain: a montage of its turning points, each found by the story beat the page reports (mark)
   { name: "rva", shot: "rva", width: 1440, fps: 30, crf: 26, demo: true, xf: 0.4, parts: [
       { at: "mark", v: "2", from: -0.2, to: 3.4 },    // fire at the copper supplier: the link dies, risk goes red
@@ -166,7 +169,10 @@ for (const c of CLIPS) {
 }
 
 // Stills: one frame of a shot, for a picture on the site rather than a clip (the last frame, once the scene has settled).
-const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 }];
+const STILLS = [{ name: "copperhead", shot: "wide-copperhead", out: "img/jb-copperhead.webp", crop: "1902:1080", width: 960, height: 545 },
+  // (12-26) the Copperhead in its advert on the garage's arm, drawn at one and a half times the size and cut close around the bike
+  { name: "copperhead-ad", shot: "wide-copperhead-ad2", out: "img/jb-copperhead.webp", crop: "1050:596:548:84", width: 960, height: 545 },
+  { name: "copperhead-lift", shot: "wide-copperhead-lift", out: "img/jb-copperhead-lift.webp", crop: "1902:1080", width: 960, height: 545 }];
 for (const c of STILLS) {
   if (!want(c.name) || JOIN) continue;
   const L = shot(c.shot); if (!L || !L.states?.length) continue;

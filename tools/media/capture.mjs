@@ -57,9 +57,63 @@ const ND_ROW = (text, act) => `(() => { const r = [...document.querySelectorAll(
 // press the H-Space button whose label starts with `label`
 const HS_PICK = (want) => `(() => { const txt = (e) => ((e.tagName.toLowerCase() === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('title') || '')).replace(/\\s+/g, ' '); const all = [...document.querySelectorAll('title,[aria-label],[title]')].filter((e) => /terminal/.test(txt(e))); const t = all.find((e) => txt(e).includes(${JSON.stringify(want)})) || all[all.length - 1]; const g = t && (t.tagName.toLowerCase() === 'title' ? t.parentElement : t); const el = g && (g.querySelector('circle,ellipse,rect,path') || g); for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el?.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, { bubbles: true, cancelable: true, view: window })); return 'hs-pick ' + all.length + ' ' + (t ? txt(t) : '-') + ' ' + (el && el.tagName) + ' svgs ' + document.querySelectorAll('aside svg, svg').length; })()`;
 const HS_BTN = (label) => `(() => { const b = [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim().toLowerCase().startsWith(${JSON.stringify(label)})); b?.click(); })()`;
+// THE CLEAN UP CUP'S FINAL (12-26, Nathan: "I would love to see the astronaut land a massive hit on Santa bot", "Make it your best capture").
+// Santa Bot waits in the final of the Holidays tournament (tournaments.ts), so the page opens on that final: santa-final.json is a real draw of
+// the cup, played by the game's own tourney rules (tourney.ts, bundled for node) to the final with KESS through every round. The game then
+// rides it as it would for anyone: the bracket's JOUST SANTA BOT, his face-off, the lists dressed for Christmas, the launch, the pass, the replay.
+// KESS wears the astronaut set: nothing bought, every part the base one the game draws when nothing is worn.
+// a take is over once the replay has played, or once it can no longer be the one: two passes missed, or the joust over without an unseating
+const cupDone = (s, t, k) => { if (s.telN && s.telN !== k.lastTel) { k.lastTel = s.telN; if (!s.tel?.hitP) k.missed = (k.missed || 0) + 1; }
+  return afterReplay(s, t, k) || (k.missed || 0) >= 2 || (k.overAt && !k.unhAt && k.now - k.overAt > 2500); };
+const SANTA_FINAL = JSON.parse(fs.readFileSync(new URL("./santa-final.json", import.meta.url), "utf8"));
+const BASE_KIT = Object.fromEntries(["engine", "thruster", "plating", "bars", "helm", "cuirass", "lance"].map((s) => [s, `${s}_1`]));
+const CUP = { q: "capture&demo&q=high&santa", human: true, save: { bike: "vanguard", equipped: BASE_KIT }, ls: { "jbj.tourney.holidays.v1": JSON.stringify(SANTA_FINAL), "jbj.tourney.on": "holidays" },
+  act: [{ at: 2600, js: "__jbj.enter('holidays'), 'cup'" }, { at: 4200, js: "(document.querySelector('#bk-lists')?.click(), document.querySelector('#bk-lists') ? 'ride' : 'no ride: ' + (document.getElementById('ui')?.innerText || '').slice(0, 160))" }],
+  mark: "(() => { const b = __jbj.bout; return b ? b.rivalName : 'screen: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 80); })()" };
 export const SHOTS = {
   // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
     "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
+  // THE CUP FINAL, recorded: drawn full size from Santa's face-off to the end of the game's replay of the blow that unseats him (the bout before it is the demo's own)
+  "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
+  // three takes at once (12-26: the first wide take missed every pass; the game's own dice decide each one), the best is kept
+  // (12-26) every wide take with the controller view missed every pass, while the touch view hit: the same wide frame with touch controls (t), with a mouse (m), and the controller again (p)
+  // (12-26) the touch view missed too. What every take that hit had in common: the window never changed size during the charge (the probe stayed small,
+  // the vertical take's small window has its own shape). So these stay full size from Santa's face-off to the end
+  ...Object.fromEntries(["w1", "w2"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => (k.cup ||= s.mark === "SANTA BOT"),
+    rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
+  ...Object.fromEntries([["t", { ...WIDE, mobile: true, touch: true, pad: false }], ["m", { ...WIDE, mobile: false, touch: false, pad: false }], ["p", WIDE]].map(([x, view]) => [`santa-final-wide-${x}`,
+    { view, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
+  ...Object.fromEntries(["a", "b", "c"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
+  "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
+  // THE THREE HELD PICTURES, RETAKEN (12-26, Nathan: "Yes, queue them"). The astronaut set throughout.
+  // the garage on an upright phone: KESS's rocket bike on its arm, then up on the lift, a better engine tried on and bought, and fitted
+  "ipad-garage": { view: IPAD, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
+    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
+      { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
+      { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
+    mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
+    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
+  // Infinite 8 plays the same every time (the mode is seeded): the first crossing is the mayhem, and it takes the astronaut and a rival off their bikes together.
+  // Drawn full size only for those seconds; mark again finds the moment he goes down
+  "wide-inf8c": { view: WIDE, q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    mark: "(() => { const m = __jbj.mode; return m && m.player ? (m.youUnhorsed || 0) + '|' + (m.player.thrown ? 'down' : 'up') : null; })()",
+    hot: (s, k) => !!s.mode && k.now >= 5000 && k.now <= 10400, rec: (s, k) => !!s.mode && k.now >= 5600 && k.now <= 10300, done: (s, t, k) => k.now > 10400 },
+  // the Copperhead: KESS in the astronaut set on it, in the garage with the screen's buttons hidden, and on the lists in a joust
+  "wide-copperhead-garage": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] },
+    every: "{ const u = document.getElementById('ui'); if (u) u.style.visibility = 'hidden'; }", rec: (s, k) => k.sinceReady > 7000, done: (s, t) => t > 13000 },
+  // the Copperhead up on the lift, and in its own advert on the arm (the screen's buttons hidden)
+  "wide-copperhead-lift": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] },
+    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" }], every: "{ const u = document.getElementById('ui'); if (u && window.__vt && __vt.now > 0) u.style.visibility = document.querySelector('.gr-sheet') ? 'hidden' : u.style.visibility; }",
+    rec: (s, k) => k.sinceReady > 9000, done: (s, t) => t > 15000 },
+  "wide-copperhead-ad": { view: WIDE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    act: [{ at: 6000, js: "(__jbj.bikeAd('copperhead'), 'ad')" }, { at: 9000, js: "(document.getElementById('ui').style.visibility = 'hidden', 'hide')" }],
+    rec: (s, k) => k.sinceReady > 10000, done: (s, t) => t > 15000 },
+  "wide-copperhead-ad2": { view: { ...WIDE, dpr: 1.5 }, hot: (s, k) => k.sinceReady > 9500, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    act: [{ at: 6000, js: "(__jbj.bikeAd('copperhead'), 'ad')" }, { at: 9000, js: "(document.getElementById('ui').style.visibility = 'hidden', 'hide')" }],
+    rec: (s, k) => k.sinceReady > 10000, done: (s, t) => t > 15000 },
+  "wide-copperhead-joust": { view: WIDE, q: "capture&demo&q=high", save: { bike: "vanguard", equipped: BASE_KIT, chassis: "copperhead", bikesOwned: ["copperhead"] }, every: CHOREO, hot: bigHot,
+    rec: (s) => s.inBout, done: (s, t, k) => (k.blows >= 1 && k.now - k.lastBlow > 2500) || t > 150000 },
+  "probe-santa":  { view: WIDE, ...CUP, every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 9000) || (s.phase === "OVER") || t > 200000 },
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },
   // JOURNEY'S BIG MOMENT (12-26): the Cauldron. The game's own ?jz starts the ride near the end of the road, the rider climbs the volcano's flank
@@ -261,7 +315,7 @@ async function shoot(name, shot) {
       if (st.momT < 0.2 && (prev.momT ?? 99) > 0.2) { k.blows++; k.lastBlow = k.now; events.push({ t, kind: "blow", where: st.inBout ? "joust" : st.mode, score: st.score }); }
       if (st.result && !prev.result) { k.resultAt = k.now - (readyAt ?? 0); events.push({ t, kind: "result", score: st.score }); }
       if (st.mode && st.mode !== prev.mode) events.push({ t, kind: "mode", mode: st.mode });
-      if (st.mark != null && st.mark !== prev.mark) events.push({ t, kind: "mark", v: st.mark });
+      if (st.mark != null && st.mark !== prev.mark) { events.push({ t, kind: "mark", v: st.mark }); if (/^probe/.test(name)) log(name, "mark", String(st.mark)); }
       if (st.inBout && !prev.inBout) events.push({ t, kind: "bout" });
       if (st.telN && st.telN !== prev.telN) { events.push({ t, kind: "pass", tel: st.tel }); log(name, "pass", JSON.stringify(st.tel)); }
       if (st.inBout && !prev.inBout) k.bouts = (k.bouts || 0) + 1;
