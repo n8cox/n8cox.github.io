@@ -77,6 +77,10 @@ export const SHOTS = {
   "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // three takes at once (12-26: the first wide take missed every pass; the game's own dice decide each one), the best is kept
   // (12-26) every wide take with the controller view missed every pass, while the touch view hit: the same wide frame with touch controls (t), with a mouse (m), and the controller again (p)
+  // (12-26) the touch view missed too. What every take that hit had in common: the window never changed size during the charge (the probe stayed small,
+  // the vertical take's small window has its own shape). So these stay full size from Santa's face-off to the end
+  ...Object.fromEntries(["w1", "w2"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => (k.cup ||= s.mark === "SANTA BOT"),
+    rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   ...Object.fromEntries([["t", { ...WIDE, mobile: true, touch: true, pad: false }], ["m", { ...WIDE, mobile: false, touch: false, pad: false }], ["p", WIDE]].map(([x, view]) => [`santa-final-wide-${x}`,
     { view, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   ...Object.fromEntries(["a", "b", "c"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
