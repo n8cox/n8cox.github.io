@@ -70,6 +70,9 @@ const CUP = { q: "capture&demo&q=high&santa", human: true, save: { bike: "vangua
 export const SHOTS = {
   // diagnostics: plays small and records nothing, logs each pass's telemetry (who hit what, the aim error, the gap)
     "probe-helm":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.bouts >= 2 && !s.rp) || t > 150000 },
+  // THE CUP FINAL, recorded: drawn full size from Santa's face-off to the end of the game's replay of the blow that unseats him (the bout before it is the demo's own)
+  "santa-final-wide": { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: afterReplay },
+  "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: afterReplay },
   "probe-santa":  { view: WIDE, ...CUP, every: CHOREO, hot: () => false, rec: () => false, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 9000) || (s.phase === "OVER") || t > 200000 },
   "wide-joust":   { view: WIDE,  q: "capture&demo&q=high", every: CHOREO, hot: bigHot, rec: (s) => s.inBout, done: afterReplay },
   "wide-inf8":    { view: WIDE,  q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, rec: (s) => !!s.mode, done: (s, t, k) => (k.recFor > 22000) || t > 150000 },

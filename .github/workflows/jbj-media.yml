@@ -81,6 +81,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site/img" "$RUNNER_TEMP/site/reel"
           node tools/media/cut.mjs --frames "$RUNNER_TEMP/f" --site "$RUNNER_TEMP/site" --reel-parts "$RUNNER_TEMP/site/reel" \
             --report "$RUNNER_TEMP/site/cut-${{ matrix.shot }}.json"
+          node tools/media/santa_cut.mjs --frames "$RUNNER_TEMP/f" --site "$RUNNER_TEMP/site" || true
           cp "$RUNNER_TEMP/f/${{ matrix.shot }}/log.json" "$RUNNER_TEMP/site/log-${{ matrix.shot }}.json" || true
           ls -laR "$RUNNER_TEMP/site"
       - uses: actions/upload-artifact@v4
