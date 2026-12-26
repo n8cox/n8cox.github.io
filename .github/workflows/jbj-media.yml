@@ -49,8 +49,8 @@ jobs:
           elif [ -n "$build" ] && [ "$build" != "$last" ] && [ "$age" -ge "$MIN_DAYS" ]; then go=true; fi
           echo "models=$models" >> "$GITHUB_OUTPUT"
           shots='${{ inputs.shots }}'
-          # (12-26) Infinite 8 and the garage are held out until their shots pass the side-by-side check against the clips on the site
-          [ -z "$shots" ] && shots="wide-joust,wide-journey,phone-joust,iphone-joust,ipad-joust"
+          # (12-26) Infinite 8 and the garage are back in, retaken in the astronaut set (the Copperhead picture is still made by hand)
+          [ -z "$shots" ] && shots="wide-joust,wide-journey,phone-joust,iphone-joust,ipad-joust,wide-inf8c,ipad-garage"
           echo "go=$go" >> "$GITHUB_OUTPUT"; echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "shots=$(echo "$shots" | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
           echo "recapture: $go"
@@ -81,7 +81,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site/img" "$RUNNER_TEMP/site/reel"
           node tools/media/cut.mjs --frames "$RUNNER_TEMP/f" --site "$RUNNER_TEMP/site" --reel-parts "$RUNNER_TEMP/site/reel" \
             --report "$RUNNER_TEMP/site/cut-${{ matrix.shot }}.json"
-          node tools/media/santa_cut.mjs --frames "$RUNNER_TEMP/f" --site "$RUNNER_TEMP/site" || true
           cp "$RUNNER_TEMP/f/${{ matrix.shot }}/log.json" "$RUNNER_TEMP/site/log-${{ matrix.shot }}.json" || true
           ls -laR "$RUNNER_TEMP/site"
       - uses: actions/upload-artifact@v4

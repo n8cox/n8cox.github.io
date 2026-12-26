@@ -87,29 +87,12 @@ export const SHOTS = {
   "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // THE THREE HELD PICTURES, RETAKEN (12-26, Nathan: "Yes, queue them"). The astronaut set throughout.
   // the garage on an upright phone: KESS's rocket bike on its arm, then up on the lift, a better engine tried on and bought, and fitted
-  "phone-garage2": { view: PHONE, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
-    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
-      { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
-      { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
-    mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
-    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
-  // the same on an upright iPad and a phone on its side, where the long rocket bike fits the frame
   "ipad-garage": { view: IPAD, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
     act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
       { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
       { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
     mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
     rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
-  "land-garage": { view: { w: 844, h: 390, dpr: 2, mobile: true, touch: true, pad: false }, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
-    act: [{ at: 6000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
-      { at: 11000, js: "(() => { const b = [...document.querySelectorAll('[data-buy]:not(.poor)')][0]; if (!b) return 'no buy: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120); const id = b.dataset.buy; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
-      { at: 15000, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" }],
-    mark: "(() => { const g = document.querySelector('.gr-sheet'); return g ? 'sheet' : (document.querySelector('#b-arm') ? 'garage' : 'other'); })()",
-    rec: (s, k) => k.sinceReady > 500, done: (s, t) => t > 24000 },
-  // Infinite 8, drawn whole for a minute and a quarter; mark logs how many riders the astronaut has knocked off and whether he is down, so the cut can find his own blow
-  "wide-inf8b": { view: WIDE, q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
-    mark: "(() => { const m = __jbj.mode; return m && m.player ? (m.youUnhorsed || 0) + '|' + (m.player.thrown ? 'down' : 'up') : null; })()",
-    rec: (s) => !!s.mode, done: (s, t, k) => k.recFor > 75000 || t > 220000 },
   // Infinite 8 plays the same every time (the mode is seeded): the first crossing is the mayhem, and it takes the astronaut and a rival off their bikes together.
   // Drawn full size only for those seconds; mark again finds the moment he goes down
   "wide-inf8c": { view: WIDE, q: "capture&q=high&mode=inf8", ls: { "jbj.demo": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },

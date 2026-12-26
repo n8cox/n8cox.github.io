@@ -21,15 +21,6 @@
    "demo": true,
    "captured": "2026-12-18"
   },
-  "phone-garage": {
-   "clip": "phone-garage",
-   "file": "img/jb-garage-loop.mp4",
-   "poster": "img/jb-garage-loop.webp",
-   "bytes": 829463,
-   "seconds": 5.65,
-   "demo": false,
-   "captured": "2026-12-26"
-  },
   "phone-contact": {
    "clip": "phone-contact",
    "file": "img/jb-contact-loop.mp4",
@@ -61,8 +52,8 @@
    "clip": "inf8",
    "file": "img/jb-ctl-inf8-loop.mp4",
    "poster": "img/jb-ctl-inf8-loop.webp",
-   "bytes": 1690684,
-   "seconds": 5.55,
+   "bytes": 1465102,
+   "seconds": 3.45,
    "demo": false,
    "captured": "2026-12-26"
   },
@@ -105,10 +96,19 @@
   "copperhead": {
    "clip": "copperhead",
    "file": "img/jb-copperhead.webp",
-   "bytes": 113156,
+   "bytes": 107286,
    "still": true,
+   "captured": "2026-12-26"
+  },
+  "garage-ipad": {
+   "clip": "garage-ipad",
+   "file": "img/jb-garage-ipad-loop.mp4",
+   "poster": "img/jb-garage-ipad-loop.webp",
+   "bytes": 2177002,
+   "seconds": 10.65,
+   "demo": false,
    "captured": "2026-12-26"
   }
  },
- "models": "fd89f3335ee19fee"
+ "models": "9879b2e6ef78f805"
 }
