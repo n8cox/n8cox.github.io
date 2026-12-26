@@ -88,7 +88,8 @@ const RIDE = `(async ([bike, name, skill]) => {
     // the thumb: on his helm
     if (b.phase === "CHARGE" && b.t > 0.6) { try { const z = b.rival.zones().find((q) => q.name === "helm"); const r = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, LIM); I.aimTouched = true; I.aim.set(r[0], r[1]);
       if (b.tti() < 0.25 && !reach[b.pass]) { const free = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, 4), top = mark(r[0], LIM)[1];
-        reach[b.pass] = { helmY: +z.c.y.toFixed(3), helmR: +z.r.toFixed(3), tipTop: +top.toFixed(3), needX: +free[0].toFixed(2), needY: +free[1].toFixed(2), gap: +Math.abs(b.rival.x - P.x).toFixed(2), rivalLean: +b.rival.lean.toFixed(2) }; } } catch (e) { reach.err = String(e).slice(0, 120); } }
+        const res = (q) => { const m = mark(q[0], q[1]); return +Math.hypot(m[0] - z.c.x, m[1] - z.c.y).toFixed(3); }, one = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, 1);
+        reach[b.pass] = { miss12: res(r), miss10: res(one), missFree: res(free), helmY: +z.c.y.toFixed(3), helmR: +z.r.toFixed(3), tipTop: +top.toFixed(3), needX: +free[0].toFixed(2), needY: +free[1].toFixed(2), gap: +Math.abs(b.rival.x - P.x).toFixed(2), rivalLean: +b.rival.lean.toFixed(2) }; } } catch (e) { reach.err = String(e).slice(0, 120); } }
     else if (b.phase !== "CHARGE") { I.aimTouched = false; I.aim.set(-0.2, 0); }
     b.burnSlow = 1; b.aimHelp = 0; b.homeK = b.roadK = 1;
     b.update(1 / 60, T); T += 1 / 60;
