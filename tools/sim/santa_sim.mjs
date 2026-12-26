@@ -6,7 +6,7 @@
 // rider himself: his body, his size, his mount, his mind. The player is KESS, the astronaut (vanguard, nothing bought); the
 // game's own demo hand rides him (launch, burn and couch on the beat, the lean at the crossing), and the thumb holds the
 // rival's HELM every frame of the charge, solved through the lance as the game's solver does, within the lance's range (±1.2).
-// Each pass also records the aim the helm would have needed with no limit, so a miss can be put down to reach or not.
+// Each pass also records how close a perfect hand could lay the lance to his helm (the lance points no further than ±1 of its aim), so a miss can be put down to reach or not.
 //   node tools/sim/santa_sim.mjs --chrome <chrome-headless-shell> --vs santa|VANCE|MIRA|RONIN --n 25 --seed 1
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawn } from "node:child_process";
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
@@ -61,42 +61,48 @@ for (;;) { await new Promise((r) => setTimeout(r, 50)); let ok = null; try { ok 
 log("ready", ((Date.now() - t0) / 1000).toFixed(0), "s");
 const DEADLINE = Date.now() + +arg("--minutes", 60) * 60000;
 const [bike, name] = FOES[VS];
-// one bout in the page: built, ridden and measured; returns what it came to
-const RIDE = `(async ([bike, name, skill]) => {
+// one bout in the page: built, ridden and measured; returns what it came to. THE HAND is the game's own strong one (tools/critic/bot_ladder.mjs
+// "strong": 0.1 m off the mark, 0.12 s behind what it sees, braces 90% of passes, keeps 1.1 m off the rail through the charge), ported as
+// it is; HELM: how often it goes for the head (the ladder's strong hand: 0.7; --helm 1 goes for it every pass)
+const HELM = +arg("--helm", 1);
+const RIDE = `(async ([bike, name, skill, helmP]) => {
   window.__physHold = true;
   const J = window.__jbj, d = J.bout; if (!d) return { err: "no demo bout" };
-  const Bout = d.constructor, scene = d.scene, cam = d.cam, crowd = d.crowd, sun = d.sun;
+  const Bout = d.constructor, set = window.__set ??= { scene: d.scene, cam: d.cam, crowd: d.crowd, sun: d.sun };
   if (!window.__simDemoGone) { try { d.dispose(); } catch (e) {} window.__simDemoGone = 1; }
-  const b = new Bout(scene, cam, crowd, sun, "vanguard", bike, name, skill);
-  let end = null; b.onEnd = (r) => { end = r; };
-  // a real yield (the page's timers are virtual: they fire only when stepped); the models load while the clock is stepped
+  const rnd = Math.random, gauss = () => (rnd() + rnd() + rnd() - 1.5) / 0.5;
+  const H = { err: 0.1, lag: 0.12, set: 0.65, brace: 0.9, dodge: 0.05, helm: helmP, keep: 0.3 };
+  // the same plain kit on both (economy.ts stats() with nothing worn): only the rider differs
+  const KIT = { max_speed: 40, boost_burn_rate: 45, boost_regen_rate: 18, impulse_scale: 1, helm_reduction: 0, armor_points: 6, lance_reach: 0, grip: 1 };
+  const b = new Bout(set.scene, set.cam, set.crowd, set.sun, "vanguard", bike, name, skill, { player: { ...KIT }, rival: { ...KIT } });
+  let res = null; b.onEnd = (r) => { res = r; };
   const y = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
   { let ok = false, bad = null; b.start().then(() => { ok = true; }, (e) => { bad = e; }); const w0 = Date.now(); while (!ok && !bad && Date.now() - w0 < 120000) { __vt.step(16.667); await y(); } if (!ok) return { err: "start: " + (bad ? String(bad).slice(0, 200) : "timed out") }; }
-  const P = b.player, I = b.input, LIM = 1.2, COUCH_IDEAL = 0.25 + 1.05 * 1.3, BOOST_IDEAL = 0.25 + 2 * 1.05 * 1.3;
-  const mark = (x, y) => { const sx = P.aim.x, sy = P.aim.y; P.aim.set(x, y); const t = P.tip().sub(P.root.position); P.aim.set(sx, sy); return [P.x + t.x, t.y]; };
-  const solve = (tx, ty, ax, ay, lim) => { const e = 0.1; for (let i = 0; i < 6; i++) { const f = ay > 0.5 ? -e : e, [x0, y0] = mark(ax, ay), [x1, y1] = mark(ax + e, ay), [x2, y2] = mark(ax, ay + f);
-    const A = (x1 - x0) / e, B = (x2 - x0) / f, C = (y1 - y0) / e, D = (y2 - y0) / f, det = A * D - B * C; if (Math.abs(det) < 1e-6) break;
-    ax = Math.max(-lim, Math.min(lim, ax + (D * (tx - x0) - B * (ty - y0)) / det)); ay = Math.max(-lim, Math.min(lim, ay + (-C * (tx - x0) + A * (ty - y0)) / det)); } return [ax, ay]; };
-  const reach = {}; let T = 0;
-  for (let f = 0; f < 60 * 240 && !end; f++) {
-    // the demo hand (main.ts DEMO), as the game rides it in attract mode
-    I.lance = false; I.lean = 0;
-    if (b.phase === "CHARGE") { const tt = b.tti(), shortL = b.lanceFrac(P) < 0.65; if (tt < 0.3 && tt > 0.08) I.lean = shortL ? -1 : 1; if (tt < COUCH_IDEAL + 0.02 && !shortL) I.lance = true; }
-    { const g = P.beam; if (g && g.sgn) I.lean = -g.sgn; }
-    I.boost = b.launch && !b.launch.went ? b.launch.charge < 0.6 * b.launch.edge && b.launch.rel > -2 : b.phase === "CHARGE" && b.tti() < BOOST_IDEAL + 0.02;
-    I.brake = 0;
-    // the thumb: on his helm
-    if (b.phase === "CHARGE" && b.t > 0.6) { try { const z = b.rival.zones().find((q) => q.name === "helm"); const r = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, LIM); I.aimTouched = true; I.aim.set(r[0], r[1]);
-      if (b.tti() < 0.25 && !reach[b.pass]) { const free = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, 4), top = mark(r[0], LIM)[1];
-        const res = (q) => { const m = mark(q[0], q[1]); return +Math.hypot(m[0] - z.c.x, m[1] - z.c.y).toFixed(3); }, one = solve(z.c.x, z.c.y, P.aim.x, P.aim.y, 1);
-        reach[b.pass] = { miss12: res(r), miss10: res(one), missFree: res(free), helmY: +z.c.y.toFixed(3), helmR: +z.r.toFixed(3), tipTop: +top.toFixed(3), needX: +free[0].toFixed(2), needY: +free[1].toFixed(2), gap: +Math.abs(b.rival.x - P.x).toFixed(2), rivalLean: +b.rival.lean.toFixed(2) }; } } catch (e) { reach.err = String(e).slice(0, 120); } }
-    else if (b.phase !== "CHARGE") { I.aimTouched = false; I.aim.set(-0.2, 0); }
-    b.burnSlow = 1; b.aimHelp = 0; b.homeK = b.roadK = 1;
-    b.update(1 / 60, T); T += 1 / 60;
-    if (f % 900 === 899) await y();
+  for (const q of [b.ifx, b.fx]) if (q) q.tick = () => {};
+  const mark = (p, x, y) => { const sx = p.aim.x, sy = p.aim.y; p.aim.set(x, y); const t = p.tip().sub(p.root.position); p.aim.set(sx, sy); return [p.x + t.x, t.y]; };
+  const solve = (p, tx, ty, x, yy) => { for (let i = 0; i < 4; i++) { const e = 0.1, f = yy > 0.5 ? -0.1 : 0.1; const [x0, y0] = mark(p, x, yy), [x1, y1] = mark(p, x + e, yy), [x2, y2] = mark(p, x, yy + f), A = (x1 - x0) / e, B = (x2 - x0) / f, C = (y1 - y0) / e, D = (y2 - y0) / f, det = A * D - B * C; if (Math.abs(det) < 1e-6) break;
+      x = Math.max(-1, Math.min(1, x + (D * (tx - x0) - B * (ty - y0)) / det)); yy = Math.max(-1, Math.min(1, yy + (-C * (tx - x0) + A * (ty - y0)) / det)); } return [x, yy]; };
+  const lay = (tx, ty) => { const r = solve(b.player, tx, ty, b.input.aim.x, b.input.aim.y); b.input.aim.set(r[0], r[1]); b.input.aimTouched = true; };
+  let pass = -1, plan = null, seen = [], steps = 0, easing = false; const reach = {}, plans = {};
+  while (!res && steps++ < 60 * 200) {
+    const I = b.input, t = b.tti(), P = b.player; I.lean = 0; I.lance = false; I.boost = false;
+    if (b.launch && !b.launch.went) I.boost = b.launch.charge < 0.6 * b.launch.edge;
+    else if (b.phase === "CHARGE") {
+      if (pass !== b.pass) { pass = b.pass; seen = []; plan = { zone: rnd() < H.helm ? "helm" : "torso", ex: gauss() * H.err, ey: gauss() * H.err, tilt: rnd() < H.dodge ? -1 : rnd() < H.brace ? 1 : 0, late: gauss() * 0.04 }; plans[pass] = plan.zone; }
+      const z = b.rival.zones().find((q) => q.name === plan.zone); seen.push([z.c.x, z.c.y]); const s = seen[Math.max(0, seen.length - 1 - Math.round(H.lag * 60))];
+      if (!P.thrown && t < 2.2) lay(s[0] + plan.ex, s[1] + plan.ey);
+      I.lance = t < 1.5; if (P.hang < H.keep) easing = true; else if (P.hang > H.keep + 0.35) easing = false; I.boost = !easing;
+      if (t < H.set + plan.late) I.lean = plan.tilt; else { const u = P.x * (P.dir > 0 ? -1 : 1); I.lean = Math.max(-0.45, Math.min(0.45, (u - 1.1) * 0.5)); }
+      // THE REACH, once a pass, a quarter second out: the closest the lance can be laid to his helm as it is now, with a perfect hand
+      if (t < 0.25 && !reach[pass] && !P.thrown) { try { const h = b.rival.zones().find((q) => q.name === "helm"), q = solve(P, h.c.x, h.c.y, I.aim.x, I.aim.y), m = mark(P, q[0], q[1]), top = mark(P, q[0], 1);
+        reach[pass] = { short: +Math.hypot(m[0] - h.c.x, m[1] - h.c.y).toFixed(3), r: +h.r.toFixed(3), helmY: +h.c.y.toFixed(3), topY: +top[1].toFixed(3), aimY: +q[1].toFixed(2), aimX: +q[0].toFixed(2), gap: +Math.abs(b.rival.x - P.x).toFixed(2) }; } catch (e) { reach.err = String(e).slice(0, 120); } }
+    }
+    b.update(1 / 60, steps / 60);
+    if (b.phase === "OVER" && !res && b.finish) b.finish();
+    if (steps % 900 === 0) await y();
   }
-  const tel = (b.tel || []).map((q) => ({ pass: q.pass, couch: q.couch, boost: q.boost, hitP: q.hitP, hitR: q.hitR, ptsP: q.ptsP, ptsR: q.ptsR, aimErr: q.aimErr, rivalDodged: q.rivalDodged, intent: q.intent, unh: q.unhorsed, blows: (q.blows || []).map((w) => ({ by: w.by, zone: w.zone })), reach: reach[q.pass] || null }));
-  const out = { rival: b.rivalName, size: { seatY: +(b.rival.seatY || 0).toFixed(3) }, end: end && { won: end.won, draw: end.draw, unhorsedBy: end.unhorsedBy, points: end.points, passes: end.passes, decidedBy: end.decidedBy, armour: end.armour }, phase: b.phase, secs: +T.toFixed(1), tel, err: reach.err };
+  const tel = (b.tel || []).map((q) => ({ pass: q.pass, went: plans[q.pass] || null, couch: q.couch, hitP: q.hitP, hitR: q.hitR, ptsP: q.ptsP, ptsR: q.ptsR, aimErr: q.aimErr != null ? +(+q.aimErr).toFixed(3) : null, rivalDodged: q.rivalDodged, intent: q.intent, unh: q.unhorsed, blows: (q.blows || []).map((w) => ({ by: w.by, zone: w.zone })), reach: reach[q.pass] || null }));
+  const out = { rival: b.rivalName, seatY: +(b.rival.seatY || 0).toFixed(3), end: res && { won: res.won, draw: res.draw, unhorsedBy: res.unhorsedBy, points: res.points, passes: res.passes, decidedBy: res.decidedBy, armour: res.armour }, secs: +(steps / 60).toFixed(1), tel, err: reach.err };
   try { b.dispose(); } catch (e) {}
   return out;
 })`;
@@ -104,10 +110,10 @@ await ev(`(window.__simRide = ${RIDE}, 1)`);
 const out = [];
 for (let k = 0, tries = 0; k < N && tries < N + 5 && Date.now() < DEADLINE; tries++) {
   const t1 = Date.now();
-  let r; try { r = await ev(`window.__simRide(${JSON.stringify([bike, name, SKILL])})`); } catch (e) { log("err", String(e).slice(0, 200)); continue; }
+  let r; try { r = await ev(`window.__simRide(${JSON.stringify([bike, name, SKILL, HELM])})`); } catch (e) { log("err", String(e).slice(0, 200)); continue; }
   if (!r || !r.end) { log("skip", JSON.stringify(r).slice(0, 300)); continue; }
-  out.push(r); k++; console.log("SIMBOUT " + JSON.stringify({ vs: VS, seed: SEED, skill: SKILL, bout: r }));
-  log(`${k}/${N} ${r.rival} ${r.end.points.join("-")} ${r.end.won ? "WIN" : r.end.draw ? "DRAW" : "LOSS"} unhorsed:${r.end.unhorsedBy || "-"} passes:${r.tel.map((p) => (p.hitP || "-") + "/" + (p.hitR || "-")).join(" ")} need:${r.tel.map((p) => p.reach ? p.reach.needY : "?").join(",")} (${((Date.now() - t1) / 1000).toFixed(0)}s)`);
+  out.push(r); k++; console.log("SIMBOUT " + JSON.stringify({ vs: VS, seed: SEED, skill: SKILL, helm: HELM, bout: r }));
+  log(`${k}/${N} ${r.rival} ${r.end.points.join("-")} ${r.end.won ? "WIN" : r.end.draw ? "DRAW" : "LOSS"} unhorsed:${r.end.unhorsedBy || "-"} passes:${r.tel.map((p) => (p.hitP || "-") + "/" + (p.hitR || "-")).join(" ")} short:${r.tel.map((p) => p.reach ? p.reach.short : "?").join(",")} (${((Date.now() - t1) / 1000).toFixed(0)}s)`);
 }
 log("done", out.length);
 c.close(); process.exit(out.length ? 0 : 1);
