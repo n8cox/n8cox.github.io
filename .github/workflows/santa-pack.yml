@@ -1,18 +1,20 @@
 # TEMPORARY (12-26): the Cup final's footage from a jbj-media run, packed for previews (web copies on this branch, masters on a draft release). Never merged.
 name: santa-pack
 on:
-  workflow_dispatch:
-    inputs:
-      run: { description: "the jbj-media run that recorded the santa-final shots", required: true }
+  push:
+    branches: [claude/project-thread-xsu8e2]
+    paths: [tools/media/santa-run.txt]
 permissions: { contents: write, actions: read }
 jobs:
   pack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: r
+        run: echo "run=$(tr -dc 0-9 < tools/media/santa-run.txt)" >> "$GITHUB_OUTPUT"
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - uses: actions/download-artifact@v4
-        with: { path: "${{ runner.temp }}/got", pattern: "media-santa-*", merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+        with: { path: "${{ runner.temp }}/got", pattern: "media-santa-*", merge-multiple: true, run-id: "${{ steps.r.outputs.run }}", github-token: "${{ github.token }}" }
       - run: ls -laR "$RUNNER_TEMP/got"
       - run: node tools/media/santa_pack.mjs --in "$RUNNER_TEMP/got" --out "$RUNNER_TEMP/out"
       - name: Masters on a draft release (not public)
