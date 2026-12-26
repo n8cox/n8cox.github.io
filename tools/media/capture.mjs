@@ -71,7 +71,7 @@ export const SHOTS = {
   "phone-joust":  { view: PHONE, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200), rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   "phone-garage": { view: PHONE, q: "capture&q=high&autoplay=new", fps: 30, hot: (s) => s.shop, rec: (s, k) => s.shop || (k.shopAt && k.now - k.shopAt < 12000), done: (s, t, k) => (k.shopAt && k.now - k.shopAt > 12000) || t > 240000 },
   // the same bout on real device shapes: the launch on an iPhone, a blow landing on an iPad
-  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => (!k.unhAt && (s.phase === "READY" || (k.goAt && k.now - k.goAt < 4200) || (s.phase === "CHARGE" && (s.tti ?? 99) < 3.6))) || (k.unhAt && k.now - k.unhAt < 2200),
+  "iphone-joust": { view: IPHONE, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => (!k.unhAt && (s.phase === "READY" || (k.goAt && k.now - k.goAt < 4200) || (s.phase === "CHARGE" && (s.tti ?? 99) < 3.6) || s.phase === "RESOLVED" || s.momT < 2.6)) || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
   "ipad-joust": { view: IPAD, q: "capture&demo&q=high", every: CHOREO, hot: (s, k) => !k.unhAt && joustHot(s, k) && s.phase !== "READY" || (k.unhAt && k.now - k.unhAt < 2200),
     rec: (s) => s.inBout, done: (s, t, k) => (k.unhAt && k.now - k.unhAt > 2500) || t > 360000 },
