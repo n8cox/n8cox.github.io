@@ -1,0 +1,45 @@
+# TEMPORARY (12-26): record shots outside the site's footage run (which queues one run at a time) and leave contact sheets on this branch to judge them. Never merged.
+name: media-probe
+on:
+  push:
+    branches: [claude/project-thread-xsu8e2]
+    paths: [tools/media/probe-shots.txt]
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { shots: "${{ steps.l.outputs.shots }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "shots=$(grep -v '^#' tools/media/probe-shots.txt | tr ',' '\n' | sed 's/ //g' | grep . | jq -Rc . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  rec:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { fail-fast: false, matrix: { shot: "${{ fromJson(needs.list.outputs.shots) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/chs" | tee chs.txt
+          echo "CHROME=$(tail -1 chs.txt | awk '{print $2}')" >> "$GITHUB_ENV"
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: node tools/media/capture.mjs --chrome "$CHROME" --base "https://n8cox.github.io/jetbike-play/" --out "$RUNNER_TEMP/f" --shots ${{ matrix.shot }} --minutes 215
+      - name: Sheets, stills and the log
+        run: |
+          s=${{ matrix.shot }}; f="$RUNNER_TEMP/f/$s"; o="media/probe/$s"; mkdir -p "$o"
+          cp "$f/log.json" "$o/log.json" || true
+          n=$(ls "$f"/*.jpg 2>/dev/null | wc -l); echo "frames: $n"
+          if [ "$n" -gt 0 ]; then
+            fps=$(jq -r '.fps // 60' "$f/log.json")
+            ffmpeg -v error -y -framerate "$fps" -i "$f/%06d.jpg" -vf "fps=2,scale=320:-1,tile=8x6:padding=3" "$o/sheet-%02d.jpg"
+            last=$(ls "$f"/*.jpg | tail -1); ffmpeg -v error -y -i "$last" -q:v 2 "$o/last.jpg"
+            ffmpeg -v error -y -framerate "$fps" -i "$f/%06d.jpg" -vf "scale=-2:540" -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p "$o/all.mp4"
+            # every frame's game time, so a sheet tile can be found: tile k of sheet m is second (m-1)*24 + k/2 of the recording
+          fi
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          find "$o" -size +90M -delete
+          git add "$o" && git commit -qm "probe: $s" && for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i * 7)); done
