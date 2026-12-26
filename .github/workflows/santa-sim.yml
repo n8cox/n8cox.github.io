@@ -6,31 +6,18 @@ on:
     paths: [tools/sim/**, .github/workflows/santa-sim.yml]
   workflow_dispatch:
 jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      matrix:
-        vs: [santa, VANCE, RONIN]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/chs"
-      - run: node tools/sim/santa_sim.mjs --chrome "$(find "$HOME/chs" -type f -name chrome-headless-shell | head -1)" --vs ${{ matrix.vs }} --n 4 --minutes 10 --seed 99 --helm 1
   ride:
-    needs: smoke
-    if: false
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         vs: [santa, VANCE, MIRA, RONIN]
-        shard: [1, 2, 3, 4]
+        helm: [1, 0.7]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/chs"
-      - run: node tools/sim/santa_sim.mjs --chrome "$(find "$HOME/chs" -type f -name chrome-headless-shell | head -1)" --vs ${{ matrix.vs }} --n 40 --minutes 50 --seed ${{ matrix.shard }}${{ strategy.job-index }}7
+      - run: node tools/sim/santa_sim.mjs --chrome "$(find "$HOME/chs" -type f -name chrome-headless-shell | head -1)" --vs ${{ matrix.vs }} --helm ${{ matrix.helm }} --n 150 --minutes 30 --seed ${{ strategy.job-index }}${{ matrix.shard }}31
