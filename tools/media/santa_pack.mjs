@@ -11,9 +11,11 @@ const find = (n) => { for (const d of [IN, path.join(IN, "img")]) { const p = pa
 const X = 0.4;
 const tagOf = (n) => (n === "santa-final-wide" ? "" : n === "santa-final-vert" ? "vert-" : n.slice("santa-final-".length) + "-");
 const LOGS = [IN, path.join(IN, "img")].filter((d) => fs.existsSync(d)).flatMap((d) => fs.readdirSync(d)).filter((f) => /^log-santa-final-.*\.json$/.test(f)).map((f) => f.slice(4, -5));
+const keptTags = [];
 for (const shot of [...new Set(LOGS)]) { const tag = tagOf(shot), vert = /vert/.test(shot);
   const lf = find(`log-${shot}.json`), film = find(`santa-${tag}film.mp4`); if (!lf || !film) { console.log(shot, "missing", !!lf, !!film); continue; }
   if (!JSON.parse(fs.readFileSync(lf, "utf8")).events.some((e) => e.kind === "unhorse")) { console.log(shot, "never unseated him: left out"); continue; }
+  if (tag) keptTags.push(tag);
   const L = JSON.parse(fs.readFileSync(lf, "utf8")), S = L.states, E = L.events, fps = L.fps, gap = 1.5 * 1000 / fps;
   // the same parts santa_cut.mjs made, and how long each ran
   const idx = (t) => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m].t < t) lo = m + 1; else hi = m; } return lo; };
@@ -46,5 +48,6 @@ for (const shot of [...new Set(LOGS)]) { const tag = tagOf(shot), vert = /vert/.
   console.log(shot, "film", t.toFixed(1), "s · master", (fs.statSync(master).size / 1e6).toFixed(1), "MB · web", (fs.statSync(web).size / 1e6).toFixed(1), "MB");
 }
 // the rest as it was cut
-for (const d of [IN, path.join(IN, "img")]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (/^santa-/.test(f) && !/film\.mp4$/.test(f)) fs.copyFileSync(path.join(d, f), path.join(OUT, f));
+// (only the takes that unseated him; the first wide take, untagged, missed every pass)
+for (const d of [IN, path.join(IN, "img")]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (keptTags.some((t) => f.startsWith(`santa-${t}`)) && !/film\.mp4$/.test(f)) fs.copyFileSync(path.join(d, f), path.join(OUT, f));
 console.log(fs.readdirSync(OUT).map((f) => `${f} ${(fs.statSync(path.join(OUT, f)).size / 1e6).toFixed(2)} MB`).join("\n"));
