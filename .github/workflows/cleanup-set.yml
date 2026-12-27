@@ -1,4 +1,4 @@
-# TEMPORARY (12-27): the Clean Up Cup capture set for Muse. Records shots on this branch and leaves full-quality masters (cut in 8-second pieces so each
+# TEMPORARY (12-27): the Clean Up Cup capture set for Muse. Records shots on this branch and leaves full-quality masters (cut in 4-second pieces so each
 # stays under GitHub's file limit), the frame log and contact sheets in media/cleanup/<shot>/. Never merged.
 name: cleanup-set
 on:
@@ -40,7 +40,9 @@ jobs:
             last=$(ls "$f"/*.jpg | tail -1); ffmpeg -v error -y -i "$last" -q:v 2 "$o/last.jpg"
             # the master: every recorded frame, near-lossless, in pieces of 8 seconds (frame k of the recording is piece floor(k/(8*fps)))
             ffmpeg -v error -y -framerate "$fps" -i "$f/%06d.jpg" -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -g "$fps" \
-              -f segment -segment_time 8 -reset_timestamps 1 "$o/m-%03d.mp4"
+              -f segment -segment_time 4 -reset_timestamps 1 "$o/m-%03d.mp4"
+            # (12-27) a piece over GitHub's limit is made again a little lighter, never dropped (a busy blow full of sparks ran past it)
+            for m in "$o"/m-*.mp4; do for c in 17 20 24; do [ "$(stat -c %s "$m")" -lt 94000000 ] && break; ffmpeg -v error -y -i "$m" -c:v libx264 -crf $c -preset slow -pix_fmt yuv420p -g "$fps" "$m.tmp.mp4" && mv "$m.tmp.mp4" "$m"; done; done
             ls -la "$o"
           fi
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
