@@ -48,6 +48,9 @@ const HELM = "const b = window.__jbj && __jbj.bout; if (b && b.input && b.input.
 // THE CHOREOGRAPHY (12-26, Nathan: "like the riders are actually playing the game"): the rival rides his line and doesn't dodge late, and he goes for
 // the body, not the head, so the pass is lined up and it's the player's helm blow that unseats him. Everything still moves by the game's own physics.
 const CHOREO = HELM + "; if (b && b.phase === 'CHARGE') { if (b.rival) b.rival.dodgeAt = 0; if (b.intent) b.intent.zone = 'torso'; }";
+// THE STRONG HAND'S LEAN (12-27; tools/critic/bot_ladder.mjs, the hand yesterday's 2,400 simulated bouts rode): hold the line near the rail on the charge, then
+// lean into the blow 0.65 s out. The demo's own hand rides wider (2.1 to 2.6 m apart today), where a helm sits past the lance's reach. Only the player's lean is set.
+const LEAN = "; { const J = window.__jbj, b0 = J && J.bout; if (b0 && b0.input && !b0.input.__lean) { const I = b0.input; let v = I.lean || 0; I.__lean = 1; Object.defineProperty(I, 'lean', { configurable: true, get() { try { const b = window.__jbj.bout; if (b && b.input === I && b.phase === 'CHARGE' && !b.player.thrown) { const t = b.tti(), P = b.player; if (t < 0.65) return 1; const u = P.x * (P.dir > 0 ? -1 : 1); return Math.max(-0.45, Math.min(0.45, (u - 1.1) * 0.5)); } } catch (e) {} return v; }, set(x) { v = x; } }); } }";
 const bigHot = (s, k) => joustHot(s, k) || !!s.unh || !!s.rp;
 const afterReplay = (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 1500) || (k.unhAt && !k.rpAt && k.now - k.unhAt > 9000) || t > 360000;
 const joustHot = (s, k) => s.phase === "READY" || (s.phase === "CHARGE" && (k.now - (k.goAt ?? -1e9) < 2800 || (s.tti ?? 99) < 3.6))
@@ -97,6 +100,21 @@ export const SHOTS = {
     hot: (s, k) => (s.mark === "SANTA BOT" && bigHot(s, k)) || !!(k.rpEnd && k.now > k.rpEnd),
     rec: (s, k) => (s.inBout && s.mark === "SANTA BOT") || !!(k.rpEnd && k.now > k.rpEnd),
     done: (s, t, k) => { return (k.rpEnd && k.now - k.rpEnd > 19000) || (!k.rpEnd && cupDone(s, t, k)) || t > 420000; } }])),
+  // (12-27) five takes went wide with the demo's own hand: these ride the strong hand's lean (LEAN), upright, with the Candy Cane Lance, and wide
+  ...Object.fromEntries([["s1", false, false], ["s2", false, false], ["candy3", true, false], ["wide-s1", false, true], ["wide-s2", false, true]].map(([x, candy, wide]) => [`cup-santa-${x}`, {
+    view: wide ? WIDE : { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP,
+    save: { ...CUP.save, ...(candy ? { gifts: ["gift_candy_lance"], looks: { lance: "gift_candy_lance" } } : {}) },
+    every: CHOREO + LEAN + "; { const J = window.__jbj, bb = J && J.bout, now = window.__vt ? __vt.now : 0; if (bb && bb.phase === 'OVER' && !window.__ov) window.__ov = now; const w = window.__ov ? now - window.__ov : 0, go = () => [...document.querySelectorAll('#ui .btn.go')].find((e) => e.offsetParent)?.click(); if (w > 11000 && !window.__g1) { window.__g1 = 1; go(); } if (w > 16000 && !window.__g2) { window.__g2 = 1; go(); } }",
+    hot: (s, k) => (s.mark === "SANTA BOT" && bigHot(s, k)) || !!(k.rpEnd && k.now > k.rpEnd),
+    rec: (s, k) => (s.inBout && s.mark === "SANTA BOT") || !!(k.rpEnd && k.now > k.rpEnd),
+    done: (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 19000) || (!k.rpEnd && cupDone(s, t, k)) || t > 420000 }])),
+  ...Object.fromEntries([["wide2", WIDE], ["vert2", { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }]].map(([x, view]) => [`cup-r1-${x}`, { view, q: "capture&demo&q=high&santa", human: true,
+    save: { bike: "vanguard", equipped: BASE_KIT }, ls: { "jbj.tourney.on": "holidays" }, every: CHOREO + LEAN,
+    act: [{ at: 2600, js: "(__jbj.enter('holidays'), 'story')" }, { at: 6600, js: "(document.querySelector('#bk-in')?.click(), 'bracket')" },
+      { at: 11600, js: "(document.querySelector('#bk-lists')?.click(), document.querySelector('#bk-lists') ? 'ride' : 'no ride: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" }],
+    mark: "(() => { const b = __jbj.bout; return b ? b.rivalName : 'screen: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 80); })()",
+    hot: (s, k) => (k.sinceReady > 3000 && k.sinceReady < 11500) || (s.inBout && s.mark !== "VANCE" && bigHot(s, k)),
+    rec: (s, k) => (k.sinceReady > 3200 && k.sinceReady < 11500) || (s.inBout && s.mark !== "VANCE"), done: cupDone }])),
   // an early round of the cup, from nothing saved: the story card, the bracket, then the round-one joust under the Christmas night lists
   ...Object.fromEntries([["wide", WIDE], ["vert", { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }]].map(([x, view]) => [`cup-r1-${x}`, { view, q: "capture&demo&q=high&santa", human: true,
     save: { bike: "vanguard", equipped: BASE_KIT }, ls: { "jbj.tourney.on": "holidays" }, every: CHOREO,
