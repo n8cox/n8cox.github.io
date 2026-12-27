@@ -87,11 +87,13 @@ export const SHOTS = {
   "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
   // THE CLEAN UP CUP SET FOR MUSE (12-27, Nathan: "a high quality capture set of all the After Christmas Clean Up tourney assets and promotions", "Gameplay is king").
   // The final again on today's build, upright, played on past the replay to the cup's own cards (the champion's, "Christmas is cleaned up.")
-  ...Object.fromEntries([["v1", BASE_KIT], ["v2", BASE_KIT], ["candy", BASE_KIT]].map(([x, eq]) => [`cup-santa-${x}`, { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP,
+  // (12-27) the first take today went wide twice: Santa braced both passes, which lifts and turns his helm past the lance's reach (aim wanted 1.4 of 1).
+  // He rides these unbraced, as a rival does on the passes he doesn't brace for (bout.ts: half of them)
+  ...Object.fromEntries([["v1", BASE_KIT], ["v2", BASE_KIT], ["candy", BASE_KIT], ["v3", BASE_KIT], ["v4", BASE_KIT], ["candy2", BASE_KIT]].map(([x, eq]) => [`cup-santa-${x}`, { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP,
     // the candy take rides Santa Bot's own Candy Cane Lance, the gift for sharing the game (gifts.ts): worn over the base lance, it changes nothing a joust measures
-    save: { ...CUP.save, ...(x === "candy" ? { gifts: ["gift_candy_lance"], looks: { lance: "gift_candy_lance" } } : {}) },
+    save: { ...CUP.save, ...(/candy/.test(x) ? { gifts: ["gift_candy_lance"], looks: { lance: "gift_candy_lance" } } : {}) },
     // once the joust is over and its replay played, the cup's cards are pressed on twice (each card's own go button), to reach the champion's
-    every: CHOREO + "; { const J = window.__jbj, bb = J && J.bout, now = window.__vt ? __vt.now : 0; if (bb && bb.phase === 'OVER' && !window.__ov) window.__ov = now; const w = window.__ov ? now - window.__ov : 0, go = () => [...document.querySelectorAll('#ui .btn.go')].find((e) => e.offsetParent)?.click(); if (w > 11000 && !window.__g1) { window.__g1 = 1; go(); } if (w > 16000 && !window.__g2) { window.__g2 = 1; go(); } }",
+    every: CHOREO + (/^v[34]|candy2/.test(x) ? "; if (b && b.rival && b.phase === 'CHARGE') b.rival.braced = false" : "") + "; { const J = window.__jbj, bb = J && J.bout, now = window.__vt ? __vt.now : 0; if (bb && bb.phase === 'OVER' && !window.__ov) window.__ov = now; const w = window.__ov ? now - window.__ov : 0, go = () => [...document.querySelectorAll('#ui .btn.go')].find((e) => e.offsetParent)?.click(); if (w > 11000 && !window.__g1) { window.__g1 = 1; go(); } if (w > 16000 && !window.__g2) { window.__g2 = 1; go(); } }",
     hot: (s, k) => (s.mark === "SANTA BOT" && bigHot(s, k)) || !!(k.rpEnd && k.now > k.rpEnd),
     rec: (s, k) => (s.inBout && s.mark === "SANTA BOT") || !!(k.rpEnd && k.now > k.rpEnd),
     done: (s, t, k) => { return (k.rpEnd && k.now - k.rpEnd > 19000) || (!k.rpEnd && cupDone(s, t, k)) || t > 420000; } }])),
