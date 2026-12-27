@@ -146,6 +146,20 @@ export const SHOTS = {
     act: [{ at: 2600, js: "(__jbj.enter('holidays'), 'story')" }, { at: 4600, js: "(document.querySelector('#bk-in')?.click(), 'bracket')" },
       { at: 7600, js: "(document.querySelector('#bk-lists')?.click(), document.querySelector('#bk-lists') ? 'ride' : 'no ride: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" }],
     mark: "(() => { const b = __jbj.bout; return b ? b.rivalName : 'screen'; })()", hot: (s, k) => s.inBout && bigHot(s, k), rec: (s) => s.inBout, done: cupDone },
+  // (12-27) the gear the garage sells goes to your rider in the cup (garage3d buys into the tourney's own rider), so the loop in one take: on the lift, a better lance
+  // tried on, bought and fitted, then into the Clean Up Cup to ride it. The DEMO box (jbj.demo) gives the joust its hands; there is no attract bout at load
+  "gear-ride": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, q: "capture&q=high&santa", fps: 60, human: true,
+    ls: { "jbj.reset.1129": "1", "jbj.demo": "1", "jbj.tourney.on": "holidays" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 8200 },
+    act: [{ at: 4000, js: "(__jbj.home && __jbj.home.go('lift'), 'lift')" },
+      { at: 8500, js: "(window.__jbjGarage ? (__jbjGarage.select('lance'), 'lance: ' + [...document.querySelectorAll('[data-buy]')].map((b) => b.dataset.buy).join(' ')) : 'no garage')" },
+      { at: 11500, js: "(() => { const ids = [...document.querySelectorAll('[data-buy]:not(.poor)')].map((b) => b.dataset.buy); const id = ids.find((x) => /heavy/.test(x)) || ids[0]; if (!id) return 'nothing to buy'; window.__buyId = id; document.querySelector('[data-try=\"' + id + '\"]')?.click(); return 'try ' + id; })()" },
+      { at: 15500, js: "(() => { const b = document.querySelector('[data-buy=\"' + window.__buyId + '\"]'); if (!b) return 'no button for ' + window.__buyId; b.click(); return 'buy ' + window.__buyId; })()" },
+      { at: 20500, js: "(__jbj.enter('holidays'), 'cup: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120))" },
+      { at: 22500, js: "(document.querySelector('#bk-in')?.click(), 'in')" },
+      { at: 25000, js: "(document.querySelector('#bk-lists')?.click(), document.querySelector('#bk-lists') ? 'ride' : 'no ride: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" }],
+    every: CHOREO + LEAN, mark: "(() => { const b = __jbj.bout; return b ? b.rivalName : 'screen'; })()",
+    hot: (s, k) => (k.sinceReady > 2500 && k.sinceReady < 20400) || (s.inBout && bigHot(s, k)),
+    rec: (s, k) => (k.sinceReady > 3000 && k.sinceReady < 20400) || s.inBout, done: (s, t, k) => (k.rpEnd && k.now - k.rpEnd > 1500) || cupDone(s, t, k) || t > 400000 },
   // the title on a phone in December: the cup's own button and the FREE GIFT card, then the Candy Cane Lance offer it opens
   "title-gift": { view: PHONE, q: "capture&q=high&santa", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
     act: [{ at: 2500, js: "(__jbj.startScreen(), 'title: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" },
