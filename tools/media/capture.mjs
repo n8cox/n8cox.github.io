@@ -85,6 +85,35 @@ export const SHOTS = {
     { view, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   ...Object.fromEntries(["a", "b", "c"].map((x) => [`santa-final-wide-${x}`, { view: WIDE, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone }])),
   "santa-final-vert": { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP, every: CHOREO, hot: (s, k) => s.mark === "SANTA BOT" && bigHot(s, k), rec: (s) => s.inBout && s.mark === "SANTA BOT", done: cupDone },
+  // THE CLEAN UP CUP SET FOR MUSE (12-27, Nathan: "a high quality capture set of all the After Christmas Clean Up tourney assets and promotions", "Gameplay is king").
+  // The final again on today's build, upright, played on past the replay to the cup's own cards (the champion's, "Christmas is cleaned up.")
+  ...Object.fromEntries([["v1", BASE_KIT], ["v2", BASE_KIT], ["candy", BASE_KIT]].map(([x, eq]) => [`cup-santa-${x}`, { view: { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }, ...CUP,
+    // the candy take rides Santa Bot's own Candy Cane Lance, the gift for sharing the game (gifts.ts): worn over the base lance, it changes nothing a joust measures
+    save: { ...CUP.save, ...(x === "candy" ? { gifts: ["gift_candy_lance"], looks: { lance: "gift_candy_lance" } } : {}) },
+    // once the joust is over and its replay played, the cup's cards are pressed on twice (each card's own go button), to reach the champion's
+    every: CHOREO + "; { const J = window.__jbj, bb = J && J.bout, now = window.__vt ? __vt.now : 0; if (bb && bb.phase === 'OVER' && !window.__ov) window.__ov = now; const w = window.__ov ? now - window.__ov : 0, go = () => [...document.querySelectorAll('#ui .btn.go')].find((e) => e.offsetParent)?.click(); if (w > 11000 && !window.__g1) { window.__g1 = 1; go(); } if (w > 16000 && !window.__g2) { window.__g2 = 1; go(); } }",
+    hot: (s, k) => (s.mark === "SANTA BOT" && bigHot(s, k)) || !!(k.rpEnd && k.now > k.rpEnd),
+    rec: (s, k) => (s.inBout && s.mark === "SANTA BOT") || !!(k.rpEnd && k.now > k.rpEnd),
+    done: (s, t, k) => { return (k.rpEnd && k.now - k.rpEnd > 19000) || (!k.rpEnd && cupDone(s, t, k)) || t > 420000; } }])),
+  // an early round of the cup, from nothing saved: the story card, the bracket, then the round-one joust under the Christmas night lists
+  ...Object.fromEntries([["wide", WIDE], ["vert", { w: 1080, h: 1920, dpr: 1, mobile: true, touch: true, pad: false }]].map(([x, view]) => [`cup-r1-${x}`, { view, q: "capture&demo&q=high&santa", human: true,
+    save: { bike: "vanguard", equipped: BASE_KIT }, ls: { "jbj.tourney.on": "holidays" }, every: CHOREO,
+    act: [{ at: 2600, js: "(__jbj.enter('holidays'), 'story: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 120))" },
+      { at: 6600, js: "(document.querySelector('#bk-in')?.click(), 'bracket: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 160))" },
+      { at: 11600, js: "(document.querySelector('#bk-lists')?.click(), document.querySelector('#bk-lists') ? 'ride' : 'no ride: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" }],
+    mark: "(() => { const b = __jbj.bout; return b ? b.rivalName : 'screen: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 80); })()",
+    hot: (s, k) => (k.sinceReady > 3000 && k.sinceReady < 11500) || (s.inBout && bigHot(s, k)),
+    rec: (s, k) => (k.sinceReady > 3200 && k.sinceReady < 11500) || s.inBout, done: cupDone }])),
+  // Santa Bot, all the way round: the joust held at his face-off, the camera circling him at three distances, to choose a front-on portrait from
+  "santa-portrait": { view: { w: 1600, h: 1600, dpr: 1, mobile: false, touch: false, pad: false }, ...CUP,
+    every: "{ const J = window.__jbj, b = J && J.bout; if (b && b.rivalName === 'SANTA BOT' && (b.phase === 'READY' || window.__orb)) { window.__physHold = true; const u = document.getElementById('ui'); if (u) u.style.visibility = 'hidden'; if (!window.__orb) { window.__orb = { n: 0 }; const T = J.THREE, cam = J.camera, R = J.composer, r0 = R.render.bind(R); R.render = (...a) => { const o = window.__orb, m = b.rival.model, p = new T.Vector3(); m.getWorldPosition(p); const ring = [[3.2, 2.1, 1.9], [2.2, 2.3, 2.2], [5.5, 1.9, 1.6]][Math.min(2, Math.floor(o.n / 72))], a1 = (o.n % 72) * Math.PI / 36; cam.position.set(p.x + Math.sin(a1) * ring[0], p.y + ring[1], p.z + Math.cos(a1) * ring[0]); cam.lookAt(p.x, p.y + ring[2], p.z); cam.updateMatrixWorld(); return r0(...a); }; } else window.__orb.n++; } }",
+    mark: "(() => { const b = __jbj.bout; return window.__orb ? 'orbit ' + window.__orb.n : b ? b.rivalName + ' ' + b.phase : 'screen'; })()",
+    hot: (s) => /^orbit/.test(s.mark || ""), rec: (s) => /^orbit/.test(s.mark || ""), done: (s, t, k) => /^orbit (2[2-9][0-9])$/.test(s.mark || "") || t > 300000 },
+  // the title on a phone in December: the cup's own button and the FREE GIFT card, then the Candy Cane Lance offer it opens
+  "title-gift": { view: PHONE, q: "capture&q=high&santa", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT },
+    act: [{ at: 2500, js: "(__jbj.startScreen(), 'title: ' + (document.getElementById('ui')?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200))" },
+      { at: 8500, js: "(document.querySelector('#b-gift')?.click(), document.querySelector('#b-gift') ? 'gift' : 'no gift card')" }],
+    rec: (s, k) => k.sinceReady > 3000, done: (s, t) => t > 14000 },
   // THE THREE HELD PICTURES, RETAKEN (12-26, Nathan: "Yes, queue them"). The astronaut set throughout.
   // the garage on an upright phone: KESS's rocket bike on its arm, then up on the lift, a better engine tried on and bought, and fitted
   "ipad-garage": { view: IPAD, q: "capture&q=high", fps: 30, smallUntilReady: true, ls: { "jbj.reset.1129": "1" }, save: { bike: "vanguard", equipped: BASE_KIT, owned: Object.values(BASE_KIT), credits: 1450 },
