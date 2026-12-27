@@ -1,1 +1,1 @@
-santa-portrait2,title-gift
+gear-lance,gear-joust
