@@ -1,6 +1,6 @@
 {
- "captured": "2026-12-26",
- "build": "d633e65049cb4efd",
+ "captured": "2026-12-28",
+ "build": "ab240a597a91278b",
  "from": "https://n8cox.github.io/jetbike-play/",
  "clips": {
   "h-space": {
@@ -61,10 +61,10 @@
    "clip": "journey",
    "file": "img/jb-ctl-mode-loop.mp4",
    "poster": "img/jb-ctl-mode-loop.webp",
-   "bytes": 1352370,
+   "bytes": 1354636,
    "seconds": 5.75,
    "demo": false,
-   "captured": "2026-12-26"
+   "captured": "2026-12-28"
   },
   "contact": {
    "clip": "contact",
@@ -88,10 +88,10 @@
    "clip": "iphone",
    "file": "img/jb-iphone-loop.mp4",
    "poster": "img/jb-iphone-loop.webp",
-   "bytes": 2315536,
+   "bytes": 2294131,
    "seconds": 5.85,
    "demo": false,
-   "captured": "2026-12-26"
+   "captured": "2026-12-28"
   },
   "copperhead": {
    "clip": "copperhead",
@@ -104,11 +104,11 @@
    "clip": "garage-ipad",
    "file": "img/jb-garage-ipad-loop.mp4",
    "poster": "img/jb-garage-ipad-loop.webp",
-   "bytes": 2177002,
+   "bytes": 2199902,
    "seconds": 10.65,
    "demo": false,
-   "captured": "2026-12-26"
+   "captured": "2026-12-28"
   }
  },
- "models": "9879b2e6ef78f805"
+ "models": "5cb36e32c66f1e2e"
 }
