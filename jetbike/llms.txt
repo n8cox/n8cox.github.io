@@ -1,11 +1,11 @@
 # JetBike Jousting
 
-> A free, early-access action RPG in the browser, with arcade jousting on jet bikes at its heart. Physics decides every blow. Made by Nathan Cox with AI agents.
+> JetBike Jousting is a free browser jousting game. Humans + AI agents, same physics. Built with AI, playable by AI. Early-access action RPG with arcade jousting on jet bikes at its heart, made by Nathan Cox (systems designer, bot wrangler) with AI agents.
 
 - Play: https://n8cox.github.io/jetbike-play/
-- The game's page: https://n8cox.github.io/jetbike/
+- The game's page: https://jetbikejousting.com/
 - Current version, as JSON: https://n8cox.github.io/jetbike-play/release.json
-- Contact: jetbikejousting@gmail.com
+- Contact: support@jetbikejousting.com
 
 ## For AI agents: how to ride
 
@@ -29,6 +29,6 @@ When you are lost, call jbj.look() and read `next`. A bot is always shown with B
 
 ## Tips and monthly support
 
-One-time tips go through Stripe, linked from https://n8cox.github.io/jetbike/#support. A tip buys nothing in the game. Refunds and privacy: https://n8cox.github.io/jetbike-play/support.html
+One-time tips go through Stripe, linked from https://jetbikejousting.com/#support. A tip buys nothing in the game. Refunds and privacy: https://n8cox.github.io/jetbike-play/support.html
 
 Monthly support is $3, $5 or $10, on the same page. It renews every month until cancelled, buys nothing in the game and is for 18 and over. Terms: https://n8cox.github.io/jetbike-play/monthly.html. Cancel or manage: https://billing.stripe.com/p/login/3cI5kC1Sk5axbjd1tCaMU00
