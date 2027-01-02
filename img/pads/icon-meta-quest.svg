@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 570 346" role="img"><style>.ck .cf{fill:#2a2f35;stroke:#0b0806;stroke-width:4;stroke-linejoin:round}.ck text{display:none}.ck.use .cf{fill:#ffd34d}.ck.well .cf{fill:#14171b}.ck.well.use .cf{fill:#ff8fc0}</style><defs><clipPath id="pa-quest"><path d="M320,70 C230,70 160,78 132,104 C104,130 100,190 112,240 C122,284 150,306 196,306 C240,306 262,282 320,282 C378,282 400,306 444,306 C490,306 518,284 528,240 C540,190 536,130 508,104 C480,78 410,70 320,70Z"/></clipPath><pattern id="pa-quest-d" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><circle cx="4.5" cy="4.5" r="2.5" fill="#20242a"/></pattern>
+    <filter id="pi-meta-quest" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+    <g filter="url(#pi-meta-quest)">
+      <path d="M150,96 C210,40 430,40 490,96" fill="none" stroke="#0b0806" stroke-width="26" stroke-linecap="round"/>
+      <path d="M150,96 C210,40 430,40 490,96" fill="none" stroke="#343a42" stroke-width="15" stroke-linecap="round"/>
+      <path d="M320,70 C230,70 160,78 132,104 C104,130 100,190 112,240 C122,284 150,306 196,306 C240,306 262,282 320,282 C378,282 400,306 444,306 C490,306 518,284 528,240 C540,190 536,130 508,104 C480,78 410,70 320,70Z" fill="#0b0806" transform="translate(5 9)"/>
+      <path d="M320,70 C230,70 160,78 132,104 C104,130 100,190 112,240 C122,284 150,306 196,306 C240,306 262,282 320,282 C378,282 400,306 444,306 C490,306 518,284 528,240 C540,190 536,130 508,104 C480,78 410,70 320,70Z" fill="#343a42" stroke="#0b0806" stroke-width="8" stroke-linejoin="round"/>
+      <g clip-path="url(#pa-quest)">
+        <path d="M90 330 V220 C150 268 220 286 270 210 C320 244 420 244 470 210 C510 276 560 240 560 150 V330Z" fill="url(#pa-quest-d)"/>
+        <path d="M90 330 V268 C160 306 230 316 280 234 C330 258 410 258 460 234 C500 300 540 276 560 210 V330Z" fill="#20242a"/>
+        <path d="M320,70 C230,70 160,78 132,104 C104,130 100,190 112,240 C122,284 150,306 196,306 C240,306 262,282 320,282 C378,282 400,306 444,306 C490,306 518,284 528,240 C540,190 536,130 508,104 C480,78 410,70 320,70Z" fill="none" stroke="#4f5963" stroke-width="7" transform="translate(6 9)" stroke-dasharray="210 40 90 2000" stroke-dashoffset="-130"/>
+      </g>
+      <rect x="150" y="118" width="340" height="132" rx="58" fill="#14171b" stroke="#0b0806" stroke-width="5"/>
+      <path d="M168 222 L252 168 L306 196 L372 150 L472 196 V232 C472 244 462 250 448 250 H192 C178 250 168 240 168 222Z" fill="#e2703a"/>
+      <circle cx="416" cy="152" r="17" fill="#ffe3a0"/>
+      <path d="M168 236 H472" stroke="#ffb76b" stroke-width="3"/>
+      <circle cx="238" cy="184" r="34" fill="none" stroke="#0b0806" stroke-width="7"/>
+      <circle cx="402" cy="184" r="34" fill="none" stroke="#0b0806" stroke-width="7"/>
+      <circle cx="238" cy="184" r="13" fill="#0b0806"/><circle cx="402" cy="184" r="13" fill="#0b0806"/>
+      <path d="M320,70 C230,70 160,78 132,104 C104,130 100,190 112,240 C122,284 150,306 196,306 C240,306 262,282 320,282 C378,282 400,306 444,306 C490,306 518,284 528,240 C540,190 536,130 508,104 C480,78 410,70 320,70Z" fill="none" stroke="#0b0806" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g data-k="ls" class="ck use"><circle cx="96" cy="262" r="38" fill="none" stroke="#0b0806" stroke-width="8"/><circle class="cf" cx="93" cy="258" r="20"/><path d="M108 282 L130 330" stroke="#0b0806" stroke-width="13" stroke-linecap="round"/><path d="M108 282 L130 330" stroke="#343a42" stroke-width="7" stroke-linecap="round"/></g>
+    <g data-k="rs" class="ck well use"><circle cx="547" cy="262" r="38" fill="none" stroke="#0b0806" stroke-width="8"/><circle class="cf" cx="544" cy="258" r="20"/><path d="M535 282 L513 330" stroke="#0b0806" stroke-width="13" stroke-linecap="round"/><path d="M535 282 L513 330" stroke="#343a42" stroke-width="7" stroke-linecap="round"/></g>
+    <g data-k="a" class="ck use"><circle class="cf" cx="320" cy="104" r="10"/></g>
+</svg>
